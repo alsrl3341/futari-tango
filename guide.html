@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사용법 · 한·일 단어장 | 使い方 · 韓日単語帳</title>
+<meta name="description" content="한·일 단어장 사용법 — 시작하는 3단계, 기록이 저장되는 곳, 친구에게 보내는 링크. 韓日単語帳の使い方。">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한·일 단어장 · 韓日単語帳">
+<meta property="og:title" content="사용법 · 使い方 | 한·일 단어장">
+<meta property="og:description" content="처음 쓰는 친구를 위한 3단계 안내 · はじめての方へ 3ステップで使い方をご案内">
+<meta property="og:url" content="https://alsrl3341.github.io/futari-tango/guide.html">
+<meta property="og:image" content="https://alsrl3341.github.io/futari-tango/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alsrl3341.github.io/futari-tango/og.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F4F7;--surface:#FFFFFF;--surface2:#F7F8FA;--ink:#191F28;--ink2:#333D4B;--sub:#66707D;--line:#E3E7EC;--line2:#CBD2DA;
+--pri:#2F6FED;--pri2:#1E58CF;--pri-soft:#EAF1FE;--ja:#D7353D;--ja-soft:#FDECEC;--good:#12A06A;--good2:#0B8456;--good-soft:#E3F6EE;
+--warn:#F0A020;--warn-ink:#94570A;--warn-soft:#FFF3DC;--bad:#D7353D;--bad-soft:#FDECEC;--sh:0 1px 2px rgba(16,24,40,.05),0 2px 10px rgba(16,24,40,.06);
+--fko:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--fja:"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;--fui:var(--fko);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0F1216;--surface:#181C22;--surface2:#1F242B;--ink:#F1F3F5;--ink2:#D3D8DE;--sub:#9AA3AE;--line:#2A3038;--line2:#3B434D;
+--pri:#4D8BF5;--pri2:#2F6FED;--pri-soft:rgba(77,139,245,.16);--ja:#FF7377;--ja-soft:rgba(255,115,119,.15);--good:#2DBE83;--good2:#1E9B69;--good-soft:rgba(45,190,131,.15);
+--warn:#F5A524;--warn-ink:#FFC266;--warn-soft:rgba(245,165,36,.15);--bad:#FF7377;--bad-soft:rgba(255,115,119,.14);--sh:0 1px 2px rgba(0,0,0,.3)}}
+:root[data-ui=ja]{--fui:"Noto Sans JP","Noto Sans KR","Hiragino Sans","Yu Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 var(--fui);overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid rgba(47,111,237,.55);outline-offset:2px}
+.ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:40rem;margin:0 auto;padding:0 1rem}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:11px;padding-bottom:11px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font:800 16px/1 var(--fko);letter-spacing:-.06em;flex:none}
+.logo i{font:700 14.4px/1 var(--fja);font-style:normal;opacity:.8}
+.brand b{display:block;font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.brand small{display:block;font-size:12px;color:var(--sub);font-weight:500;white-space:nowrap}
+.lang{display:flex;gap:3px;background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:3px;flex:none}
+.lang button{border:0;background:transparent;border-radius:10px;padding:5px 10px;min-height:40px;font-weight:800;font-size:13.6px;color:var(--sub);white-space:nowrap}
+.lang button[aria-pressed=true]{background:var(--surface);color:var(--pri);box-shadow:0 1px 3px rgba(16,24,40,.14),inset 0 0 0 1.5px var(--pri)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:1.15rem;box-shadow:var(--sh);padding:1.1rem 1.1rem 1.2rem;margin:.8rem 0}
+.hero{background:linear-gradient(135deg,var(--pri-soft),var(--surface) 70%)}
+.hero h1{margin:0 0 .35rem;font-size:1.45rem;line-height:1.4;font-weight:800;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--ink2);font-size:.95rem}
+h2{display:flex;align-items:center;gap:.5rem;margin:0 0 .75rem;font-size:1.12rem;font-weight:800}
+h2 .ic{color:var(--pri);width:1.35rem;height:1.35rem}
+.step{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.75rem;padding:.85rem 0}
+.step+.step{border-top:1px dashed var(--line2)}
+.num{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
+.step h3{display:flex;align-items:center;gap:.4rem;margin:.25rem 0 .2rem;font-size:1.05rem;font-weight:800}
+.step h3 .ic{color:var(--pri)}
+.step p{margin:0;color:var(--ink2);font-size:.93rem}
+.rows{display:grid;gap:.4rem;margin-top:.6rem}
+.row{display:flex;align-items:flex-start;gap:.55rem;background:var(--surface2);border:1px solid var(--line);border-radius:.8rem;padding:.5rem .65rem;font-size:.9rem;line-height:1.55}
+.tag{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:4.6rem;padding:.08rem .45rem;border-radius:.45rem;background:var(--surface);border:1.5px solid var(--line2);font-size:.74rem;font-weight:800;color:var(--ink2);line-height:1.5;margin-top:.1rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:var(--pri-soft);color:var(--pri);padding:0 .25rem;border-radius:.3rem;overflow-wrap:anywhere}
+.note{display:flex;gap:.5rem;align-items:flex-start;margin-top:.6rem;background:var(--warn-soft);color:var(--ink2);border-radius:.8rem;padding:.55rem .7rem;font-size:.88rem;line-height:1.55}
+.note .ic{color:var(--warn-ink);margin-top:.15rem}
+.where{display:flex;flex-direction:column;align-items:center;gap:.3rem;margin:.1rem 0 .9rem;font-weight:800;font-size:.92rem}
+.where .w1{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.4rem}
+.where .dn{display:flex;color:var(--sub)}
+.where span{display:inline-flex;align-items:center;gap:.35rem;background:var(--surface2);border:1.5px solid var(--line2);border-radius:.8rem;padding:.4rem .7rem}
+.where span .ic{color:var(--pri)}
+.where .eq{background:var(--good-soft);border-color:transparent;color:var(--good2)}
+.where .eq .ic{color:var(--good2)}
+.where i{font-style:normal;color:var(--sub)}
+ul.ck{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+ul.ck li{display:flex;gap:.55rem;align-items:flex-start;font-size:.93rem;line-height:1.55}
+.mk{flex:none;width:1.45rem;height:1.45rem;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:.05rem}
+.mk .ic{width:.9rem;height:.9rem;stroke-width:3}
+.mk.ok{background:var(--good-soft);color:var(--good2)}
+.mk.ng{background:var(--bad-soft);color:var(--bad)}
+.tip{margin:.8rem 0 0;padding:.6rem .75rem;border-radius:.8rem;background:var(--pri-soft);color:var(--ink2);font-size:.9rem;font-weight:700;line-height:1.55}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+@media(max-width:520px){.how{grid-template-columns:minmax(0,1fr)}}
+.hw{background:var(--surface2);border:1px solid var(--line);border-radius:.9rem;padding:.7rem .8rem}
+.hw b{display:flex;align-items:center;gap:.4rem;font-size:.98rem;margin-bottom:.15rem}
+.hw b .ic{color:var(--pri)}
+.hw p{margin:0;color:var(--ink2);font-size:.88rem;line-height:1.55}
+.safe{border-color:rgba(18,160,106,.35)}
+.safe h2 .ic{color:var(--good2)}
+.who p{margin:0;color:var(--ink2);font-size:.93rem}
+.share{display:grid;gap:.55rem}
+.sh{background:var(--surface2);border:1px solid var(--line);border-radius:.9rem;padding:.6rem .7rem}
+.sh b{display:block;font-size:.85rem;color:var(--ink2);margin-bottom:.25rem}
+.sh div{display:flex;align-items:center;gap:.5rem}
+.sh code{flex:1;font-size:.8rem;background:transparent;padding:0;color:var(--ink);line-height:1.5}
+.cp{flex:none;display:inline-flex;align-items:center;gap:.3rem;min-height:2.4rem;padding:.2rem .75rem;border-radius:.7rem;border:1.5px solid var(--line2);background:var(--surface);font-weight:800;font-size:.84rem;box-shadow:0 2px 0 var(--line2);white-space:nowrap}
+.cp:active{transform:translateY(2px);box-shadow:none}
+.cp.done{color:var(--good2);border-color:var(--good)}
+.cta{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.4rem;margin:1.1rem 0 .4rem;border-radius:.95rem;background:var(--pri);border:1.5px solid var(--pri2);color:#fff;font-weight:800;font-size:1.08rem;text-decoration:none;box-shadow:0 3px 0 var(--pri2)}
+.cta:active{transform:translateY(3px);box-shadow:none}
+.inapp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.6rem;align-items:start;background:var(--warn-soft);border:1.5px solid rgba(240,160,32,.6);border-radius:1rem;padding:.8rem .85rem;margin:.8rem 0}
+.inapp .ic{color:var(--warn-ink);width:1.4rem;height:1.4rem;margin-top:.1rem}
+.inapp b{display:block;font-size:.98rem}
+.inapp p{margin:.15rem 0 0;font-size:.88rem;color:var(--ink2);line-height:1.55}
+.inapp a{display:inline-flex;align-items:center;gap:.35rem;margin-top:.55rem;min-height:2.6rem;padding:.3rem .9rem;border-radius:.8rem;background:var(--surface);border:1.5px solid var(--line2);box-shadow:0 2px 0 var(--line2);font-weight:800;font-size:.9rem;text-decoration:none}
+.foot{font-size:.76rem;color:var(--sub);text-align:center;padding:.4rem 0 2.5rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="logo" aria-hidden="true">한<i>日</i></span><div><b id="bt"></b><small id="bs"></small></div></a>
+    <div class="lang" role="group" aria-label="언어 · 言語">
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<footer class="wrap foot" id="foot"></footer>
+<script>
+{
+const SITE = 'https://alsrl3341.github.io/futari-tango/';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ICON = {
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+  home: '<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+  swap: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+  phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+  save: '<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
+  ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', ng: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  study: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/>',
+  quiz: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.6"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+  prefs: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+  shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  send: '<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+  warn: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+  tip: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  out: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', down: '<path d="M12 5v14M6 13l6 6 6-6"/>'
+};
+const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+const T = {
+  ko: {
+    doc: '사용법 · 한·일 단어장', bt: '사용법', bs: '한·일 단어장',
+    heroT: ['처음 오셨나요?', '3단계면 준비 끝!'],
+    heroP: '한국어 ⇄ 日本語 단어를 매일 조금씩 공부하는 무료 단어장이에요. 한국인은 일본어를, 일본인은 한국어를 같은 단어장으로 공부해요.',
+    stepsT: '시작하기',
+    steps: [
+      { i: 'globe', t: '사파리·크롬으로 열기', d: '라인이나 인스타그램 앱 안에서 열면, 공부 기록이 그 앱 안에 따로 저장돼요.',
+        rows: [['LINE', 'LINE으로 받은 단어장 링크는 누르면 바로 사파리·크롬에서 열려요. LINE 안에서 열렸다면 화면 위 안내의 ‘사파리·크롬으로 열기’를 누르세요.'], ['Instagram', 'DM에서 링크를 연 뒤 오른쪽 위 ⋯ → ‘외부 브라우저에서 열기’를 누르세요.']] },
+      { i: 'home', t: '홈 화면에 추가', d: '앱처럼 아이콘을 눌러 바로 열 수 있어요.',
+        rows: [['iPhone', '사파리 아래쪽 공유 버튼 → ‘홈 화면에 추가’'], ['Android', '크롬 오른쪽 위 ⋮ → ‘홈 화면에 추가’']],
+        note: '아이폰은 홈 화면 아이콘과 사파리의 기록이 서로 따로예요. 홈 화면에 추가한 뒤에는 아이콘으로만 여세요.' },
+      { i: 'swap', t: '공부할 언어 고르기', d: '일본어를 공부하면 「한→日」, 한국어를 공부하면 「日→한」을 누르세요. 단어장 맨 위 버튼으로 언제든 바꿀 수 있어요.' }
+    ],
+    saveT: '기록은 어디에 저장되나요?', where: ['내 폰', '지금 쓰는 브라우저', '공부 기록'],
+    save: [['ok', '공부 기록은 지금 쓰는 폰의, 지금 쓰는 브라우저에만 저장돼요.'], ['ng', '다른 폰이나 다른 브라우저(사파리 ↔ 크롬)로 바꾸면 기록이 따라오지 않아요.'],
+      ['ng', '브라우저의 방문 기록·웹사이트 데이터를 지우면 기록도 함께 지워져요.'], ['ng', '라인·인스타그램 앱 안에서 연 기록은 따로 저장돼요.']],
+    saveTip: '한 폰에서는 늘 같은 방법(같은 브라우저, 또는 홈 화면 아이콘)으로 열면 기록이 계속 이어져요.',
+    howT: '공부하는 법',
+    how: [['study', '오늘 학습', '새 단어는 먼저 뜻과 예문을 봐요. 잠시 뒤 다시 나오면 떠올려 보고 ‘정답 확인’ → 모름·애매함·알아요를 눌러요. 잘 아는 단어일수록 1·3·7·14·30·60일 간격으로 다시 나와요.'],
+      ['quiz', '퀴즈', '배운 단어로 4지선다 퀴즈를 풀어요. 틀린 단어는 오늘 학습에 다시 나와요.'],
+      ['list', '단어 목록', '레벨(Lv.1~3)·분류별로 볼 수 있어요. ‘한국어 가리기’·‘일본어 가리기’로 서로 문제를 내 보세요.'],
+      ['prefs', '설정', '하루 새 단어 수, 글자 크기, 문제 방향을 바꿀 수 있어요.']],
+    safeT: '안심하고 쓰세요', safe: ['회원가입·로그인이 없어요.', '이름·연락처 같은 개인정보를 받지 않아요.', '공부 기록은 서버로 보내지 않고 이 폰에만 저장돼요.'],
+    whoT: '단어는 누가 관리하나요?', who: '단어 추가·수정은 단어장을 만든 사람이 직접 해요. 새 단어가 추가되면 자동으로 보이고, 내 공부 기록은 그대로 남아요.',
+    shareT: '친구에게 보내기', share: [['LINE으로 보낼 때', SITE + '?openExternalBrowser=1'], ['인스타그램·문자 등으로 보낼 때', SITE], ['이 사용법 페이지', SITE + 'guide.html']],
+    copy: '복사', copied: '복사했어요', copyFail: '길게 눌러 복사하세요',
+    cta: '단어장 열기',
+    inLine: ['LINE 앱 안에서 보고 있어요', '여기서 공부하면 기록이 LINE 안에 따로 저장돼요.', '사파리·크롬으로 열기'],
+    inIg: ['인스타그램 앱 안에서 보고 있어요', '오른쪽 위 ⋯ → ‘외부 브라우저에서 열기’를 눌러 주세요. 여기서 공부하면 기록이 인스타그램 안에 따로 저장돼요.'],
+    foot: '한·일 단어장 · 韓日単語帳'
+  },
+  ja: {
+    doc: '使い方 · 韓日単語帳', bt: '使い方', bs: '韓日単語帳',
+    heroT: ['はじめての方へ', '3ステップで準備OK!'],
+    heroP: '韓国語 ⇄ 日本語の単語を、毎日少しずつ勉強できる無料の単語帳です。日本人は韓国語を、韓国人は日本語を、同じ単語帳で勉強します。',
+    stepsT: 'はじめかた',
+    steps: [
+      { i: 'globe', t: 'SafariかChromeで開く', d: 'LINEやInstagramのアプリ内で開くと、勉強の記録がそのアプリの中に別々に保存されます。',
+        rows: [['LINE', 'LINEで届いた単語帳のリンクは、タップするとすぐSafari・Chromeで開きます。LINEの中で開いたときは、画面上の案内の「Safari・Chromeで開く」をタップしてください。'], ['Instagram', 'DMでリンクを開いたら、右上の ⋯ →「外部ブラウザで開く」をタップしてください。']] },
+      { i: 'home', t: 'ホーム画面に追加', d: 'アプリのように、アイコンからすぐに開けます。',
+        rows: [['iPhone', 'Safari下の共有ボタン →「ホーム画面に追加」'], ['Android', 'Chrome右上の ⋮ →「ホーム画面に追加」']],
+        note: 'iPhoneでは、ホーム画面のアイコンとSafariの記録は別々です。追加したあとは、アイコンから開いてください。' },
+      { i: 'swap', t: '勉強する言語を選ぶ', d: '韓国語を勉強するなら「日→한」、日本語を勉強するなら「한→日」をタップ。単語帳の上のボタンでいつでも切り替えられます。' }
+    ],
+    saveT: '記録はどこに保存される?', where: ['自分のスマホ', '今使っているブラウザ', '勉強の記録'],
+    save: [['ok', '勉強の記録は、今使っているスマホの、今使っているブラウザだけに保存されます。'], ['ng', '別のスマホや別のブラウザ(Safari ↔ Chrome)に変えると、記録は引き継がれません。'],
+      ['ng', 'ブラウザの履歴・Webサイトデータを消すと、記録も一緒に消えます。'], ['ng', 'LINE・Instagramのアプリ内で開いたときの記録は、別に保存されます。']],
+    saveTip: '同じスマホでは、いつも同じ方法(同じブラウザ、またはホーム画面のアイコン)で開けば、記録がずっと続きます。',
+    howT: '勉強のしかた',
+    how: [['study', '今日の学習', '新しい単語は、まず意味と例文を見ます。少しあとにもう一度出たら思い出して「答えを見る」→「わからない・あいまい・わかる」をタップ。よく覚えた単語ほど、1・3・7・14・30・60日の間隔でまた出てきます。'],
+      ['quiz', 'クイズ', '覚えた単語で4択クイズ。間違えた単語は今日の学習にもう一度出てきます。'],
+      ['list', '単語リスト', 'レベル(Lv.1〜3)・カテゴリ別に見られます。「韓国語を隠す」「日本語を隠す」で問題を出し合ってみましょう。'],
+      ['prefs', '設定', '1日の新しい単語の数、文字の大きさ、出題の方向を変えられます。']],
+    safeT: '安心して使えます', safe: ['会員登録・ログインはありません。', '名前や連絡先などの個人情報は受け取りません。', '勉強の記録はサーバーに送らず、このスマホだけに保存されます。'],
+    whoT: '単語は誰が管理しているの?', who: '単語の追加・修正は、この単語帳を作った人が行っています。新しい単語が増えると自動で表示され、自分の勉強の記録はそのまま残ります。',
+    shareT: '友だちに送る', share: [['LINEで送るとき', SITE + '?openExternalBrowser=1'], ['Instagram・メッセージなどで送るとき', SITE], ['この使い方ページ', SITE + 'guide.html?lang=ja']],
+    copy: 'コピー', copied: 'コピーしました', copyFail: '長押ししてコピーしてください',
+    cta: '単語帳を開く',
+    inLine: ['LINEアプリ内で開いています', 'ここで勉強すると、記録がLINEの中に別に保存されます。', 'Safari・Chromeで開く'],
+    inIg: ['Instagramアプリ内で開いています', '右上の ⋯ →「外部ブラウザで開く」をタップしてください。ここで勉強すると、記録がInstagramの中に別に保存されます。'],
+    foot: '韓日単語帳 · 한·일 단어장'
+  }
+};
+
+const UA = navigator.userAgent || '';
+const INAPP = /\sLine\/\d/i.test(UA) ? 'line' : /Instagram/i.test(UA) ? 'ig' : '';
+const qs = new URLSearchParams(location.search);
+if (qs.has('openExternalBrowser')) { qs.delete('openExternalBrowser'); try { history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '') + location.hash); } catch (e) {} }
+const ok = v => v === 'ko' || v === 'ja';
+let lang = qs.get('lang');
+if (!ok(lang)) { try { lang = localStorage.getItem('futari-guide-lang'); } catch (e) {} }
+if (!ok(lang)) { try { const s = JSON.parse(localStorage.getItem('futari-tango-v1') || 'null'); if (s && s.mode) lang = s.mode === 'jp' ? 'ja' : 'ko'; } catch (e) {} }
+if (!ok(lang)) lang = /^ja/i.test(navigator.language || '') ? 'ja' : 'ko';
+
+function render() {
+  const t = T[lang], r = document.documentElement, f = lang === 'ja' ? 'fja' : 'fko';
+  r.lang = lang; r.dataset.ui = lang; document.title = t.doc;
+  document.getElementById('bt').textContent = t.bt; document.getElementById('bs').textContent = t.bs;
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  let h = '';
+  if (INAPP === 'line') h += `<div class="inapp">${ic('warn')}<div><b>${esc(t.inLine[0])}</b><p>${esc(t.inLine[1])}</p><a href="${esc(location.origin + location.pathname + '?' + (lang === 'ja' ? 'lang=ja&' : '') + 'openExternalBrowser=1')}">${ic('out')}${esc(t.inLine[2])}</a></div></div>`;
+  if (INAPP === 'ig') h += `<div class="inapp">${ic('warn')}<div><b>${esc(t.inIg[0])}</b><p>${esc(t.inIg[1])}</p></div></div>`;
+  h += `<section class="card hero"><h1>${t.heroT.map(esc).join('<br>')}</h1><p>${esc(t.heroP)}</p></section>`;
+  h += `<section class="card"><h2>${ic('arrow')}${esc(t.stepsT)}</h2>` + t.steps.map((s, n) => `<div class="step"><span class="num">${n + 1}</span><div><h3>${ic(s.i)}${esc(s.t)}</h3><p>${esc(s.d)}</p>${s.rows ? `<div class="rows">${s.rows.map(([k, v]) => `<div class="row"><span class="tag">${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}</div>` : ''}${s.note ? `<div class="note">${ic('tip')}<span>${esc(s.note)}</span></div>` : ''}</div></div>`).join('') + `</section>`;
+  h += `<section class="card"><h2>${ic('save')}${esc(t.saveT)}</h2><div class="where"><div class="w1"><span>${ic('phone')}${esc(t.where[0])}</span><i>+</i><span>${ic('globe')}${esc(t.where[1])}</span></div><i class="dn">${ic('down')}</i><span class="eq">${ic('save')}${esc(t.where[2])}</span></div><ul class="ck">${t.save.map(([k, v]) => `<li><span class="mk ${k}">${ic(k)}</span><span>${esc(v)}</span></li>`).join('')}</ul><p class="tip">${esc(t.saveTip)}</p></section>`;
+  h += `<section class="card"><h2>${ic('study')}${esc(t.howT)}</h2><div class="how">${t.how.map(([i, k, v]) => `<div class="hw"><b>${ic(i)}${esc(k)}</b><p>${esc(v)}</p></div>`).join('')}</div></section>`;
+  h += `<section class="card safe"><h2>${ic('shield')}${esc(t.safeT)}</h2><ul class="ck">${t.safe.map(v => `<li><span class="mk ok">${ic('ok')}</span><span>${esc(v)}</span></li>`).join('')}</ul></section>`;
+  h += `<section class="card who"><h2>${ic('pen')}${esc(t.whoT)}</h2><p>${esc(t.who)}</p></section>`;
+  h += `<section class="card"><h2>${ic('send')}${esc(t.shareT)}</h2><div class="share">${t.share.map(([k, u], n) => `<div class="sh"><b>${esc(k)}</b><div><code id="u${n}">${esc(u)}</code><button type="button" class="cp" data-copy="${n}">${ic('copy')}<span>${esc(t.copy)}</span></button></div></div>`).join('')}</div></section>`;
+  h += `<a class="cta" href="./">${esc(t.cta)}${ic('arrow')}</a>`;
+  const m = document.getElementById('main'); m.innerHTML = h; m.className = 'wrap ' + f;
+  document.getElementById('foot').textContent = t.foot;
+}
+document.addEventListener('click', e => {
+  const l = e.target.closest('[data-lang]');
+  if (l) { lang = l.dataset.lang; try { localStorage.setItem('futari-guide-lang', lang); } catch (x) {} render(); return; }
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const t = T[lang], n = +b.dataset.copy, url = t.share[n][1], span = b.querySelector('span');
+  const done = msg => { span.textContent = msg; b.classList.add('done'); setTimeout(() => { span.textContent = t.copy; b.classList.remove('done'); }, 1800); };
+  const fallback = () => { try { const r = document.createRange(); r.selectNodeContents(document.getElementById('u' + n)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done(document.execCommand('copy') ? t.copied : t.copyFail); } catch (x) { done(t.copyFail); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(() => done(t.copied), fallback); else fallback();
+});
+render();
+}
+</script>
+</body>
+</html>

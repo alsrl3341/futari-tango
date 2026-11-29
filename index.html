@@ -7,8 +7,17 @@
 <meta name="description" content="한국어와 일본어를 함께 적은 기초 단어장. 한국인은 일본어를, 日本人は韓国語を一緒に勉強できます。">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:title" content="한·일 단어장 · 韓日単語帳">
-<meta property="og:description" content="한국어 ⇄ 日本語 기초 단어장 · 간격 반복 학습, 퀴즈, 오늘의 한마디">
+<meta property="og:description" content="한국어 ⇄ 日本語 기초 단어장 · 레벨별 학습, 퀴즈, 오늘의 한마디 · 韓国語と日本語を一緒に勉強できる単語帳">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="한·일 단어장 · 韓日単語帳">
+<meta property="og:url" content="https://alsrl3341.github.io/futari-tango/">
+<meta property="og:image" content="https://alsrl3341.github.io/futari-tango/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alsrl3341.github.io/futari-tango/og.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -292,6 +301,16 @@ mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;f
 .pref ol li{margin:.2rem 0}
 .danger{color:var(--bad);border-color:rgba(215,53,61,.5)}
 .foot{font-size:.76rem;color:var(--sub);padding-top:.6rem;padding-bottom:2.5rem}
+.foot a{color:var(--pri);font-weight:700}
+a.btn,a.pbtn{text-decoration:none;color:inherit}
+.pbtn.gd{min-height:4.2rem;border-style:dashed;box-shadow:none}
+.pbtn.gd .pm{background:var(--warn-soft);color:var(--warn-ink)}
+.pbtn.gd .pm .ic{width:1.4rem;height:1.4rem}
+.inapp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.6rem;align-items:start;background:var(--warn-soft);border:1.5px solid rgba(240,160,32,.6);border-radius:1rem;padding:.8rem .85rem;margin:.75rem 0 0}
+.inapp>.ic{color:var(--warn-ink);width:1.4rem;height:1.4rem;margin-top:.1rem}
+.inapp b{display:block;font-size:.98rem}
+.inapp p{margin:.15rem 0 0;font-size:.88rem;color:var(--ink2);line-height:1.55}
+.ia-b{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.55rem}
 </style>
 </head>
 <body>
@@ -307,6 +326,7 @@ mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;f
     </div>
   </div>
 </header>
+<div class="wrap" id="inapp" hidden></div>
 <nav class="tabs" id="tabs" hidden><div class="wrap"><div class="tabs-in" role="tablist" id="tabsIn"></div></div></nav>
 <main class="wrap" id="view"></main>
 <footer class="wrap foot" id="foot"></footer>
@@ -426,6 +446,7 @@ const T = {
   kr: { tabs: ['오늘 학습', '퀴즈', '단어 목록', '설정'], lang: { ko: '한국어', ja: '일본어' },
     today: '오늘의 학습', date: (m, d, w) => `${m}/${d} (${w})`, wd: ['일', '월', '화', '수', '목', '금', '토'],
     newW: '새 단어', rev: '복습', streak: '연속 학습', dayU: '일', unfold: '자세히', fold: '접기', week7: '최근 7일',
+    ia: { line: ['LINE 앱 안에서 보고 있어요', '여기서 공부하면 기록이 LINE 안에 따로 저장돼요. 사파리·크롬으로 열어 주세요.', '사파리·크롬으로 열기'], ig: ['인스타그램 앱 안에서 보고 있어요', '오른쪽 위 ⋯ → ‘외부 브라우저에서 열기’를 눌러 주세요. 여기서 공부하면 기록이 인스타그램 안에 따로 저장돼요.'], guide: '사용법 보기', close: '닫기' },
     lvN: ['기초', '초급', '중급'], lvAll: '전체', grpLv: '레벨', grpCat: '분류', lvGuide: '레벨은 대략적인 기준이에요. Lv.1 ≈ JLPT N5·TOPIK 1급, Lv.2 ≈ N4·2급, Lv.3 ≈ N3·3급',
     line: (d, t) => `오늘 할 일 ${t}개 중 ${d}개 완료`, left: n => `남은 카드 ${n}장`, goalDone: '오늘 목표 달성! 수고했어요.', noTask: '오늘은 할 카드가 없어요.',
     scope: '새 단어 범위', all: '전체 분류',
@@ -450,13 +471,14 @@ const T = {
       voice: '발음 듣기', vC: 'Claude 음성으로 들려줘요.', vW: '이 기기의 음성으로 들려줘요. 일본어·한국어 음성이 없으면 소리가 안 날 수 있어요.', vN: '이 기기에서는 발음 듣기를 쓸 수 없어요.',
       save: '진도 저장', sA: 'Claude 계정에 저장돼요. 다른 기기에서도 이어서 할 수 있어요.', sL: '이 브라우저에 저장돼요. 방문 기록을 지우면 진도도 지워져요.',
       keys: '키보드: Space 정답 확인 · 1 2 3 평가 · 퀴즈는 1~4로 선택', reset: '일본어 공부 진도 초기화', resetQ: '일본어 공부 진도를 모두 지울까요? 되돌릴 수 없어요.', yes: '지우기', no: '취소',
-      tog: '둘이 함께 쓰는 법',
+      tog: '둘이 함께 쓰는 법', guide: '사용법', guideBtn: '사용법 보기', guideNote: '기록이 저장되는 방식, 홈 화면에 추가하는 법, 친구에게 보낼 링크를 정리했어요.',
       tips: ['각자 자기 휴대폰에서 열고 공부할 방향을 고르세요. 진도는 사람마다 따로 저장돼요.', '"오늘의 한마디"는 같은 날 둘에게 같은 문장이 나와요. 통화할 때 서로에게 말해 보세요.',
         '단어 목록에서 한 사람은 "한국어 가리기", 다른 사람은 "일본어 가리기"를 켜고 서로 문제를 내 보세요.', '휴대폰 브라우저의 공유 메뉴에서 "홈 화면에 추가"를 누르면 앱처럼 쓸 수 있어요.'] },
     foot: (n, v) => `단어 ${n}개 · 데이터 ${v} · 뜻과 발음 표기는 학습용으로 정리한 것이라 교재와 조금 다를 수 있어요.` },
   jp: { tabs: ['今日の学習', 'クイズ', '単語リスト', '設定'], lang: { ko: '韓国語', ja: '日本語' },
     today: '今日の学習', date: (m, d, w) => `${m}/${d}(${w})`, wd: ['日', '月', '火', '水', '木', '金', '土'],
     newW: '新しい単語', rev: '復習', streak: '連続学習', dayU: '日', unfold: '詳しく', fold: '閉じる', week7: '最近7日間',
+    ia: { line: ['LINEアプリ内で開いています', 'ここで勉強すると、記録がLINEの中に別に保存されます。SafariかChromeで開いてください。', 'Safari・Chromeで開く'], ig: ['Instagramアプリ内で開いています', '右上の ⋯ →「外部ブラウザで開く」をタップしてください。ここで勉強すると、記録がInstagramの中に別に保存されます。'], guide: '使い方を見る', close: '閉じる' },
     lvN: ['基礎', '初級', '中級'], lvAll: 'すべて', grpLv: 'レベル', grpCat: '分類', lvGuide: 'レベルはだいたいの目安です。Lv.1 ≈ JLPT N5・TOPIK 1級、Lv.2 ≈ N4・2級、Lv.3 ≈ N3・3級',
     line: (d, t) => `今日のやること ${t}個中 ${d}個 完了`, left: n => `残りのカード ${n}枚`, goalDone: '今日の目標達成!お疲れさまでした。', noTask: '今日のカードはありません。',
     scope: '新しい単語の範囲', all: 'すべて',
@@ -481,7 +503,7 @@ const T = {
       voice: '発音を聞く', vC: 'Claudeの音声で読み上げます。', vW: 'この端末の音声で読み上げます。韓国語・日本語の音声がないと鳴らないことがあります。', vN: 'この端末では発音を聞けません。',
       save: '進み具合の保存', sA: 'Claudeのアカウントに保存されます。別の端末でも続きから使えます。', sL: 'このブラウザに保存されます。閲覧履歴を消すと進み具合も消えます。',
       keys: 'キーボード:Space 答えを見る・1 2 3 評価・クイズは1〜4で選択', reset: '韓国語の勉強の進み具合をリセット', resetQ: '韓国語の勉強の進み具合をすべて消しますか?元に戻せません。', yes: '消す', no: 'キャンセル',
-      tog: 'ふたりで使うには',
+      tog: 'ふたりで使うには', guide: '使い方', guideBtn: '使い方を見る', guideNote: '記録の保存のしくみ、ホーム画面への追加、友だちに送るリンクをまとめました。',
       tips: ['それぞれ自分のスマホで開いて、勉強する方向を選んでください。進み具合は人ごとに保存されます。', '「今日のひとこと」は、同じ日はふたりに同じ文が出ます。電話のときにお互いに言ってみましょう。',
         '単語リストで、ひとりは「韓国語を隠す」、もうひとりは「日本語を隠す」にして、問題を出し合いましょう。', 'ブラウザの共有メニューから「ホーム画面に追加」すると、アプリのように使えます。'] },
     foot: (n, v) => `単語${n}個 · データ ${v} · 意味と読み方は学習用にまとめたもので、教科書と少し違うことがあります。` }
@@ -498,7 +520,7 @@ const ICON = {
   chev: '<path d="M9 6l6 6-6 6"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   tip: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
   fire: '<path d="M12 3c1 3.5 5 5.4 5 10a5 5 0 0 1-10 0c0-2 1-3.6 2-4.6.3 1.6 1 2.6 2 3.1 0-3 0-5.5 1-8.5z"/>',
-  plus: '<path d="M12 5v14M5 12h14"/>', search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>'
+  plus: '<path d="M12 5v14M5 12h14"/>', warn: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>', search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>'
 };
 const ic = (k, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 
@@ -542,6 +564,23 @@ const streak = () => {
   const g = P().log, t = today(), has = d => g[d] && g[d][0] + g[d][1] > 0;
   let d = has(t) ? t : t - 1, n = 0; while (has(d)) { n++; d--; } return n;
 };
+
+/* ---------- LINE / Instagram 앱 안 브라우저 안내 ---------- */
+const UA = navigator.userAgent || '';
+const INAPP = /\sLine\/\d/i.test(UA) ? 'line' : /Instagram/i.test(UA) ? 'ig' : '';
+let inappX = false; try { inappX = sessionStorage.getItem('ft-inapp-x') === '1'; } catch (e) {}
+try { const u = new URL(location.href); if (u.searchParams.has('openExternalBrowser')) { u.searchParams.delete('openExternalBrowser'); history.replaceState(null, '', u.pathname + u.search + u.hash); } } catch (e) {}
+const uiL = () => S.mode ? T[S.mode] : (/^ja/i.test(navigator.language || '') ? T.jp : T.kr);
+const guideUrl = () => 'guide.html' + (S.mode === 'jp' ? '?lang=ja' : S.mode === 'kr' ? '?lang=ko' : '');
+function renderInapp() {
+  const box = $('#inapp'), t = uiL().ia; let h = '';
+  if (INAPP && !inappX) {
+    const m = INAPP === 'line' ? t.line : t.ig;
+    const go = INAPP === 'line' ? `<a class="btn sm pri" href="${esc(location.origin + location.pathname + '?openExternalBrowser=1')}">${esc(m[2])}</a>` : `<a class="btn sm" href="${guideUrl()}">${esc(t.guide)}</a>`;
+    h = `<div class="inapp" role="note">${ic('warn')}<div><b>${esc(m[0])}</b><p>${esc(m[1])}</p><div class="ia-b">${go}<button type="button" class="btn sm" data-act="inapp-x">${esc(t.close)}</button></div></div></div>`;
+  }
+  box.innerHTML = h; box.hidden = !h;
+}
 
 /* ---------- voice ---------- */
 let tts = null, voice = ('speechSynthesis' in window) ? 'web' : 'none';
@@ -821,6 +860,7 @@ function prefsHTML() {
   const t = L(), tp = t.p;
   const seg = (act, cur, list, cls) => `<div class="seg ${cls}">${list.map(([v, lab]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${String(cur) === String(v)}">${esc(lab)}</button>`).join('')}</div>`;
   return `<section class="panel fade"><div class="panel-h"><h2>${esc(t.tabs[3])}</h2></div>
+    <div class="pref"><h3>${esc(tp.guide)}</h3><a class="btn sm wide" href="${guideUrl()}">${ic('study')}${esc(tp.guideBtn)}</a><p>${esc(tp.guideNote)}</p></div>
     <div class="pref"><h3>${esc(tp.perDay)}</h3>${seg('pd', S.perDay, [5, 10, 15, 20, 30].map(n => [n, String(n)]), 's5')}</div>
     <div class="pref"><h3>${esc(tp.dir)}</h3>${seg('dirp', S.dir, [['fwd', tp.dirs[0]], ['rev', tp.dirs[1]], ['mix', tp.dirs[2]]], 's3')}<p>${esc(tp.dirNote)}</p></div>
     <div class="pref"><h3>${esc(tp.fs)}</h3>${seg('fs', S.fs, [[0, tp.fss[0]], [1, tp.fss[1]], [2, tp.fss[2]]], 's3')}</div>
@@ -838,7 +878,8 @@ function welcomeHTML() {
   return `<section class="pick fade"><div><h2><span class="kof">무엇을 공부할까요?</span><br><span class="jaf" lang="ja">何を勉強しますか?</span></h2>
     <p class="muted">나중에 위의 버튼으로 바꿀 수 있어요. · <span lang="ja">あとで上のボタンで切り替えられます。</span></p></div>
     <button type="button" class="pbtn kr" data-act="mode" data-mode="kr"><span class="pm jaf" lang="ja">日</span><span><b class="kof">일본어 공부하기</b><span class="s">한국어 사용자 · 한국어로 일본어를 배워요</span></span>${ic('chev')}</button>
-    <button type="button" class="pbtn jp" data-act="mode" data-mode="jp"><span class="pm kof">한</span><span><b class="jaf" lang="ja">韓国語を勉強する</b><span class="s" lang="ja">日本語を話す方 · 日本語で韓国語を学びます</span></span>${ic('chev')}</button></section>` + phraseHTML();
+    <button type="button" class="pbtn jp" data-act="mode" data-mode="jp"><span class="pm kof">한</span><span><b class="jaf" lang="ja">韓国語を勉強する</b><span class="s" lang="ja">日本語を話す方 · 日本語で韓国語を学びます</span></span>${ic('chev')}</button>
+    <a class="pbtn gd" href="guide.html"><span class="pm">${ic('study')}</span><span><b class="kof">처음이라면 사용법 보기</b><span class="s jaf" lang="ja">はじめての方は「使い方」へ</span></span>${ic('chev')}</a></section>` + phraseHTML();
 }
 function renderView() {
   const v = $('#view');
@@ -859,7 +900,8 @@ function render() {
   $('#tabs').hidden = !S.mode;
   if (S.mode) $('#tabsIn').innerHTML = TABS.map((k, i) => `<button type="button" class="tab" role="tab" data-act="tab" data-v="${k}" aria-selected="${view === k}">${ic(k)}<span>${esc(L().tabs[i])}</span></button>`).join('');
   renderView();
-  $('#foot').textContent = L().foot(WORDS.length, window.WORDS_VERSION || '');
+  $('#foot').innerHTML = `${esc(L().foot(WORDS.length, window.WORDS_VERSION || ''))} · <a href="${guideUrl()}">${esc(L().p.guide)}</a>`;
+  renderInapp();
 }
 const toCard = () => {
   const c = $('#card'); if (!c) return;
@@ -872,6 +914,7 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el || el.tagName === 'SELECT') return;
   const a = el.dataset.act, v = el.dataset.v;
   if (a === 'say') { say(el.dataset.t, el.dataset.l); return; }
+  if (a === 'inapp-x') { inappX = true; try { sessionStorage.setItem('ft-inapp-x', '1'); } catch (e) {} renderInapp(); return; }
   if (a === 'mode') { if (el.blur) el.blur(); if (S.mode !== el.dataset.mode) { S.mode = el.dataset.mode; Q = null; quiz = null; resetAsk = false; LV.open.clear(); LV.shown.clear(); save(); } view = 'study'; render(); window.scrollTo(0, 0); return; }
   if (a === 'tab') { view = v; resetAsk = false; render(); window.scrollTo(0, 0); return; }
   if (a === 'wk') { if (e.detail && el.blur) el.blur(); S.wk = !S.wk; save(); const m = $('#pmore'); if (m) m.hidden = !S.wk; el.setAttribute('aria-expanded', String(S.wk)); el.firstElementChild.textContent = S.wk ? L().fold : L().unfold; return; }
