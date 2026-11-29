@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//futari-tango//remind//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:futari-tango-remind-23@alsrl3341.github.io
+DTSTAMP:20261129T000000Z
+DTSTART:20261129T230000
+DTEND:20261129T231000
+RRULE:FREQ=DAILY
+SUMMARY:한·일 단어 공부 · 韓日単語の勉強
+DESCRIPTION:오늘의 단어를 공부할 시간이에요. · 今日の単
+ 語の時間です。\nhttps://alsrl3341.github.io/futari-tango/
+URL:https://alsrl3341.github.io/futari-tango/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:한·일 단어 공부 · 韓日単語の勉強
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
