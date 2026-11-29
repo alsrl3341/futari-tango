@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>한·일 단어장 · 韓日単語帳</title>
 <meta name="description" content="한국어와 일본어를 함께 적은 기초 단어장. 한국인은 일본어를, 日本人は韓国語を一緒に勉強できます。">
 <meta name="theme-color" content="#FFFFFF">
@@ -201,6 +201,7 @@ mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;f
 .act{display:grid;gap:.6rem;margin:.9rem 0 1rem}
 .act.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .act.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.act.dock{position:sticky;bottom:0;z-index:6;margin:.5rem -1rem .5rem;padding:.9rem 1rem calc(.75rem + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) .9rem)}
 .gb{flex-direction:column;gap:.1rem;min-height:4.7rem;padding:.5rem .3rem}
 .gb .ic{width:1.4rem;height:1.4rem;stroke-width:2.6}
 .gb small{font-size:.72rem;font-weight:700;opacity:.85}
@@ -233,6 +234,33 @@ mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;f
 .pbtn b{display:block;font-size:1.15rem}
 .pbtn .s{display:block;color:var(--sub);font-size:.85rem;line-height:1.45}
 .pbtn>.ic{margin-left:auto;color:var(--sub)}
+
+.hero{position:relative;overflow:hidden;isolation:isolate;margin:1rem 0 0;padding:1.5rem 1.1rem 1.1rem;border-radius:1.4rem;text-align:center;color:#fff;background:linear-gradient(125deg,#2F6FED 0%,#4161E8 45%,#7650D8 78%,#C8436A 100%);box-shadow:0 10px 28px rgba(47,111,237,.28)}
+.hlogo{display:inline-flex;align-items:center;justify-content:center;width:3.4rem;height:3.4rem;border-radius:1rem;background:#fff;color:#2F6FED;font:800 1.3rem/1 var(--fko);letter-spacing:-.06em;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.hlogo i{font:700 1.15rem/1 var(--fja);font-style:normal;color:#D7353D}
+.heb{margin:.7rem 0 0;font-size:.85rem;font-weight:700;opacity:.9}
+.heb .dot{margin:0 .35rem;opacity:.7}
+.hh{margin:.15rem 0 0;font-size:clamp(1.75rem,8vw,2.2rem);font-weight:800;line-height:1.25;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap}
+.hh .sw{font-size:.8em;opacity:.85}
+.htg{margin:.35rem 0 0;font-size:.98rem;font-weight:600;line-height:1.5;opacity:.95}
+.htg span{display:block}
+.hch{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem;margin:.85rem 0 0}
+.hch>span{padding:.15rem .7rem;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);font-size:.8rem;font-weight:700;white-space:nowrap}
+.hgd{display:flex;align-items:center;gap:.7rem;margin:1.1rem 0 0;padding:.8rem .85rem;border-radius:1rem;background:#FFD84D;color:#3A2A00;text-align:left;text-decoration:none;box-shadow:0 4px 0 #D9A900,0 8px 18px rgba(0,0,0,.18)}
+.hgd:hover{background:#FFDF66}
+.hgd:active{transform:translateY(3px);box-shadow:0 1px 0 #D9A900}
+.hgd .gi{flex:none;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:.8rem;background:#fff;color:#C27C00}
+.hgd .gi .ic{width:1.45rem;height:1.45rem}
+.hgd .gt{flex:1}
+.hgd em{display:inline-block;margin-bottom:.2rem;padding:.05rem .5rem;border-radius:999px;background:#D7353D;color:#fff;font-style:normal;font-size:.72rem;font-weight:800;line-height:1.5}
+.hgd b{display:block;font-size:1.08rem;font-weight:800;line-height:1.35}
+.hgd small{display:block;margin-top:.1rem;font-size:.8rem;font-weight:600;line-height:1.4;opacity:.85}
+.hgd>.ic{flex:none;width:1.3rem;height:1.3rem}
+@media(max-width:360px){.hero{padding:1.25rem .85rem .9rem}.hgd .gi{display:none}.hgd b{font-size:1rem}.hch>span{font-size:.74rem;padding:.1rem .55rem}}
+.pq{margin:1.3rem 0 .1rem;text-align:center;font-size:1.1rem;font-weight:800;line-height:1.45}
+.pq span{display:block}
+.pq .jaf{font-size:.9rem;font-weight:700;color:var(--sub)}
+.pq+.pick{margin-top:.6rem}
 
 /* quiz */
 .fl{font-size:.85rem;font-weight:800;color:var(--ink2);margin:1rem 0 .45rem}
@@ -794,17 +822,17 @@ function cardHTML() {
   const t = L(), q = Q[0], w = BY[q.id], c = P().c[q.id], isNew = q.intro || (c && c.f === today());
   const lapse = c && c.l ? `<span class="pill warn" title="${esc(t.lapse(c.l))}">${ic('x')}<span class="vh">${esc(t.lapse(c.l))}</span><span aria-hidden="true">${c.l}</span></span>` : '';
   const top = `<div class="ct"><span class="pill ${isNew ? 'new' : 'rev'}">${esc(isNew ? t.newW : t.rev)}</span><span class="cm"><b class="lvt l${w.lv}">Lv.${w.lv}<span class="lvn"> ${esc(t.lvN[w.lv - 1])}</span></b> · ${esc(catName(w.cat))}</span>${lapse}<span class="ct-r">${esc(t.left(Q.length))}</span>${favBtn(w.id)}</div>`;
-  if (q.intro) return `<article class="card fade" id="card">${top}${fullWord(w)}</article><div class="act"><button type="button" class="btn pri wide" data-act="intro-next">${esc(t.next)}<span class="k">Space</span></button></div>`;
+  if (q.intro) return `<article class="card fade" id="card">${top}${fullWord(w)}</article><div class="act dock"><button type="button" class="btn pri wide" data-act="intro-next">${esc(t.next)}<span class="k">Space</span></button></div>`;
   if (!revealed) {
     if (q.rv === undefined) q.rv = S.dir === 'rev' || (S.dir === 'mix' && Math.random() < .5);
     const prompt = q.rv
       ? `<p class="ask">${esc(t.askRev)}</p>${lt(natL())}<div class="head ${fnt(natL())}" lang="${natL()}">${esc(natT(w))}</div>`
       : `<p class="ask">${esc(t.askFwd)}</p>${lt(tgtL())}${head(w, false)}`;
-    return `<article class="card fade" id="card">${top}${prompt}<p class="hint">${esc(t.hint)}</p></article><div class="act"><button type="button" class="btn pri wide" data-act="reveal">${esc(t.reveal)}<span class="k">Space</span></button></div>`;
+    return `<article class="card fade" id="card">${top}${prompt}<p class="hint">${esc(t.hint)}</p></article><div class="act dock"><button type="button" class="btn pri wide" data-act="reveal">${esc(t.reveal)}<span class="k">Space</span></button></div>`;
   }
   const nx = sess.failed.has(w.id) ? 1 : Math.min((c ? c.s : 0) + 1, INT.length - 1);
   const gb = (g, icn, lab, sub) => `<button type="button" class="btn gb g${g}" data-act="grade" data-g="${g}">${ic(icn)}<span>${esc(lab)}</span><small>${esc(sub)}</small><span class="k">${g + 1}</span></button>`;
-  return `<article class="card fade" id="card">${top}${fullWord(w)}</article><div class="act g3">${gb(0, 'x', t.grades[0], t.gsub[0])}${gb(1, 'tri', t.grades[1], t.gsub[1])}${gb(2, 'circ', t.grades[2], t.gsub[2](INT[nx]))}</div>`;
+  return `<article class="card fade" id="card">${top}${fullWord(w)}</article><div class="act g3 dock">${gb(0, 'x', t.grades[0], t.gsub[0])}${gb(1, 'tri', t.grades[1], t.gsub[1])}${gb(2, 'circ', t.grades[2], t.gsub[2](INT[nx]))}</div>`;
 }
 function doneHTML(s) {
   const t = L(), p = P(), inScope = WORDS.some(w => !p.c[w.id] && inSel(w, S.scope)), any = WORDS.some(w => !p.c[w.id]);
@@ -977,11 +1005,17 @@ function prefsHTML() {
 
 /* ---------- render ---------- */
 function welcomeHTML() {
-  return `<section class="pick fade"><div><h2><span class="kof">무엇을 공부할까요?</span><br><span class="jaf" lang="ja">何を勉強しますか?</span></h2>
-    <p class="muted">나중에 위의 버튼으로 바꿀 수 있어요. · <span lang="ja">あとで上のボタンで切り替えられます。</span></p></div>
+  return `<section class="hero fade">
+    <span class="hlogo" aria-hidden="true">한<i>日</i></span>
+    <p class="heb"><span class="kof">한·일 단어장</span><span class="dot">·</span><span class="jaf" lang="ja">韓日単語帳</span></p>
+    <h2 class="hh"><span class="kof" lang="ko">한국어</span><span class="sw" aria-hidden="true">⇄</span><span class="jaf" lang="ja">日本語</span></h2>
+    <p class="htg"><span class="kof">한국어로 배우는 일본어</span><span class="jaf" lang="ja">日本語で学ぶ韓国語</span></p>
+    <div class="hch"><span>${WORDS.length.toLocaleString()} <span class="kof">단어</span> · <span class="jaf" lang="ja">語</span></span><span>Lv.1 · 2 · 3</span><span><span class="kof">무료</span> · <span class="jaf" lang="ja">無料</span></span></div>
+    <a class="hgd" href="guide.html"><span class="gi">${ic('study')}</span><span class="gt"><em><span class="kof">처음이라면 꼭!</span> · <span class="jaf" lang="ja">はじめての方へ</span></em><b class="kof">사용법을 읽어 보세요!</b><small class="jaf" lang="ja">まず「使い方」を読んでください!</small></span>${ic('chev')}</a></section>
+    <h2 class="pq"><span class="kof">무엇을 공부할까요?</span><span class="jaf" lang="ja">何を勉強しますか?</span></h2>
+    <section class="pick fade">
     <button type="button" class="pbtn kr" data-act="mode" data-mode="kr"><span class="pm jaf" lang="ja">日</span><span><b class="kof">일본어 공부하기</b><span class="s">한국어 사용자 · 한국어로 일본어를 배워요</span></span>${ic('chev')}</button>
-    <button type="button" class="pbtn jp" data-act="mode" data-mode="jp"><span class="pm kof">한</span><span><b class="jaf" lang="ja">韓国語を勉強する</b><span class="s" lang="ja">日本語を話す方 · 日本語で韓国語を学びます</span></span>${ic('chev')}</button>
-    <a class="pbtn gd" href="guide.html"><span class="pm">${ic('study')}</span><span><b class="kof">처음이라면 사용법 보기</b><span class="s jaf" lang="ja">はじめての方は「使い方」へ</span></span>${ic('chev')}</a></section>` + phraseHTML();
+    <button type="button" class="pbtn jp" data-act="mode" data-mode="jp"><span class="pm kof">한</span><span><b class="jaf" lang="ja">韓国語を勉強する</b><span class="s" lang="ja">日本語を話す方 · 日本語で韓国語を学びます</span></span>${ic('chev')}</button></section>` + phraseHTML();
 }
 function renderView() {
   const v = $('#view');
