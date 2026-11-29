@@ -757,7 +757,7 @@ function doneHTML(s) {
     <div class="act two"><button type="button" class="btn sm" data-act="tab" data-v="quiz">${ic('quiz')}${esc(t.goQuiz)}</button><button type="button" class="btn sm" data-act="tab" data-v="list">${ic('list')}${esc(t.goList)}</button></div></div>`;
 }
 function phraseHTML() {
-  const cp = WORDS.filter(w => w.cat === 'couple'); if (!cp.length) return '';
+  const cp = WORDS.filter(w => w.cat === 'greet' && w.exKo && !/[()]/.test(w.ko)); if (!cp.length) return '';
   const w = cp[today() % cp.length], t = L();
   return `<section class="panel"><div class="panel-h"><h2>${esc(S.mode === 'jp' ? T.jp.phrase : T.kr.phrase)}</h2><span class="${S.mode === 'jp' ? 'kof' : 'jaf'}" lang="${S.mode === 'jp' ? 'ko' : 'ja'}">${S.mode === 'jp' ? '오늘의 한마디' : '今日のひとこと'}</span></div>
     <div class="pl"><span class="lt ko">${esc(t.lang.ko)}</span><div class="pt"><b class="kof" lang="ko">${esc(w.ko)}</b><small class="jaf" lang="ja">${esc(w.kp)}</small></div>${spk(w.ko, 'ko')}</div>

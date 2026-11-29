@@ -189,8 +189,9 @@ const T = {
     saveTip: '한 폰에서는 늘 같은 방법(같은 브라우저, 또는 홈 화면 아이콘)으로 열면 기록이 계속 이어져요.',
     howT: '공부하는 법',
     how: [['study', '오늘 학습', '새 단어는 먼저 뜻과 예문을 봐요. 잠시 뒤 다시 나오면 떠올려 보고 ‘정답 확인’ → 모름·애매함·알아요를 눌러요. 잘 아는 단어일수록 1·3·7·14·30·60일 간격으로 다시 나와요.'],
-      ['quiz', '퀴즈', '배운 단어로 4지선다 퀴즈를 풀어요. 틀린 단어는 오늘 학습에 다시 나와요.'],
-      ['list', '단어 목록', '레벨(Lv.1~3)·분류별로 볼 수 있어요. ‘한국어 가리기’·‘일본어 가리기’로 서로 문제를 내 보세요.'],
+      ['arrow', '수준별로 공부하기', '오늘 학습 맨 위의 ‘자세히’를 누르면 아래에 ‘새 단어 범위’가 나와요. 여기서 Lv.1 기초(JLPT N5·TOPIK 1급 정도), Lv.2 초급(N4·2급), Lv.3 중급(N3·3급) 중 하나를 고르면 그 수준의 새 단어만 나와요. 음식·여행 같은 분류도 고를 수 있어요. ‘전체 분류’로 두면 쉬운 레벨부터 차례로 나와요. 범위를 바꿔도 이미 배운 단어의 복습은 그대로 나와요.'],
+      ['quiz', '퀴즈', '배운 단어로 4지선다 퀴즈를 풀어요. ‘문제 범위’에서 ‘분류·레벨’을 고르면 Lv.1~3이나 분류별로 풀 수 있어요. 틀린 단어는 오늘 학습에 다시 나와요.'],
+      ['list', '단어 목록', '맨 위 ‘전체 / Lv.1 / Lv.2 / Lv.3’ 버튼으로 수준별 단어를 모아 볼 수 있어요. 분류와 상태(새 단어·학습 중·외움·틀린 적 있음)로도 거를 수 있고, ‘한국어 가리기’·‘일본어 가리기’를 켜면 뜻을 가리고 스스로 확인해 볼 수 있어요.'],
       ['prefs', '설정', '하루 새 단어 수, 글자 크기, 문제 방향, 화면 모드(라이트·다크)를 바꿀 수 있어요.']],
     safeT: '안심하고 쓰세요', safe: ['회원가입·로그인이 없어요.', '이름·연락처 같은 개인정보를 받지 않아요.', '공부 기록은 서버로 보내지 않고 이 폰에만 저장돼요.'],
     shareT: '친구에게 공유하기', share: [['LINE으로 보낼 때', SITE + '?openExternalBrowser=1'], ['인스타그램·문자 등으로 보낼 때', SITE], ['이 사용법 페이지', SITE + 'guide.html']],
@@ -219,8 +220,9 @@ const T = {
     saveTip: '同じスマホでは、いつも同じ方法(同じブラウザ、またはホーム画面のアイコン)で開けば、記録がずっと続きます。',
     howT: '勉強のしかた',
     how: [['study', '今日の学習', '新しい単語は、まず意味と例文を見ます。少しあとにもう一度出たら思い出して「答えを見る」→「わからない・あいまい・わかる」をタップ。よく覚えた単語ほど、1・3・7・14・30・60日の間隔でまた出てきます。'],
-      ['quiz', 'クイズ', '覚えた単語で4択クイズ。間違えた単語は今日の学習にもう一度出てきます。'],
-      ['list', '単語リスト', 'レベル(Lv.1〜3)・カテゴリ別に見られます。「韓国語を隠す」「日本語を隠す」で問題を出し合ってみましょう。'],
+      ['arrow', 'レベル別に勉強する', '今日の学習の上にある「詳しく」をタップすると、下に「新しい単語の範囲」が出ます。ここで Lv.1 基礎(JLPT N5・TOPIK 1級くらい)、Lv.2 初級(N4・2級)、Lv.3 中級(N3・3級)から選ぶと、そのレベルの新しい単語だけが出てきます。食べ物・旅行などの分類も選べます。「すべて」のままなら、やさしいレベルから順に出てきます。範囲を変えても、もう覚えた単語の復習はそのまま出てきます。'],
+      ['quiz', 'クイズ', '覚えた単語で4択クイズ。「出題範囲」で「分類・レベル」を選ぶと、Lv.1〜3や分類ごとに解けます。間違えた単語は今日の学習にもう一度出てきます。'],
+      ['list', '単語リスト', 'いちばん上の「すべて / Lv.1 / Lv.2 / Lv.3」ボタンで、レベル別に単語をまとめて見られます。分類や状態(未学習・学習中・覚えた・間違えたことがある)でもしぼり込めます。「韓国語を隠す」「日本語を隠す」をオンにすると、意味を隠して自分で確かめられます。'],
       ['prefs', '設定', '1日の新しい単語の数、文字の大きさ、出題の方向、画面モード(ライト・ダーク)を変えられます。']],
     safeT: '安心して使えます', safe: ['会員登録・ログインはありません。', '名前や連絡先などの個人情報は受け取りません。', '勉強の記録はサーバーに送らず、このスマホだけに保存されます。'],
     shareT: '友だちにシェアする', share: [['LINEで送るとき', SITE + '?openExternalBrowser=1'], ['Instagram・メッセージなどで送るとき', SITE], ['この使い方ページ', SITE + 'guide.html?lang=ja']],
@@ -363,8 +365,8 @@ function render() {
   if (INAPP === 'ig') h += `<div class="inapp">${ic('warn')}<div><b>${esc(t.inIg[0])}</b><p>${esc(t.inIg[1])}</p></div></div>`;
   h += `<section class="card hero"><h1>${t.heroT.map(esc).join('<br>')}</h1><p>${esc(t.heroP)}</p></section>`;
   h += `<section class="card"><h2>${ic('arrow')}${esc(t.stepsT)}</h2>` + t.steps.map((s, n) => `<div class="step"><span class="num">${n + 1}</span><div><h3>${ic(s.i)}${esc(s.t)}</h3><p>${esc(s.d)}</p>${s.rows ? `<div class="rows">${s.rows.map(([k, v, d]) => d ? `<button type="button" class="row" data-demo="${d}" aria-expanded="false" aria-controls="demo-${d}"><span class="tag">${esc(k)}</span><span>${esc(v)}</span><span class="see">${esc(DEMO[lang].see)}${ic('down')}</span></button>${demoHTML(d, lang)}` : `<div class="row"><span class="tag">${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}</div>` : ''}${s.note ? `<div class="note">${ic('tip')}<span>${esc(s.note)}</span></div>` : ''}</div></div>`).join('') + `</section>`;
-  h += `<section class="card"><h2>${ic('save')}${esc(t.saveT)}</h2><div class="where"><div class="w1"><span>${ic('phone')}${esc(t.where[0])}</span><i>+</i><span>${ic('globe')}${esc(t.where[1])}</span></div><i class="dn">${ic('down')}</i><span class="eq">${ic('save')}${esc(t.where[2])}</span></div><ul class="ck">${t.save.map(([k, v]) => `<li><span class="mk ${k}">${ic(k)}</span><span>${esc(v)}</span></li>`).join('')}</ul><p class="tip">${esc(t.saveTip)}</p></section>`;
   h += `<section class="card"><h2>${ic('study')}${esc(t.howT)}</h2><div class="how">${t.how.map(([i, k, v]) => `<div class="hw"><b>${ic(i)}${esc(k)}</b><p>${esc(v)}</p></div>`).join('')}</div></section>`;
+  h += `<section class="card"><h2>${ic('save')}${esc(t.saveT)}</h2><div class="where"><div class="w1"><span>${ic('phone')}${esc(t.where[0])}</span><i>+</i><span>${ic('globe')}${esc(t.where[1])}</span></div><i class="dn">${ic('down')}</i><span class="eq">${ic('save')}${esc(t.where[2])}</span></div><ul class="ck">${t.save.map(([k, v]) => `<li><span class="mk ${k}">${ic(k)}</span><span>${esc(v)}</span></li>`).join('')}</ul><p class="tip">${esc(t.saveTip)}</p></section>`;
   h += `<section class="card safe"><h2>${ic('shield')}${esc(t.safeT)}</h2><ul class="ck">${t.safe.map(v => `<li><span class="mk ok">${ic('ok')}</span><span>${esc(v)}</span></li>`).join('')}</ul></section>`;
   h += `<section class="card"><h2>${ic('send')}${esc(t.shareT)}</h2><div class="share">${t.share.map(([k, u], n) => `<div class="sh"><b>${esc(k)}</b><div><code id="u${n}">${esc(u)}</code><button type="button" class="cp" data-copy="${n}">${ic('copy')}<span>${esc(t.copy)}</span></button></div></div>`).join('')}</div></section>`;
   h += `<a class="cta" href="./">${esc(t.cta)}${ic('arrow')}</a>`;
