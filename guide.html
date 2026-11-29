@@ -28,9 +28,12 @@
 --pri:#2F6FED;--pri2:#1E58CF;--pri-soft:#EAF1FE;--ja:#D7353D;--ja-soft:#FDECEC;--good:#12A06A;--good2:#0B8456;--good-soft:#E3F6EE;
 --warn:#F0A020;--warn-ink:#94570A;--warn-soft:#FFF3DC;--bad:#D7353D;--bad-soft:#FDECEC;--sh:0 1px 2px rgba(16,24,40,.05),0 2px 10px rgba(16,24,40,.06);
 --fko:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--fja:"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;--fui:var(--fko);color-scheme:light}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0F1216;--surface:#181C22;--surface2:#1F242B;--ink:#F1F3F5;--ink2:#D3D8DE;--sub:#9AA3AE;--line:#2A3038;--line2:#3B434D;
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0F1216;--surface:#181C22;--surface2:#1F242B;--ink:#F1F3F5;--ink2:#D3D8DE;--sub:#9AA3AE;--line:#2A3038;--line2:#3B434D;
 --pri:#4D8BF5;--pri2:#2F6FED;--pri-soft:rgba(77,139,245,.16);--ja:#FF7377;--ja-soft:rgba(255,115,119,.15);--good:#2DBE83;--good2:#1E9B69;--good-soft:rgba(45,190,131,.15);
 --warn:#F5A524;--warn-ink:#FFC266;--warn-soft:rgba(245,165,36,.15);--bad:#FF7377;--bad-soft:rgba(255,115,119,.14);--sh:0 1px 2px rgba(0,0,0,.3)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0F1216;--surface:#181C22;--surface2:#1F242B;--ink:#F1F3F5;--ink2:#D3D8DE;--sub:#9AA3AE;--line:#2A3038;--line2:#3B434D;
+--pri:#4D8BF5;--pri2:#2F6FED;--pri-soft:rgba(77,139,245,.16);--ja:#FF7377;--ja-soft:rgba(255,115,119,.15);--good:#2DBE83;--good2:#1E9B69;--good-soft:rgba(45,190,131,.15);
+--warn:#F5A524;--warn-ink:#FFC266;--warn-soft:rgba(245,165,36,.15);--bad:#FF7377;--bad-soft:rgba(255,115,119,.14);--sh:0 1px 2px rgba(0,0,0,.3)}
 :root[data-ui=ja]{--fui:"Noto Sans JP","Noto Sans KR","Hiragino Sans","Yu Gothic",sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -92,7 +95,6 @@ ul.ck li{display:flex;gap:.55rem;align-items:flex-start;font-size:.93rem;line-he
 .hw p{margin:0;color:var(--ink2);font-size:.88rem;line-height:1.55}
 .safe{border-color:rgba(18,160,106,.35)}
 .safe h2 .ic{color:var(--good2)}
-.who p{margin:0;color:var(--ink2);font-size:.93rem}
 .share{display:grid;gap:.55rem}
 .sh{background:var(--surface2);border:1px solid var(--line);border-radius:.9rem;padding:.6rem .7rem}
 .sh b{display:block;font-size:.85rem;color:var(--ink2);margin-bottom:.25rem}
@@ -108,6 +110,25 @@ ul.ck li{display:flex;gap:.55rem;align-items:flex-start;font-size:.93rem;line-he
 .inapp b{display:block;font-size:.98rem}
 .inapp p{margin:.15rem 0 0;font-size:.88rem;color:var(--ink2);line-height:1.55}
 .inapp a{display:inline-flex;align-items:center;gap:.35rem;margin-top:.55rem;min-height:2.6rem;padding:.3rem .9rem;border-radius:.8rem;background:var(--surface);border:1.5px solid var(--line2);box-shadow:0 2px 0 var(--line2);font-weight:800;font-size:.9rem;text-decoration:none}
+button.row{width:100%;text-align:left;cursor:pointer;color:inherit;flex-wrap:wrap;row-gap:.35rem}
+button.row>span:nth-child(2){flex:1 1 10rem}
+button.row .see{margin-left:auto;flex:none;align-self:center;display:inline-flex;align-items:center;gap:.2rem;padding:.15rem .5rem;border-radius:999px;background:var(--pri-soft);color:var(--pri);font-size:.74rem;font-weight:800;white-space:nowrap}
+button.row .see .ic{width:.9rem;height:.9rem;transition:transform .2s}
+button.row[aria-expanded=true]{border-color:var(--pri)}
+button.row[aria-expanded=true] .see .ic{transform:rotate(180deg)}
+.demo{margin:.1rem 0 .3rem;background:var(--surface2);border:1px solid var(--line);border-radius:.9rem;padding:.6rem .1rem .5rem}
+.demo .sw{margin:0 .7rem .4rem;font-size:.78rem;color:var(--sub);font-weight:700}
+.frames{display:flex;gap:.7rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 .7rem .4rem;-webkit-overflow-scrolling:touch}
+.fr{flex:0 0 9.6rem;margin:0;scroll-snap-align:start}
+.ph svg{display:block;width:100%;height:auto}
+.fr figcaption{display:flex;gap:.4rem;align-items:flex-start;margin-top:.4rem;font-size:.82rem;line-height:1.45;font-weight:700;color:var(--ink2)}
+.fr figcaption b{flex:none;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.75rem}
+.demo .dn2{margin:.3rem .7rem 0;font-size:.8rem;color:var(--sub);line-height:1.55}
+.hl{animation:hlp 1.6s ease-in-out infinite}
+.tap{animation:tapp 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes hlp{50%{opacity:.35}}
+@keyframes tapp{50%{transform:scale(1.6);opacity:.2}}
+@media (prefers-reduced-motion:reduce){.hl,.tap{animation:none}}
 .foot{font-size:.76rem;color:var(--sub);text-align:center;padding:.4rem 0 2.5rem}
 </style>
 </head>
@@ -158,7 +179,7 @@ const T = {
       { i: 'globe', t: '사파리·크롬으로 열기', d: '라인이나 인스타그램 앱 안에서 열면, 공부 기록이 그 앱 안에 따로 저장돼요.',
         rows: [['LINE', 'LINE으로 받은 단어장 링크는 누르면 바로 사파리·크롬에서 열려요. LINE 안에서 열렸다면 화면 위 안내의 ‘사파리·크롬으로 열기’를 누르세요.'], ['Instagram', 'DM에서 링크를 연 뒤 오른쪽 위 ⋯ → ‘외부 브라우저에서 열기’를 누르세요.']] },
       { i: 'home', t: '홈 화면에 추가', d: '앱처럼 아이콘을 눌러 바로 열 수 있어요.',
-        rows: [['iPhone', '사파리 아래쪽 공유 버튼 → ‘홈 화면에 추가’'], ['Android', '크롬 오른쪽 위 ⋮ → ‘홈 화면에 추가’']],
+        rows: [['iPhone', '사파리 ⋯ 버튼 → ‘공유’ → ‘홈 화면에 추가’', 'ios'], ['Android', '크롬 오른쪽 위 ⋮ → ‘홈 화면에 추가’', 'and']],
         note: '아이폰은 홈 화면 아이콘과 사파리의 기록이 서로 따로예요. 홈 화면에 추가한 뒤에는 아이콘으로만 여세요.' },
       { i: 'swap', t: '공부할 언어 고르기', d: '일본어를 공부하면 「한→日」, 한국어를 공부하면 「日→한」을 누르세요. 단어장 맨 위 버튼으로 언제든 바꿀 수 있어요.' }
     ],
@@ -170,10 +191,9 @@ const T = {
     how: [['study', '오늘 학습', '새 단어는 먼저 뜻과 예문을 봐요. 잠시 뒤 다시 나오면 떠올려 보고 ‘정답 확인’ → 모름·애매함·알아요를 눌러요. 잘 아는 단어일수록 1·3·7·14·30·60일 간격으로 다시 나와요.'],
       ['quiz', '퀴즈', '배운 단어로 4지선다 퀴즈를 풀어요. 틀린 단어는 오늘 학습에 다시 나와요.'],
       ['list', '단어 목록', '레벨(Lv.1~3)·분류별로 볼 수 있어요. ‘한국어 가리기’·‘일본어 가리기’로 서로 문제를 내 보세요.'],
-      ['prefs', '설정', '하루 새 단어 수, 글자 크기, 문제 방향을 바꿀 수 있어요.']],
+      ['prefs', '설정', '하루 새 단어 수, 글자 크기, 문제 방향, 화면 모드(라이트·다크)를 바꿀 수 있어요.']],
     safeT: '안심하고 쓰세요', safe: ['회원가입·로그인이 없어요.', '이름·연락처 같은 개인정보를 받지 않아요.', '공부 기록은 서버로 보내지 않고 이 폰에만 저장돼요.'],
-    whoT: '단어는 누가 관리하나요?', who: '단어 추가·수정은 단어장을 만든 사람이 직접 해요. 새 단어가 추가되면 자동으로 보이고, 내 공부 기록은 그대로 남아요.',
-    shareT: '친구에게 보내기', share: [['LINE으로 보낼 때', SITE + '?openExternalBrowser=1'], ['인스타그램·문자 등으로 보낼 때', SITE], ['이 사용법 페이지', SITE + 'guide.html']],
+    shareT: '친구에게 공유하기', share: [['LINE으로 보낼 때', SITE + '?openExternalBrowser=1'], ['인스타그램·문자 등으로 보낼 때', SITE], ['이 사용법 페이지', SITE + 'guide.html']],
     copy: '복사', copied: '복사했어요', copyFail: '길게 눌러 복사하세요',
     cta: '단어장 열기',
     inLine: ['LINE 앱 안에서 보고 있어요', '여기서 공부하면 기록이 LINE 안에 따로 저장돼요.', '사파리·크롬으로 열기'],
@@ -189,7 +209,7 @@ const T = {
       { i: 'globe', t: 'SafariかChromeで開く', d: 'LINEやInstagramのアプリ内で開くと、勉強の記録がそのアプリの中に別々に保存されます。',
         rows: [['LINE', 'LINEで届いた単語帳のリンクは、タップするとすぐSafari・Chromeで開きます。LINEの中で開いたときは、画面上の案内の「Safari・Chromeで開く」をタップしてください。'], ['Instagram', 'DMでリンクを開いたら、右上の ⋯ →「外部ブラウザで開く」をタップしてください。']] },
       { i: 'home', t: 'ホーム画面に追加', d: 'アプリのように、アイコンからすぐに開けます。',
-        rows: [['iPhone', 'Safari下の共有ボタン →「ホーム画面に追加」'], ['Android', 'Chrome右上の ⋮ →「ホーム画面に追加」']],
+        rows: [['iPhone', 'Safariの ⋯ ボタン →「共有」→「ホーム画面に追加」', 'ios'], ['Android', 'Chrome右上の ⋮ →「ホーム画面に追加」', 'and']],
         note: 'iPhoneでは、ホーム画面のアイコンとSafariの記録は別々です。追加したあとは、アイコンから開いてください。' },
       { i: 'swap', t: '勉強する言語を選ぶ', d: '韓国語を勉強するなら「日→한」、日本語を勉強するなら「한→日」をタップ。単語帳の上のボタンでいつでも切り替えられます。' }
     ],
@@ -201,10 +221,9 @@ const T = {
     how: [['study', '今日の学習', '新しい単語は、まず意味と例文を見ます。少しあとにもう一度出たら思い出して「答えを見る」→「わからない・あいまい・わかる」をタップ。よく覚えた単語ほど、1・3・7・14・30・60日の間隔でまた出てきます。'],
       ['quiz', 'クイズ', '覚えた単語で4択クイズ。間違えた単語は今日の学習にもう一度出てきます。'],
       ['list', '単語リスト', 'レベル(Lv.1〜3)・カテゴリ別に見られます。「韓国語を隠す」「日本語を隠す」で問題を出し合ってみましょう。'],
-      ['prefs', '設定', '1日の新しい単語の数、文字の大きさ、出題の方向を変えられます。']],
+      ['prefs', '設定', '1日の新しい単語の数、文字の大きさ、出題の方向、画面モード(ライト・ダーク)を変えられます。']],
     safeT: '安心して使えます', safe: ['会員登録・ログインはありません。', '名前や連絡先などの個人情報は受け取りません。', '勉強の記録はサーバーに送らず、このスマホだけに保存されます。'],
-    whoT: '単語は誰が管理しているの?', who: '単語の追加・修正は、この単語帳を作った人が行っています。新しい単語が増えると自動で表示され、自分の勉強の記録はそのまま残ります。',
-    shareT: '友だちに送る', share: [['LINEで送るとき', SITE + '?openExternalBrowser=1'], ['Instagram・メッセージなどで送るとき', SITE], ['この使い方ページ', SITE + 'guide.html?lang=ja']],
+    shareT: '友だちにシェアする', share: [['LINEで送るとき', SITE + '?openExternalBrowser=1'], ['Instagram・メッセージなどで送るとき', SITE], ['この使い方ページ', SITE + 'guide.html?lang=ja']],
     copy: 'コピー', copied: 'コピーしました', copyFail: '長押ししてコピーしてください',
     cta: '単語帳を開く',
     inLine: ['LINEアプリ内で開いています', 'ここで勉強すると、記録がLINEの中に別に保存されます。', 'Safari・Chromeで開く'],
@@ -212,6 +231,120 @@ const T = {
     foot: '韓日単語帳 · 한·일 단어장'
   }
 };
+
+const DEMO = {
+  ko: {
+    see: '그림으로 보기', hide: '그림 닫기', swipe: '옆으로 넘겨 보세요 →',
+    ios: [
+      '주소창 옆 ⋯ 버튼을 눌러요',
+      '메뉴에서 ‘공유’를 눌러요',
+      '아래로 내려서 ‘홈 화면에 추가’를 눌러요',
+      '오른쪽 위 ‘추가’를 눌러요',
+      '홈 화면에 아이콘이 생겨요. 이제 이 아이콘으로 여세요'
+    ],
+    iosNote: '화면 아래에 공유 버튼(네모에 위쪽 화살표)이 바로 보이는 아이폰(iOS 18 이하)은 그 버튼을 누르고 ‘홈 화면에 추가’로 가면 돼요. 목록에 안 보이면 맨 아래 ‘동작 편집’에서 추가할 수 있어요.',
+    and: [
+      '오른쪽 위 ⋮ 버튼을 눌러요',
+      '‘홈 화면에 추가’를 눌러요',
+      '‘추가’를 눌러요',
+      '홈 화면에 아이콘이 생겨요. 이제 이 아이콘으로 여세요'
+    ],
+    andNote: '메뉴에 ‘홈 화면에 추가’ 대신 ‘앱 설치’가 보이면 그걸 누르세요. 방법은 같아요.',
+    w: { url: 'alsrl3341.github.io', share: '공유', book: '책갈피 추가', tabs: '탭 보기', copy: '복사', read: '읽기 목록에 추가', add2home: '홈 화면에 추가', cancel: '취소', add: '추가', webapp: '웹 앱으로 열기', name: '한·일 단어장', newtab: '새 탭', hist: '방문 기록', dl: '다운로드', install: '앱 설치' }
+  },
+  ja: {
+    see: '画像で見る', hide: '画像を閉じる', swipe: '横にスワイプして見てください →',
+    ios: [
+      'アドレスバーの横の ⋯ ボタンをタップ',
+      'メニューの「共有」をタップ',
+      '下にスクロールして「ホーム画面に追加」をタップ',
+      '右上の「追加」をタップ',
+      'ホーム画面にアイコンができます。これからはこのアイコンから開いてください'
+    ],
+    iosNote: '画面の下に共有ボタン(四角に上向きの矢印)がすぐ見えるiPhone(iOS 18以前)は、そのボタンから「ホーム画面に追加」へ進んでください。一覧にない場合は、いちばん下の「アクションを編集」から追加できます。',
+    and: [
+      '右上の ⋮ ボタンをタップ',
+      '「ホーム画面に追加」をタップ',
+      '「追加」をタップ',
+      'ホーム画面にアイコンができます。これからはこのアイコンから開いてください'
+    ],
+    andNote: 'メニューに「ホーム画面に追加」ではなく「アプリをインストール」と出たら、そちらをタップしてください。手順は同じです。',
+    w: { url: 'alsrl3341.github.io', share: '共有', book: 'ブックマークを追加', tabs: 'タブを表示', copy: 'コピー', read: 'リーディングリストに追加', add2home: 'ホーム画面に追加', cancel: 'キャンセル', add: '追加', webapp: 'Webアプリとして開く', name: '韓日単語帳', newtab: '新しいタブ', hist: '履歴', dl: 'ダウンロード', install: 'アプリをインストール' }
+  }
+};
+const svgT = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 9}" font-weight="${o.fw || 500}" fill="${o.c || '#1C1C1E'}" text-anchor="${o.a || 'start'}" font-family="'Noto Sans KR','Noto Sans JP','Apple SD Gothic Neo','Hiragino Sans',sans-serif">${esc(s)}</text>`;
+const ring = (x, y, w, h, r) => `<rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="#FF3B30" stroke-width="2.5"/>`;
+const tapDot = (cx, cy) => `<circle class="tap" cx="${cx}" cy="${cy}" r="6" fill="#FF3B30" fill-opacity=".35"/>`;
+function pageBG(top, name) {
+  // the word-book page as it looks inside the browser
+  const y0 = top;
+  return `<rect x="8" y="${y0}" width="164" height="34" fill="#FFFFFF"/><rect x="16" y="${y0 + 7}" width="20" height="20" rx="6" fill="#2F6FED"/>${svgT(26, y0 + 21, '한日', { fs: 8, fw: 800, c: '#fff', a: 'middle' })}${svgT(42, y0 + 21, name, { fs: 10, fw: 800 })}
+  <rect x="8" y="${y0 + 34}" width="164" height="400" fill="#F2F4F7"/>
+  <rect x="16" y="${y0 + 44}" width="148" height="54" rx="10" fill="#fff"/><rect x="24" y="${y0 + 54}" width="70" height="7" rx="3.5" fill="#DDE2E8"/><rect x="24" y="${y0 + 68}" width="110" height="7" rx="3.5" fill="#EEF1F4"/><rect x="24" y="${y0 + 81}" width="90" height="7" rx="3.5" fill="#EEF1F4"/>
+  <rect x="16" y="${y0 + 106}" width="148" height="96" rx="10" fill="#fff"/><rect x="24" y="${y0 + 118}" width="54" height="7" rx="3.5" fill="#DDE2E8"/><rect x="40" y="${y0 + 136}" width="100" height="22" rx="6" fill="#EAF1FE"/><rect x="24" y="${y0 + 172}" width="132" height="20" rx="7" fill="#2F6FED"/>
+  <rect x="16" y="${y0 + 210}" width="148" height="60" rx="10" fill="#fff"/><rect x="24" y="${y0 + 222}" width="80" height="7" rx="3.5" fill="#DDE2E8"/><rect x="24" y="${y0 + 236}" width="120" height="7" rx="3.5" fill="#EEF1F4"/>`;
+}
+function phone(inner, dark) {
+  return `<svg viewBox="0 0 180 360" role="img" aria-hidden="true"><defs><clipPath id="scr"><rect x="8" y="8" width="164" height="344" rx="22"/></clipPath></defs>
+  <rect x="1" y="1" width="178" height="358" rx="29" fill="#1C1C1E"/><g clip-path="url(#scr)"><rect x="8" y="8" width="164" height="344" fill="${dark ? '#000' : '#F2F4F7'}"/>${inner}</g>
+  <rect x="66" y="14" width="48" height="13" rx="6.5" fill="#1C1C1E"/></svg>`;
+}
+const statusBar = (c = '#1C1C1E') => `${svgT(26, 23, '9:41', { fs: 8, fw: 700, c })}<rect x="140" y="16" width="16" height="8" rx="2" fill="none" stroke="${c}" stroke-width="1"/><rect x="141.5" y="17.5" width="11" height="5" rx="1" fill="${c}"/>`;
+const homeGrid = (w, label) => {
+  const cols = ['#34C759', '#FF9500', '#5856D6', '#FF2D55', '#5AC8FA', '#FFCC00', '#AF52DE', '#FF3B30', '#30B0C7', '#8E8E93', '#007AFF'];
+  let g = `<rect x="8" y="8" width="164" height="344" fill="url(#wp)"/><defs><linearGradient id="wp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FA7F5"/><stop offset="1" stop-color="#F3A6B6"/></linearGradient></defs>` + statusBar('#fff');
+  let k = 0;
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+    const x = 20 + c * 37, y = 44 + r * 50;
+    if (r === 2 && c === 1) {
+      g += `<rect x="${x}" y="${y}" width="29" height="29" rx="8" fill="#2F6FED"/>${svgT(x + 14.5, y + 19, '한日', { fs: 9, fw: 800, c: '#fff', a: 'middle' })}${svgT(x + 14.5, y + 40, label, { fs: 6.5, fw: 700, c: '#fff', a: 'middle' })}` + ring(x - 4, y - 4, 37, 49, 10);
+    } else if (!(r === 3 && c > 1)) g += `<rect x="${x}" y="${y}" width="29" height="29" rx="8" fill="${cols[k++ % cols.length]}" opacity=".9"/>`;
+  }
+  return g + `<rect x="22" y="300" width="136" height="40" rx="16" fill="#fff" fill-opacity=".35"/>` + [0, 1, 2, 3].map(i => `<rect x="${30 + i * 32}" y="306" width="27" height="27" rx="8" fill="#fff" fill-opacity=".8"/>`).join('');
+};
+function iosFrame(n, w) {
+  if (n === 0) return phone(statusBar() + pageBG(30, w.name) + `<rect x="8" y="300" width="164" height="52" fill="#F2F4F7" fill-opacity=".6"/>
+    <circle cx="27" cy="322" r="13" fill="#fff" stroke="#D1D1D6"/>${svgT(27, 326, '‹', { fs: 14, fw: 700, a: 'middle' })}
+    <rect x="45" y="309" width="92" height="26" rx="13" fill="#fff" stroke="#D1D1D6"/>${svgT(91, 325, w.url, { fs: 7, a: 'middle', c: '#3C3C43' })}
+    <circle cx="154" cy="322" r="13" fill="#fff" stroke="#D1D1D6"/>${svgT(154, 325, '⋯', { fs: 13, fw: 800, a: 'middle' })}` + ring(138, 306, 32, 32, 16) + tapDot(154, 322));
+  if (n === 1) return phone(statusBar() + pageBG(30, w.name) + `<rect x="8" y="8" width="164" height="344" fill="#000" fill-opacity=".18"/>
+    <rect x="62" y="196" width="104" height="100" rx="14" fill="#fff"/>
+    ${svgT(76, 218, w.share, { fs: 9.5, fw: 700 })}<path d="M152 209v10M148 212l4-4 4 4M146 214v7h12v-7" fill="none" stroke="#007AFF" stroke-width="1.3"/>
+    <line x1="70" y1="229" x2="158" y2="229" stroke="#E5E5EA"/>${svgT(76, 248, w.book, { fs: 8.5 })}<line x1="70" y1="260" x2="158" y2="260" stroke="#E5E5EA"/>${svgT(76, 279, w.tabs, { fs: 8.5 })}` + ring(64, 199, 100, 28, 10)
+    + `<circle cx="27" cy="322" r="13" fill="#fff"/><rect x="45" y="309" width="92" height="26" rx="13" fill="#fff"/><circle cx="154" cy="322" r="13" fill="#fff"/>${svgT(154, 325, '⋯', { fs: 13, fw: 800, a: 'middle' })}`);
+  if (n === 2) return phone(statusBar() + pageBG(30, w.name) + `<rect x="8" y="8" width="164" height="344" fill="#000" fill-opacity=".25"/>
+    <rect x="8" y="112" width="164" height="260" rx="18" fill="#F2F2F7"/><rect x="74" y="118" width="32" height="4" rx="2" fill="#C7C7CC"/>
+    <rect x="18" y="130" width="22" height="22" rx="6" fill="#2F6FED"/>${svgT(29, 145, '한日', { fs: 7, fw: 800, c: '#fff', a: 'middle' })}${svgT(46, 140, w.name, { fs: 8.5, fw: 700 })}${svgT(46, 151, w.url, { fs: 6.5, c: '#8E8E93' })}
+    ${[0, 1, 2, 3].map(i => `<circle cx="${33 + i * 38}" cy="${178}" r="13" fill="#fff"/>`).join('')}
+    <rect x="16" y="200" width="148" height="104" rx="10" fill="#fff"/>
+    ${svgT(26, 220, w.copy, { fs: 8.5 })}<line x1="22" y1="229" x2="158" y2="229" stroke="#E5E5EA"/>${svgT(26, 248, w.read, { fs: 8.5 })}<line x1="22" y1="258" x2="158" y2="258" stroke="#E5E5EA"/>
+    ${svgT(26, 280, w.add2home, { fs: 9, fw: 700 })}<rect x="144" y="271" width="11" height="11" rx="3" fill="none" stroke="#1C1C1E" stroke-width="1.2"/><path d="M149.5 274v5M147 276.5h5" stroke="#1C1C1E" stroke-width="1.2"/>` + ring(18, 263, 144, 28, 8)
+    + `<path d="M160 214v12m-3-3 3 3 3-3" stroke="#8E8E93" stroke-width="1.2" fill="none"/>`);
+  if (n === 3) return phone(`<rect x="8" y="8" width="164" height="344" fill="#F2F2F7"/>` + statusBar() + `
+    ${svgT(16, 48, w.cancel, { fs: 7, c: '#007AFF' })}${svgT(92, 48, w.add2home, { fs: 7.5, fw: 800, a: 'middle' })}${svgT(162, 48, w.add, { fs: 9.5, fw: 800, c: '#007AFF', a: 'end' })}` + ring(136, 34, 32, 20, 8) + `
+    <rect x="16" y="66" width="148" height="66" rx="10" fill="#fff"/><rect x="26" y="78" width="40" height="40" rx="10" fill="#2F6FED"/>${svgT(46, 103, '한日', { fs: 11, fw: 800, c: '#fff', a: 'middle' })}
+    ${svgT(74, 94, w.name, { fs: 9, fw: 700 })}<line x1="74" y1="101" x2="156" y2="101" stroke="#E5E5EA"/>${svgT(74, 115, w.url, { fs: 6.5, c: '#8E8E93' })}
+    <rect x="16" y="142" width="148" height="30" rx="10" fill="#fff"/>${svgT(26, 161, w.webapp, { fs: 8.5 })}<rect x="134" y="149" width="24" height="15" rx="7.5" fill="#34C759"/><circle cx="150.5" cy="156.5" r="6" fill="#fff"/>`);
+  return phone(homeGrid(w, w.name));
+}
+function andFrame(n, w) {
+  const bar = `<rect x="8" y="30" width="164" height="30" fill="#fff"/><rect x="16" y="36" width="126" height="18" rx="9" fill="#F1F3F4"/>${svgT(26, 48, w.url, { fs: 7, c: '#3C4043' })}<circle cx="156" cy="40" r="1.6" fill="#3C4043"/><circle cx="156" cy="45" r="1.6" fill="#3C4043"/><circle cx="156" cy="50" r="1.6" fill="#3C4043"/>`;
+  const page = statusBar() + `<g transform="translate(0 30)">${pageBG(30, w.name)}</g>` + bar;
+  if (n === 0) return phone(page + ring(145, 33, 22, 24, 8) + tapDot(156, 45));
+  if (n === 1) return phone(page + `<rect x="8" y="8" width="164" height="344" fill="#000" fill-opacity=".12"/>
+    <rect x="58" y="34" width="110" height="170" rx="8" fill="#fff"/>
+    ${[w.newtab, w.hist, w.dl].map((s, i) => svgT(70, 58 + i * 24, s, { fs: 8.5 })).join('')}
+    <line x1="58" y1="122" x2="168" y2="122" stroke="#E8EAED"/>${svgT(70, 142, w.add2home, { fs: 9, fw: 700 })}${svgT(70, 168, w.install, { fs: 8, c: '#5F6368' })}` + ring(61, 128, 104, 22, 6));
+  if (n === 2) return phone(page + `<rect x="8" y="8" width="164" height="344" fill="#000" fill-opacity=".35"/>
+    <rect x="20" y="120" width="140" height="110" rx="16" fill="#fff"/>${svgT(34, 142, w.add2home, { fs: 10, fw: 800 })}
+    <rect x="34" y="154" width="26" height="26" rx="7" fill="#2F6FED"/>${svgT(47, 171, '한日', { fs: 8, fw: 800, c: '#fff', a: 'middle' })}${svgT(68, 171, w.name, { fs: 9 })}<line x1="68" y1="177" x2="146" y2="177" stroke="#1A73E8"/>
+    ${svgT(104, 214, w.cancel, { fs: 8.5, fw: 700, c: '#1A73E8', a: 'end' })}${svgT(146, 214, w.add, { fs: 9, fw: 800, c: '#1A73E8', a: 'end' })}` + ring(124, 200, 30, 22, 8));
+  return phone(homeGrid(w, w.name));
+}
+function demoHTML(kind, lg) {
+  const d = DEMO[lg], steps = kind === 'ios' ? d.ios : d.and, fr = kind === 'ios' ? iosFrame : andFrame;
+  return `<div class="demo" id="demo-${kind}" hidden><p class="sw">${esc(d.swipe)}</p><div class="frames">${steps.map((s, i) => `<figure class="fr"><div class="ph">${fr(i, d.w).replace(/id="(scr|wp)"/g, `id="$1-${kind}${i}"`).replace(/url\(#(scr|wp)\)/g, `url(#$1-${kind}${i})`)}</div><figcaption><b>${i + 1}</b><span>${esc(s)}</span></figcaption></figure>`).join('')}</div><p class="dn2">${esc(kind === 'ios' ? d.iosNote : d.andNote)}</p></div>`;
+}
 
 const UA = navigator.userAgent || '';
 const INAPP = /\sLine\/\d/i.test(UA) ? 'line' : /Instagram/i.test(UA) ? 'ig' : '';
@@ -222,6 +355,7 @@ let lang = qs.get('lang');
 if (!ok(lang)) { try { lang = localStorage.getItem('futari-guide-lang'); } catch (e) {} }
 if (!ok(lang)) { try { const s = JSON.parse(localStorage.getItem('futari-tango-v1') || 'null'); if (s && s.mode) lang = s.mode === 'jp' ? 'ja' : 'ko'; } catch (e) {} }
 if (!ok(lang)) lang = /^ja/i.test(navigator.language || '') ? 'ja' : 'ko';
+try { const st = JSON.parse(localStorage.getItem('futari-tango-v1') || 'null'); if (st && (st.theme === 'light' || st.theme === 'dark')) { document.documentElement.dataset.theme = st.theme; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = st.theme === 'dark' ? '#181C22' : '#FFFFFF'; } } catch (e) {}
 
 function render() {
   const t = T[lang], r = document.documentElement, f = lang === 'ja' ? 'fja' : 'fko';
@@ -232,11 +366,10 @@ function render() {
   if (INAPP === 'line') h += `<div class="inapp">${ic('warn')}<div><b>${esc(t.inLine[0])}</b><p>${esc(t.inLine[1])}</p><a href="${esc(location.origin + location.pathname + '?' + (lang === 'ja' ? 'lang=ja&' : '') + 'openExternalBrowser=1')}">${ic('out')}${esc(t.inLine[2])}</a></div></div>`;
   if (INAPP === 'ig') h += `<div class="inapp">${ic('warn')}<div><b>${esc(t.inIg[0])}</b><p>${esc(t.inIg[1])}</p></div></div>`;
   h += `<section class="card hero"><h1>${t.heroT.map(esc).join('<br>')}</h1><p>${esc(t.heroP)}</p></section>`;
-  h += `<section class="card"><h2>${ic('arrow')}${esc(t.stepsT)}</h2>` + t.steps.map((s, n) => `<div class="step"><span class="num">${n + 1}</span><div><h3>${ic(s.i)}${esc(s.t)}</h3><p>${esc(s.d)}</p>${s.rows ? `<div class="rows">${s.rows.map(([k, v]) => `<div class="row"><span class="tag">${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}</div>` : ''}${s.note ? `<div class="note">${ic('tip')}<span>${esc(s.note)}</span></div>` : ''}</div></div>`).join('') + `</section>`;
+  h += `<section class="card"><h2>${ic('arrow')}${esc(t.stepsT)}</h2>` + t.steps.map((s, n) => `<div class="step"><span class="num">${n + 1}</span><div><h3>${ic(s.i)}${esc(s.t)}</h3><p>${esc(s.d)}</p>${s.rows ? `<div class="rows">${s.rows.map(([k, v, d]) => d ? `<button type="button" class="row" data-demo="${d}" aria-expanded="false" aria-controls="demo-${d}"><span class="tag">${esc(k)}</span><span>${esc(v)}</span><span class="see">${esc(DEMO[lang].see)}${ic('down')}</span></button>${demoHTML(d, lang)}` : `<div class="row"><span class="tag">${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}</div>` : ''}${s.note ? `<div class="note">${ic('tip')}<span>${esc(s.note)}</span></div>` : ''}</div></div>`).join('') + `</section>`;
   h += `<section class="card"><h2>${ic('save')}${esc(t.saveT)}</h2><div class="where"><div class="w1"><span>${ic('phone')}${esc(t.where[0])}</span><i>+</i><span>${ic('globe')}${esc(t.where[1])}</span></div><i class="dn">${ic('down')}</i><span class="eq">${ic('save')}${esc(t.where[2])}</span></div><ul class="ck">${t.save.map(([k, v]) => `<li><span class="mk ${k}">${ic(k)}</span><span>${esc(v)}</span></li>`).join('')}</ul><p class="tip">${esc(t.saveTip)}</p></section>`;
   h += `<section class="card"><h2>${ic('study')}${esc(t.howT)}</h2><div class="how">${t.how.map(([i, k, v]) => `<div class="hw"><b>${ic(i)}${esc(k)}</b><p>${esc(v)}</p></div>`).join('')}</div></section>`;
   h += `<section class="card safe"><h2>${ic('shield')}${esc(t.safeT)}</h2><ul class="ck">${t.safe.map(v => `<li><span class="mk ok">${ic('ok')}</span><span>${esc(v)}</span></li>`).join('')}</ul></section>`;
-  h += `<section class="card who"><h2>${ic('pen')}${esc(t.whoT)}</h2><p>${esc(t.who)}</p></section>`;
   h += `<section class="card"><h2>${ic('send')}${esc(t.shareT)}</h2><div class="share">${t.share.map(([k, u], n) => `<div class="sh"><b>${esc(k)}</b><div><code id="u${n}">${esc(u)}</code><button type="button" class="cp" data-copy="${n}">${ic('copy')}<span>${esc(t.copy)}</span></button></div></div>`).join('')}</div></section>`;
   h += `<a class="cta" href="./">${esc(t.cta)}${ic('arrow')}</a>`;
   const m = document.getElementById('main'); m.innerHTML = h; m.className = 'wrap ' + f;
@@ -245,6 +378,8 @@ function render() {
 document.addEventListener('click', e => {
   const l = e.target.closest('[data-lang]');
   if (l) { lang = l.dataset.lang; try { localStorage.setItem('futari-guide-lang', lang); } catch (x) {} render(); return; }
+  const dm = e.target.closest('[data-demo]');
+  if (dm) { const box = document.getElementById('demo-' + dm.dataset.demo), open = box.hidden; box.hidden = !open; dm.setAttribute('aria-expanded', String(open)); dm.querySelector('.see').firstChild.textContent = open ? DEMO[lang].hide : DEMO[lang].see; if (open) box.querySelector('.frames').scrollLeft = 0; return; }
   const b = e.target.closest('[data-copy]'); if (!b) return;
   const t = T[lang], n = +b.dataset.copy, url = t.share[n][1], span = b.querySelector('span');
   const done = msg => { span.textContent = msg; b.classList.add('done'); setTimeout(() => { span.textContent = t.copy; b.classList.remove('done'); }, 1800); };

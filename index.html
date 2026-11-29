@@ -467,11 +467,11 @@ const T = {
       cover: '눌러서 보기', none: '찾는 단어가 없어요.', count: n => `${n}개`, due: d => d <= 0 ? '오늘 복습할 단어예요' : `${d}일 뒤 복습`, unseen: '아직 학습 전이에요',
       stName: ['새 단어', '학습 중', '외움'], wrongMark: '틀린 적 있음', tapHint: '단어를 누르면 예문과 발음을 볼 수 있어요.' },
     p: { perDay: '하루 새 단어 수', dir: '학습 카드 문제 방향', dirs: ['단어 → 뜻', '뜻 → 단어', '섞어서'], dirNote: '"뜻 → 단어"는 한국어 뜻을 보고 일본어를 떠올리는 연습이에요. 말하기에 도움이 돼요.',
-      fs: '글자 크기', fss: ['보통', '크게', '아주 크게'], furi: '한자 위 읽기 (후리가나)', pron: '일본어 한글 발음 표시', on: '보이기', off: '숨기기',
+      theme: '화면 모드', themes: ['자동', '라이트', '다크'], themeNote: '자동은 휴대폰의 라이트·다크 설정을 따라가요.', fs: '글자 크기', fss: ['보통', '크게', '아주 크게'], furi: '한자 위 읽기 (후리가나)', pron: '일본어 한글 발음 표시', on: '보이기', off: '숨기기',
       voice: '발음 듣기', vC: 'Claude 음성으로 들려줘요.', vW: '이 기기의 음성으로 들려줘요. 일본어·한국어 음성이 없으면 소리가 안 날 수 있어요.', vN: '이 기기에서는 발음 듣기를 쓸 수 없어요.',
       save: '진도 저장', sA: 'Claude 계정에 저장돼요. 다른 기기에서도 이어서 할 수 있어요.', sL: '이 브라우저에 저장돼요. 방문 기록을 지우면 진도도 지워져요.',
       keys: '키보드: Space 정답 확인 · 1 2 3 평가 · 퀴즈는 1~4로 선택', reset: '일본어 공부 진도 초기화', resetQ: '일본어 공부 진도를 모두 지울까요? 되돌릴 수 없어요.', yes: '지우기', no: '취소',
-      tog: '둘이 함께 쓰는 법', guide: '사용법', guideBtn: '사용법 보기', guideNote: '기록이 저장되는 방식, 홈 화면에 추가하는 법, 친구에게 보낼 링크를 정리했어요.',
+      tog: '둘이 함께 쓰는 법', guide: '사용법', guideBtn: '사용법 보기', guideNote: '기록이 저장되는 방식, 홈 화면에 추가하는 법, 친구에게 공유할 링크를 정리했어요.',
       tips: ['각자 자기 휴대폰에서 열고 공부할 방향을 고르세요. 진도는 사람마다 따로 저장돼요.', '"오늘의 한마디"는 같은 날 둘에게 같은 문장이 나와요. 통화할 때 서로에게 말해 보세요.',
         '단어 목록에서 한 사람은 "한국어 가리기", 다른 사람은 "일본어 가리기"를 켜고 서로 문제를 내 보세요.', '휴대폰 브라우저의 공유 메뉴에서 "홈 화면에 추가"를 누르면 앱처럼 쓸 수 있어요.'] },
     foot: (n, v) => `단어 ${n}개 · 데이터 ${v} · 뜻과 발음 표기는 학습용으로 정리한 것이라 교재와 조금 다를 수 있어요.` },
@@ -499,11 +499,11 @@ const T = {
       cover: 'タップで表示', none: '単語が見つかりません。', count: n => `${n}個`, due: d => d <= 0 ? '今日復習する単語です' : `${d}日後に復習`, unseen: 'まだ学習していません',
       stName: ['未学習', '学習中', '覚えた'], wrongMark: '間違えたことがある', tapHint: '単語をタップすると、例文と発音を見られます。' },
     p: { perDay: '1日の新しい単語の数', dir: '学習カードの出題方向', dirs: ['単語 → 意味', '意味 → 単語', 'ミックス'], dirNote: '「意味 → 単語」は、日本語の意味を見て韓国語を思い出す練習です。話す力がつきます。',
-      fs: '文字の大きさ', fss: ['ふつう', '大きめ', 'とても大きく'], furi: 'ふりがな', pron: '韓国語のカタカナ読みを表示', on: '表示', off: '非表示',
+      theme: '画面モード', themes: ['自動', 'ライト', 'ダーク'], themeNote: '自動はスマホのライト・ダーク設定に合わせます。', fs: '文字の大きさ', fss: ['ふつう', '大きめ', 'とても大きく'], furi: 'ふりがな', pron: '韓国語のカタカナ読みを表示', on: '表示', off: '非表示',
       voice: '発音を聞く', vC: 'Claudeの音声で読み上げます。', vW: 'この端末の音声で読み上げます。韓国語・日本語の音声がないと鳴らないことがあります。', vN: 'この端末では発音を聞けません。',
       save: '進み具合の保存', sA: 'Claudeのアカウントに保存されます。別の端末でも続きから使えます。', sL: 'このブラウザに保存されます。閲覧履歴を消すと進み具合も消えます。',
       keys: 'キーボード:Space 答えを見る・1 2 3 評価・クイズは1〜4で選択', reset: '韓国語の勉強の進み具合をリセット', resetQ: '韓国語の勉強の進み具合をすべて消しますか?元に戻せません。', yes: '消す', no: 'キャンセル',
-      tog: 'ふたりで使うには', guide: '使い方', guideBtn: '使い方を見る', guideNote: '記録の保存のしくみ、ホーム画面への追加、友だちに送るリンクをまとめました。',
+      tog: 'ふたりで使うには', guide: '使い方', guideBtn: '使い方を見る', guideNote: '記録の保存のしくみ、ホーム画面への追加、友だちにシェアするリンクをまとめました。',
       tips: ['それぞれ自分のスマホで開いて、勉強する方向を選んでください。進み具合は人ごとに保存されます。', '「今日のひとこと」は、同じ日はふたりに同じ文が出ます。電話のときにお互いに言ってみましょう。',
         '単語リストで、ひとりは「韓国語を隠す」、もうひとりは「日本語を隠す」にして、問題を出し合いましょう。', 'ブラウザの共有メニューから「ホーム画面に追加」すると、アプリのように使えます。'] },
     foot: (n, v) => `単語${n}個 · データ ${v} · 意味と読み方は学習用にまとめたもので、教科書と少し違うことがあります。` }
@@ -528,8 +528,8 @@ const ic = (k, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hid
 const LS = 'futari-tango-v1';
 const INT = [0, 1, 3, 7, 14, 30, 60];
 const newP = () => ({ c: {}, nd: 0, nn: 0, ex: 0, log: {} });
-const DEF = () => ({ v: 1, mode: null, perDay: 10, furi: true, pron: true, dir: 'fwd', scope: 'all', fs: 0, wk: false, qp: 'learned', qt: 'mix', qcat: (CATS[0] || {}).key || '', at: 0, p: { kr: newP(), jp: newP() } });
-const fix = s => { s = Object.assign(DEF(), s || {}); s.p = Object.assign(DEF().p, s.p || {}); for (const k of ['kr', 'jp']) s.p[k] = Object.assign(newP(), s.p[k] || {}); if (s.scope !== 'all' && !/^lv[1-3]$/.test(s.scope) && !CATS.some(c => c.key === s.scope)) s.scope = 'all'; if (!/^lv[1-3]$/.test(s.qcat) && !CATS.some(c => c.key === s.qcat)) s.qcat = (CATS[0] || {}).key || ''; return s; };
+const DEF = () => ({ v: 1, mode: null, theme: 'auto', perDay: 10, furi: true, pron: true, dir: 'fwd', scope: 'all', fs: 0, wk: false, qp: 'learned', qt: 'mix', qcat: (CATS[0] || {}).key || '', at: 0, p: { kr: newP(), jp: newP() } });
+const fix = s => { s = Object.assign(DEF(), s || {}); s.p = Object.assign(DEF().p, s.p || {}); for (const k of ['kr', 'jp']) s.p[k] = Object.assign(newP(), s.p[k] || {}); if (s.scope !== 'all' && !/^lv[1-3]$/.test(s.scope) && !CATS.some(c => c.key === s.scope)) s.scope = 'all'; if (!/^lv[1-3]$/.test(s.qcat) && !CATS.some(c => c.key === s.qcat)) s.qcat = (CATS[0] || {}).key || ''; if (!['auto', 'light', 'dark'].includes(s.theme)) s.theme = 'auto'; if (![5, 10, 20, 30, 50].includes(s.perDay)) s.perDay = s.perDay > 10 ? 20 : 10; return s; };
 let S = DEF();
 try { const j = JSON.parse(localStorage.getItem(LS) || 'null'); if (j && j.v === 1) S = fix(j); } catch (e) {}
 const P = () => S.p[S.mode];
@@ -724,11 +724,10 @@ function doneHTML(s) {
 }
 function phraseHTML() {
   const cp = WORDS.filter(w => w.cat === 'couple'); if (!cp.length) return '';
-  const w = cp[today() % cp.length], t = L(), sub = S.mode ? t.phraseSub : T.kr.phraseSub + ' ' + T.jp.phraseSub;
+  const w = cp[today() % cp.length], t = L();
   return `<section class="panel"><div class="panel-h"><h2>${esc(S.mode === 'jp' ? T.jp.phrase : T.kr.phrase)}</h2><span class="${S.mode === 'jp' ? 'kof' : 'jaf'}" lang="${S.mode === 'jp' ? 'ko' : 'ja'}">${S.mode === 'jp' ? '오늘의 한마디' : '今日のひとこと'}</span></div>
     <div class="pl"><span class="lt ko">${esc(t.lang.ko)}</span><div class="pt"><b class="kof" lang="ko">${esc(w.ko)}</b><small class="jaf" lang="ja">${esc(w.kp)}</small></div>${spk(w.ko, 'ko')}</div>
-    <div class="pl"><span class="lt ja">${esc(t.lang.ja)}</span><div class="pt"><b class="jaf" lang="ja">${ruby(w.ja, true)}</b><small>${esc(w.hg)}</small></div>${spk(w.jp, 'ja')}</div>
-    <p class="muted">${esc(sub)}</p></section>`;
+    <div class="pl"><span class="lt ja">${esc(t.lang.ja)}</span><div class="pt"><b class="jaf" lang="ja">${ruby(w.ja, true)}</b><small>${esc(w.hg)}</small></div>${spk(w.jp, 'ja')}</div></section>`;
 }
 function studyHTML() {
   ensureQ();
@@ -861,14 +860,14 @@ function prefsHTML() {
   const seg = (act, cur, list, cls) => `<div class="seg ${cls}">${list.map(([v, lab]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${String(cur) === String(v)}">${esc(lab)}</button>`).join('')}</div>`;
   return `<section class="panel fade"><div class="panel-h"><h2>${esc(t.tabs[3])}</h2></div>
     <div class="pref"><h3>${esc(tp.guide)}</h3><a class="btn sm wide" href="${guideUrl()}">${ic('study')}${esc(tp.guideBtn)}</a><p>${esc(tp.guideNote)}</p></div>
-    <div class="pref"><h3>${esc(tp.perDay)}</h3>${seg('pd', S.perDay, [5, 10, 15, 20, 30].map(n => [n, String(n)]), 's5')}</div>
+    <div class="pref"><h3>${esc(tp.perDay)}</h3>${seg('pd', S.perDay, [5, 10, 20, 30, 50].map(n => [n, String(n)]), 's5')}</div>
     <div class="pref"><h3>${esc(tp.dir)}</h3>${seg('dirp', S.dir, [['fwd', tp.dirs[0]], ['rev', tp.dirs[1]], ['mix', tp.dirs[2]]], 's3')}<p>${esc(tp.dirNote)}</p></div>
     <div class="pref"><h3>${esc(tp.fs)}</h3>${seg('fs', S.fs, [[0, tp.fss[0]], [1, tp.fss[1]], [2, tp.fss[2]]], 's3')}</div>
     ${S.mode === 'kr' ? `<div class="pref"><h3>${esc(tp.furi)}</h3>${seg('furi', S.furi ? 1 : 0, [[1, tp.on], [0, tp.off]], 's2')}</div>` : ''}
     <div class="pref"><h3>${esc(tp.pron)}</h3>${seg('pron', S.pron ? 1 : 0, [[1, tp.on], [0, tp.off]], 's2')}</div>
     <div class="pref"><h3>${esc(tp.voice)}</h3><p>${esc(voice === 'claude' ? tp.vC : voice === 'web' ? tp.vW : tp.vN)}</p></div>
     <div class="pref"><h3>${esc(tp.save)}</h3><p>${esc(store === 'account' ? tp.sA : tp.sL)}</p><p>${esc(tp.keys)}</p></div>
-    <div class="pref"><h3>${esc(tp.tog)}</h3><ol>${tp.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+    <div class="pref"><h3>${esc(tp.theme)}</h3>${seg('theme', S.theme, [['auto', tp.themes[0]], ['light', tp.themes[1]], ['dark', tp.themes[2]]], 's3')}<p>${esc(tp.themeNote)}</p></div>
     <div class="pref">${resetAsk ? `<p style="margin:0 0 .6rem;color:var(--ink)">${esc(tp.resetQ)}</p><div class="act two" style="margin:0"><button type="button" class="btn danger" data-act="reset-yes">${esc(tp.yes)}</button><button type="button" class="btn" data-act="reset-no">${esc(tp.no)}</button></div>`
       : `<button type="button" class="btn danger wide sm" data-act="reset">${esc(tp.reset)}</button>`}</div></section>`;
 }
@@ -890,8 +889,16 @@ function renderView() {
   else v.innerHTML = prefsHTML();
 }
 const TABS = ['study', 'quiz', 'list', 'prefs'];
+function applyTheme() {
+  const r = document.documentElement;
+  if (S.theme === 'light' || S.theme === 'dark') { r.dataset.theme = S.theme; r.dataset.themeOwn = '1'; } else if (r.dataset.themeOwn) { delete r.dataset.theme; delete r.dataset.themeOwn; }
+  const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = dark ? '#181C22' : '#FFFFFF';
+}
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (S.theme === 'auto') applyTheme(); }); } catch (e) {}
 function render() {
   const ui = S.mode === 'jp' ? 'ja' : 'ko', r = document.documentElement;
+  applyTheme();
   r.lang = ui; r.dataset.ui = ui; r.style.fontSize = ['100%', '112.5%', '125%'][S.fs] || '100%';
   const jpUI = S.mode === 'jp', tt = $('#ttl'), sb = $('#sub');
   tt.textContent = jpUI ? '韓日単語帳' : '한·일 단어장'; tt.className = jpUI ? 'jaf' : 'kof'; tt.lang = jpUI ? 'ja' : 'ko';
@@ -938,6 +945,7 @@ document.addEventListener('click', e => {
   else if (a === 'pd') { S.perDay = +v; save(); stale = true; }
   else if (a === 'dirp') { S.dir = v; save(); if (Q) Q.forEach(q => { delete q.rv; }); }
   else if (a === 'fs') { S.fs = +v; save(); render(); return; }
+  else if (a === 'theme') { S.theme = v; save(); render(); return; }
   else if (a === 'furi') { S.furi = v === '1'; save(); }
   else if (a === 'pron') { S.pron = v === '1'; save(); }
   else if (a === 'reset') resetAsk = true;
