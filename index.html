@@ -26,7 +26,7 @@
 <meta name="apple-mobile-web-app-title" content="한·일 단어장">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Shippori+Mincho:wght@800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F2F4F7;--surface:#FFFFFF;--surface2:#F7F8FA;--ink:#191F28;--ink2:#333D4B;--sub:#66707D;--line:#E3E7EC;--line2:#CBD2DA;
 --pri:#2F6FED;--pri2:#1E58CF;--pri-soft:#EAF1FE;--ko:#2F6FED;--ko-soft:#EAF1FE;--ja:#D7353D;--ja-soft:#FDECEC;
@@ -59,7 +59,9 @@ ruby rt{font-size:.5em;font-weight:500;color:var(--sub)}
 /* header */
 .top{background:var(--surface);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:11px;padding-bottom:11px}
-.brand{display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;border-radius:14px;-webkit-tap-highlight-color:transparent}
+.brand:hover .logo{filter:brightness(1.08)}
+.brand:active{transform:translateY(1px)}
 .logo{width:40px;height:40px;border-radius:12px;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font:800 16px/1 var(--fko);letter-spacing:-.06em;flex:none}
 .logo i{font:700 14.4px/1 var(--fja);font-style:normal;opacity:.8}
 .brand h1{margin:0;font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
@@ -235,32 +237,38 @@ mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;f
 .pbtn .s{display:block;color:var(--sub);font-size:.85rem;line-height:1.45}
 .pbtn>.ic{margin-left:auto;color:var(--sub)}
 
-.hero{position:relative;overflow:hidden;isolation:isolate;margin:1rem 0 0;padding:1.5rem 1.1rem 1.1rem;border-radius:1.4rem;text-align:center;color:#fff;background:linear-gradient(125deg,#2F6FED 0%,#4161E8 45%,#7650D8 78%,#C8436A 100%);box-shadow:0 10px 28px rgba(47,111,237,.28)}
-.hlogo{display:inline-flex;align-items:center;justify-content:center;width:3.4rem;height:3.4rem;border-radius:1rem;background:#fff;color:#2F6FED;font:800 1.3rem/1 var(--fko);letter-spacing:-.06em;box-shadow:0 4px 14px rgba(0,0,0,.15)}
-.hlogo i{font:700 1.15rem/1 var(--fja);font-style:normal;color:#D7353D}
-.heb{margin:.7rem 0 0;font-size:.85rem;font-weight:700;opacity:.9}
-.heb .dot{margin:0 .35rem;opacity:.7}
-.hh{margin:.15rem 0 0;font-size:clamp(1.75rem,8vw,2.2rem);font-weight:800;line-height:1.25;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap}
-.hh .sw{font-size:.8em;opacity:.85}
-.htg{margin:.35rem 0 0;font-size:.98rem;font-weight:600;line-height:1.5;opacity:.95}
-.htg span{display:block}
-.hch{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem;margin:.85rem 0 0}
-.hch>span{padding:.15rem .7rem;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);font-size:.8rem;font-weight:700;white-space:nowrap}
-.hgd{display:flex;align-items:center;gap:.7rem;margin:1.1rem 0 0;padding:.8rem .85rem;border-radius:1rem;background:#FFD84D;color:#3A2A00;text-align:left;text-decoration:none;box-shadow:0 4px 0 #D9A900,0 8px 18px rgba(0,0,0,.18)}
-.hgd:hover{background:#FFDF66}
-.hgd:active{transform:translateY(3px);box-shadow:0 1px 0 #D9A900}
-.hgd .gi{flex:none;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:.8rem;background:#fff;color:#C27C00}
-.hgd .gi .ic{width:1.45rem;height:1.45rem}
+.hero{position:relative;margin:1rem 0 0;padding:1.2rem 1.1rem 1.2rem;border-radius:.6rem;background:#F3EAD7;color:#2A2420;box-shadow:0 6px 18px rgba(42,36,32,.14)}
+.pc{margin:0;font-size:.75rem;font-weight:800;letter-spacing:.14em;color:#7A6A56}
+.stamps{position:relative;display:flex;justify-content:center;gap:1rem;margin-top:.9rem}
+.stp{flex:0 1 8.75rem;min-width:0;background:#fff;padding:.45rem;border:5px dotted #F3EAD7}
+.stp.k{transform:rotate(-3deg)}.stp.j{transform:rotate(3deg) translateY(10px)}
+.stp .art{position:relative;height:9.4rem;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.stp.k .art{background:#CFE7DD}.stp.j .art{background:#FADCD2}
+.stp .tag{position:absolute;top:.35rem;font-size:.68rem;font-weight:900;white-space:nowrap}
+.stp.k .tag{left:.45rem;color:#1F6B55}.stp.j .tag{right:.45rem;color:#A8321F;font-family:var(--fja)}
+.stp.k svg{width:92%;height:auto}.stp.j svg{height:8.7rem;width:auto}
+.stp .cap{margin:.35rem 0 0;font:700 .92rem/1.3 'Gowun Batang',var(--fko);text-align:center;white-space:nowrap}
+.stp.j .cap{font:800 .92rem/1.3 'Shippori Mincho',var(--fja)}
+.pmk{position:absolute;left:50%;top:2.3rem;transform:translateX(-42%);width:10rem;height:3.75rem;pointer-events:none}
+.ht{margin:1.5rem 0 0;text-align:center;line-height:1.3;font-size:1.75rem}
+.ht .hk{font:700 1.75rem/1.3 'Gowun Batang',var(--fko)}.ht .hj{font:800 1.75rem/1.3 'Shippori Mincho',var(--fja)}
+.ht .sw{margin:0 .5rem;color:#8A7A66;font-size:1.35rem}
+.hs2{margin:.25rem 0 0;text-align:center;font-size:.85rem;font-weight:700;color:#5A4E42}
+.hgd{display:flex;align-items:center;gap:.75rem;margin-top:.9rem;padding:.8rem 1rem;border-radius:.4rem;background:#2A2420;color:#F3EAD7;text-align:left;text-decoration:none;box-shadow:4px 4px 0 #C8321F}
+.hgd:hover{background:#3A322C}
+.hgd:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #C8321F}
 .hgd .gt{flex:1}
-.hgd em{display:inline-block;margin-bottom:.2rem;padding:.05rem .5rem;border-radius:999px;background:#D7353D;color:#fff;font-style:normal;font-size:.72rem;font-weight:800;line-height:1.5}
-.hgd b{display:block;font-size:1.08rem;font-weight:800;line-height:1.35}
-.hgd small{display:block;margin-top:.1rem;font-size:.8rem;font-weight:600;line-height:1.4;opacity:.85}
-.hgd>.ic{flex:none;width:1.3rem;height:1.3rem}
-@media(max-width:360px){.hero{padding:1.25rem .85rem .9rem}.hgd .gi{display:none}.hgd b{font-size:1rem}.hch>span{font-size:.74rem;padding:.1rem .55rem}}
+.hgd em{display:inline-block;margin-bottom:.2rem;padding:0 .5rem;border-radius:999px;background:#C8321F;color:#fff;font-style:normal;font-size:.7rem;font-weight:800;line-height:1.6}
+.hgd b{display:block;font-size:1rem;font-weight:900;line-height:1.35}
+.hgd small{display:block;margin-top:.1rem;font-size:.78rem;font-weight:500;line-height:1.4;opacity:.9}
+.hgd>.ic{flex:none;width:1.25rem;height:1.25rem}
+@media(max-width:360px){.stamps{gap:.6rem}.stp .art{height:8rem}.stp.j svg{height:7.4rem}.stp .tag{font-size:.6rem}.ht,.ht .hk,.ht .hj{font-size:1.5rem}}
 .pq{margin:1.3rem 0 .1rem;text-align:center;font-size:1.1rem;font-weight:800;line-height:1.45}
 .pq span{display:block}
 .pq .jaf{font-size:.9rem;font-weight:700;color:var(--sub)}
 .pq+.pick{margin-top:.6rem}
+.pbtn .fi{width:.95em;height:.95em;color:var(--warn);vertical-align:-.12em;margin-right:.1rem}
+.pbtn .cg{display:inline-block;margin-right:.35rem;padding:0 .45rem;border-radius:.4rem;background:var(--pri-soft);color:var(--pri);font-style:normal;font-weight:800;font-size:.78rem}
 
 /* quiz */
 .fl{font-size:.85rem;font-weight:800;color:var(--ink2);margin:1rem 0 .45rem}
@@ -380,10 +388,10 @@ a.btn,a.pbtn{text-decoration:none;color:inherit}
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand">
+    <a class="brand" href="./" data-act="home" title="처음 화면 · ホーム">
       <span class="logo" aria-hidden="true">한<i>日</i></span>
       <div><h1 id="ttl">한·일 단어장</h1><small id="sub" class="jaf" lang="ja">韓日単語帳</small></div>
-    </div>
+    </a>
     <div class="dir" role="group" aria-label="학습 방향 · 学習の方向">
       <button type="button" data-act="mode" data-mode="kr" aria-pressed="false" aria-label="일본어 공부 (한국어 → 日本語)"><span>한→日</span><small>일본어 공부</small></button>
       <button type="button" data-act="mode" data-mode="jp" aria-pressed="false" aria-label="韓国語の勉強 (日本語 → 한국어)"><span>日→한</span><small lang="ja">韓国語の勉強</small></button>
@@ -605,7 +613,7 @@ let S = DEF();
 try { const j = JSON.parse(localStorage.getItem(LS) || 'null'); if (j && j.v === 1) S = fix(j); } catch (e) {}
 const P = () => S.p[S.mode];
 const L = () => T[S.mode || 'kr'];
-let view = 'study', Q = null, Qkey = '', revealed = false, stale = false, sess = { failed: new Set() }, quiz = null, resetAsk = false;
+let home = true, view = 'study', Q = null, Qkey = '', revealed = false, stale = false, sess = { failed: new Set() }, quiz = null, resetAsk = false;
 const LV = { q: '', cat: 'all', lv: 'all', st: 'all', hide: 0, open: new Set(), shown: new Set() };
 const isFav = id => !!(S.mode && P().fav[id]);
 const needStart = () => S.mode && !P().ob && !Object.keys(P().c).length;
@@ -648,10 +656,11 @@ const logAdd = k => {
   const p = P(), t = today(), e = p.log[t] || (p.log[t] = [0, 0]); e[k]++;
   for (const d of Object.keys(p.log)) if (+d < t - 60) delete p.log[d];
 };
-const streak = () => {
-  const g = P().log, t = today(), has = d => g[d] && g[d][0] + g[d][1] > 0;
+const streakOf = p => {
+  const g = (p && p.log) || {}, t = today(), has = d => g[d] && g[d][0] + g[d][1] > 0;
   let d = has(t) ? t : t - 1, n = 0; while (has(d)) { n++; d--; } return n;
 };
+const streak = () => streakOf(P());
 
 /* ---------- LINE / Instagram 앱 안 브라우저 안내 ---------- */
 const UA = navigator.userAgent || '';
@@ -1004,22 +1013,33 @@ function prefsHTML() {
 }
 
 /* ---------- render ---------- */
+function cont(m) {
+  const p = S.p[m], n = p ? Object.keys(p.c).length : 0;
+  if (!n) return m === 'kr' ? '<span class="s">한국어 사용자 · 한국어로 일본어를 배워요</span>' : '<span class="s" lang="ja">日本語を話す方 · 日本語で韓国語を学びます</span>';
+  const st = streakOf(p);
+  return m === 'kr'
+    ? `<span class="s"><em class="cg">이어서 공부하기</em> 단어 ${n}개 학습${st ? ` · ${ic('fire', 'fi')}${st}일째` : ''}</span>`
+    : `<span class="s" lang="ja"><em class="cg">続きから</em> ${n}語 学習済み${st ? ` · ${ic('fire', 'fi')}${st}日連続` : ''}</span>`;
+}
 function welcomeHTML() {
   return `<section class="hero fade">
-    <span class="hlogo" aria-hidden="true">한<i>日</i></span>
-    <p class="heb"><span class="kof">한·일 단어장</span><span class="dot">·</span><span class="jaf" lang="ja">韓日単語帳</span></p>
-    <h2 class="hh"><span class="kof" lang="ko">한국어</span><span class="sw" aria-hidden="true">⇄</span><span class="jaf" lang="ja">日本語</span></h2>
-    <p class="htg"><span class="kof">한국어로 배우는 일본어</span><span class="jaf" lang="ja">日本語で学ぶ韓国語</span></p>
-    <div class="hch"><span>${WORDS.length.toLocaleString()} <span class="kof">단어</span> · <span class="jaf" lang="ja">語</span></span><span>Lv.1 · 2 · 3</span><span><span class="kof">무료</span> · <span class="jaf" lang="ja">無料</span></span></div>
-    <a class="hgd" href="guide.html"><span class="gi">${ic('study')}</span><span class="gt"><em><span class="kof">처음이라면 꼭!</span> · <span class="jaf" lang="ja">はじめての方へ</span></em><b class="kof">사용법을 읽어 보세요!</b><small class="jaf" lang="ja">まず「使い方」を読んでください!</small></span>${ic('chev')}</a></section>
+    <p class="pc">POST CARD · <span lang="ja" class="jaf">ポストカード</span></p>
+    <div class="stamps">
+      <div class="stp k"><div class="art"><span class="tag">KOREA · 대한민국</span><svg viewBox="0 0 160 120" role="img" aria-label="숭례문"><rect x="10" y="70" width="140" height="50" fill="#D8CFBD"/><path d="M10 82H150M10 95H150M10 108H150" stroke="#BFB39C" stroke-width="1.2"/><path d="M64 120V94a16 16 0 0 1 32 0V120Z" fill="#3A3530"/><rect x="38" y="52" width="84" height="18" fill="#B8412F"/><rect x="38" y="52" width="84" height="4" fill="#2E8B6E"/><path d="M14 56Q36 50 48 42H112Q124 50 146 56Q124 53 112 51H48Q36 53 14 56Z" fill="#3A3F45"/><rect x="52" y="28" width="56" height="14" fill="#B8412F"/><path d="M28 31Q50 25 60 14H100Q110 25 132 31Q110 28 100 26H60Q50 28 28 31Z" fill="#3A3F45"/></svg></div><p class="cap">숭례문 · 서울</p></div>
+      <div class="stp j"><div class="art"><span class="tag">NIPPON · 日本</span><svg viewBox="0 0 80 200" role="img" aria-label="東京タワー"><rect x="38.5" y="0" width="3" height="30" fill="#E8452C"/><path d="M34 30H46L50 80H30Z" fill="#E8452C"/><path d="M31.4 48H48.6L49 54H31Z" fill="#fff"/><rect x="28" y="60" width="24" height="9" fill="#F4F1EA"/><path d="M30 80H50L72 198H60L40 122L20 198H8Z" fill="#E8452C"/><path d="M24 136H56L58 146H22Z" fill="#fff"/><rect x="21" y="98" width="38" height="13" fill="#F4F1EA"/><rect x="21" y="102" width="38" height="3" fill="#33456E"/></svg></div><p class="cap" lang="ja">東京タワー · 東京</p></div>
+      <svg class="pmk" viewBox="0 0 160 60" aria-hidden="true"><circle cx="40" cy="30" r="24" fill="none" stroke="rgba(42,36,32,.45)" stroke-width="2"/><path d="M70 18q10 -6 20 0t20 0t20 0t20 0M70 30q10 -6 20 0t20 0t20 0t20 0M70 42q10 -6 20 0t20 0t20 0t20 0" fill="none" stroke="rgba(42,36,32,.45)" stroke-width="2"/><text x="40" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="rgba(42,36,32,.6)">2026</text></svg>
+    </div>
+    <h2 class="ht"><span class="hk" lang="ko">한국어</span><span class="sw" aria-hidden="true">⇄</span><span class="hj" lang="ja">日本語</span></h2>
+    <p class="hs2">한·일 단어장 · <span class="jaf" lang="ja">韓日単語帳</span> · ${WORDS.length.toLocaleString()} 단어 · 무료</p>
+    <a class="hgd" href="guide.html"><span class="gt"><em><span class="kof">처음이라면 꼭!</span> · <span class="jaf" lang="ja">はじめての方へ</span></em><b class="kof">사용법부터 읽어 보세요</b><small class="jaf" lang="ja">まず「使い方」を読んでください</small></span>${ic('chev')}</a></section>
     <h2 class="pq"><span class="kof">무엇을 공부할까요?</span><span class="jaf" lang="ja">何を勉強しますか?</span></h2>
     <section class="pick fade">
-    <button type="button" class="pbtn kr" data-act="mode" data-mode="kr"><span class="pm jaf" lang="ja">日</span><span><b class="kof">일본어 공부하기</b><span class="s">한국어 사용자 · 한국어로 일본어를 배워요</span></span>${ic('chev')}</button>
-    <button type="button" class="pbtn jp" data-act="mode" data-mode="jp"><span class="pm kof">한</span><span><b class="jaf" lang="ja">韓国語を勉強する</b><span class="s" lang="ja">日本語を話す方 · 日本語で韓国語を学びます</span></span>${ic('chev')}</button></section>` + phraseHTML();
+    <button type="button" class="pbtn kr" data-act="mode" data-mode="kr"><span class="pm jaf" lang="ja">日</span><span><b class="kof">일본어 공부하기</b>${cont('kr')}</span>${ic('chev')}</button>
+    <button type="button" class="pbtn jp" data-act="mode" data-mode="jp"><span class="pm kof">한</span><span><b class="jaf" lang="ja">韓国語を勉強する</b>${cont('jp')}</span>${ic('chev')}</button></section>` + phraseHTML();
 }
 function renderView() {
   const v = $('#view');
-  if (!S.mode) { v.innerHTML = welcomeHTML(); return; }
+  if (!S.mode || home) { v.innerHTML = welcomeHTML(); return; }
   if (view === 'study') v.innerHTML = studyHTML();
   else if (view === 'quiz') v.innerHTML = quizHTML();
   else if (view === 'list') { v.innerHTML = listHTML(); rowsRender(); }
@@ -1056,7 +1076,7 @@ function render() {
   tt.textContent = jpUI ? '韓日単語帳' : '한·일 단어장'; tt.className = jpUI ? 'jaf' : 'kof'; tt.lang = jpUI ? 'ja' : 'ko';
   sb.textContent = jpUI ? '한·일 단어장' : '韓日単語帳'; sb.className = jpUI ? 'kof' : 'jaf'; sb.lang = jpUI ? 'ko' : 'ja';
   document.querySelectorAll('.dir button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode)));
-  $('#tabs').hidden = !S.mode;
+  $('#tabs').hidden = !S.mode || home;
   if (S.mode) $('#tabsIn').innerHTML = TABS.map((k, i) => `<button type="button" class="tab" role="tab" data-act="tab" data-v="${k}" aria-selected="${view === k}">${ic(k)}<span>${esc(L().tabs[i])}</span></button>`).join('');
   renderView();
   $('#foot').innerHTML = `${esc(L().foot(WORDS.length, window.WORDS_VERSION || ''))} · <a href="${guideUrl()}">${esc(L().p.guide)}</a>`;
@@ -1074,7 +1094,8 @@ document.addEventListener('click', e => {
   const a = el.dataset.act, v = el.dataset.v;
   if (a === 'say') { say(el.dataset.t, el.dataset.l); return; }
   if (a === 'inapp-x') { inappX = true; try { sessionStorage.setItem('ft-inapp-x', '1'); } catch (e) {} renderInapp(); return; }
-  if (a === 'mode') { if (el.blur) el.blur(); if (S.mode !== el.dataset.mode) { S.mode = el.dataset.mode; Q = null; quiz = null; resetAsk = false; LV.open.clear(); LV.shown.clear(); save(); } view = 'study'; render(); window.scrollTo(0, 0); return; }
+  if (a === 'home') { e.preventDefault(); if (el.blur) el.blur(); home = true; resetAsk = false; render(); window.scrollTo(0, 0); return; }
+  if (a === 'mode') { if (el.blur) el.blur(); home = false; if (S.mode !== el.dataset.mode) { S.mode = el.dataset.mode; Q = null; quiz = null; resetAsk = false; LV.open.clear(); LV.shown.clear(); save(); } view = 'study'; render(); window.scrollTo(0, 0); return; }
   if (a === 'tab') { view = v; resetAsk = false; render(); window.scrollTo(0, 0); return; }
   if (a === 'wk') { if (e.detail && el.blur) el.blur(); S.wk = !S.wk; save(); const m = $('#pmore'); if (m) m.hidden = !S.wk; el.setAttribute('aria-expanded', String(S.wk)); return; }
   if (a === 'fav') { toggleFav(el.dataset.id); return; }
@@ -1118,7 +1139,7 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('input', e => { if (e.target.id === 'q') { LV.q = e.target.value; rowsRender(); } });
 document.addEventListener('keydown', e => {
-  if (e.altKey || e.ctrlKey || e.metaKey || !S.mode) return;
+  if (e.altKey || e.ctrlKey || e.metaKey || !S.mode || home) return;
   if (e.target.closest && e.target.closest('input,textarea,select')) return;
   if (e.target.closest && e.target.closest('button') && (e.key === 'Enter' || e.key === ' ')) return;
   const k = e.key;
