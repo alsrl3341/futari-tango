@@ -179,7 +179,7 @@ const T = {
       { i: 'globe', t: '사파리·크롬으로 열기', d: '라인이나 인스타그램 앱 안에서 열면, 공부 기록이 그 앱 안에 따로 저장돼요.',
         rows: [['LINE', 'LINE으로 받은 단어장 링크는 누르면 바로 사파리·크롬에서 열려요. LINE 안에서 열렸다면 화면 위 안내의 ‘사파리·크롬으로 열기’를 누르세요.'], ['Instagram', 'DM에서 링크를 연 뒤 오른쪽 위 ⋯ → ‘외부 브라우저에서 열기’를 누르세요.']] },
       { i: 'home', t: '홈 화면에 추가', d: '앱처럼 아이콘을 눌러 바로 열 수 있어요.',
-        rows: [['iPhone', '사파리 ⋯ 버튼 → ‘공유’ → ‘홈 화면에 추가’', 'ios'], ['Android', '크롬 오른쪽 위 ⋮ → ‘홈 화면에 추가’', 'and']],
+        rows: [['iPhone', '사파리 아래쪽 공유 버튼 → ‘홈 화면에 추가’', 'ios'], ['Android', '크롬 오른쪽 위 ⋮ → ‘홈 화면에 추가’', 'and']],
         note: '아이폰은 홈 화면 아이콘과 사파리의 기록이 서로 따로예요. 홈 화면에 추가한 뒤에는 아이콘으로만 여세요.' },
       { i: 'swap', t: '공부할 언어 고르기', d: '일본어를 공부하면 「한→日」, 한국어를 공부하면 「日→한」을 누르세요. 단어장 맨 위 버튼으로 언제든 바꿀 수 있어요.' }
     ],
@@ -209,7 +209,7 @@ const T = {
       { i: 'globe', t: 'SafariかChromeで開く', d: 'LINEやInstagramのアプリ内で開くと、勉強の記録がそのアプリの中に別々に保存されます。',
         rows: [['LINE', 'LINEで届いた単語帳のリンクは、タップするとすぐSafari・Chromeで開きます。LINEの中で開いたときは、画面上の案内の「Safari・Chromeで開く」をタップしてください。'], ['Instagram', 'DMでリンクを開いたら、右上の ⋯ →「外部ブラウザで開く」をタップしてください。']] },
       { i: 'home', t: 'ホーム画面に追加', d: 'アプリのように、アイコンからすぐに開けます。',
-        rows: [['iPhone', 'Safariの ⋯ ボタン →「共有」→「ホーム画面に追加」', 'ios'], ['Android', 'Chrome右上の ⋮ →「ホーム画面に追加」', 'and']],
+        rows: [['iPhone', 'Safari下の共有ボタン →「ホーム画面に追加」', 'ios'], ['Android', 'Chrome右上の ⋮ →「ホーム画面に追加」', 'and']],
         note: 'iPhoneでは、ホーム画面のアイコンとSafariの記録は別々です。追加したあとは、アイコンから開いてください。' },
       { i: 'swap', t: '勉強する言語を選ぶ', d: '韓国語を勉強するなら「日→한」、日本語を勉強するなら「한→日」をタップ。単語帳の上のボタンでいつでも切り替えられます。' }
     ],
@@ -236,13 +236,12 @@ const DEMO = {
   ko: {
     see: '그림으로 보기', hide: '그림 닫기', swipe: '옆으로 넘겨 보세요 →',
     ios: [
-      '주소창 옆 ⋯ 버튼을 눌러요',
-      '메뉴에서 ‘공유’를 눌러요',
+      '화면 아래 공유 버튼(네모에 위쪽 화살표)을 눌러요',
       '아래로 내려서 ‘홈 화면에 추가’를 눌러요',
       '오른쪽 위 ‘추가’를 눌러요',
       '홈 화면에 아이콘이 생겨요. 이제 이 아이콘으로 여세요'
     ],
-    iosNote: '화면 아래에 공유 버튼(네모에 위쪽 화살표)이 바로 보이는 아이폰(iOS 18 이하)은 그 버튼을 누르고 ‘홈 화면에 추가’로 가면 돼요. 목록에 안 보이면 맨 아래 ‘동작 편집’에서 추가할 수 있어요.',
+    iosNote: '아래쪽 버튼 줄이 숨어 있으면 화면 맨 아래를 한 번 눌러 보세요. 버튼 줄 없이 주소창 옆에 ⋯ 버튼만 있는 화면이라면 ⋯ → ‘공유’를 먼저 누르세요. ‘홈 화면에 추가’가 목록에 없으면 맨 아래 ‘동작 편집’에서 추가할 수 있어요.',
     and: [
       '오른쪽 위 ⋮ 버튼을 눌러요',
       '‘홈 화면에 추가’를 눌러요',
@@ -255,13 +254,12 @@ const DEMO = {
   ja: {
     see: '画像で見る', hide: '画像を閉じる', swipe: '横にスワイプして見てください →',
     ios: [
-      'アドレスバーの横の ⋯ ボタンをタップ',
-      'メニューの「共有」をタップ',
+      '画面下の共有ボタン(四角に上向きの矢印)をタップ',
       '下にスクロールして「ホーム画面に追加」をタップ',
       '右上の「追加」をタップ',
       'ホーム画面にアイコンができます。これからはこのアイコンから開いてください'
     ],
-    iosNote: '画面の下に共有ボタン(四角に上向きの矢印)がすぐ見えるiPhone(iOS 18以前)は、そのボタンから「ホーム画面に追加」へ進んでください。一覧にない場合は、いちばん下の「アクションを編集」から追加できます。',
+    iosNote: '下のボタンが隠れているときは、画面のいちばん下を一度タップしてください。ボタンがなく、アドレスバーの横に ⋯ ボタンだけがある画面では、⋯ →「共有」を先にタップしてください。「ホーム画面に追加」が一覧にない場合は、いちばん下の「アクションを編集」から追加できます。',
     and: [
       '右上の ⋮ ボタンをタップ',
       '「ホーム画面に追加」をタップ',
@@ -303,16 +301,14 @@ const homeGrid = (w, label) => {
   return g + `<rect x="22" y="300" width="136" height="40" rx="16" fill="#fff" fill-opacity=".35"/>` + [0, 1, 2, 3].map(i => `<rect x="${30 + i * 32}" y="306" width="27" height="27" rx="8" fill="#fff" fill-opacity=".8"/>`).join('');
 };
 function iosFrame(n, w) {
-  if (n === 0) return phone(statusBar() + pageBG(30, w.name) + `<rect x="8" y="300" width="164" height="52" fill="#F2F4F7" fill-opacity=".6"/>
-    <circle cx="27" cy="322" r="13" fill="#fff" stroke="#D1D1D6"/>${svgT(27, 326, '‹', { fs: 14, fw: 700, a: 'middle' })}
-    <rect x="45" y="309" width="92" height="26" rx="13" fill="#fff" stroke="#D1D1D6"/>${svgT(91, 325, w.url, { fs: 7, a: 'middle', c: '#3C3C43' })}
-    <circle cx="154" cy="322" r="13" fill="#fff" stroke="#D1D1D6"/>${svgT(154, 325, '⋯', { fs: 13, fw: 800, a: 'middle' })}` + ring(138, 306, 32, 32, 16) + tapDot(154, 322));
-  if (n === 1) return phone(statusBar() + pageBG(30, w.name) + `<rect x="8" y="8" width="164" height="344" fill="#000" fill-opacity=".18"/>
-    <rect x="62" y="196" width="104" height="100" rx="14" fill="#fff"/>
-    ${svgT(76, 218, w.share, { fs: 9.5, fw: 700 })}<path d="M152 209v10M148 212l4-4 4 4M146 214v7h12v-7" fill="none" stroke="#007AFF" stroke-width="1.3"/>
-    <line x1="70" y1="229" x2="158" y2="229" stroke="#E5E5EA"/>${svgT(76, 248, w.book, { fs: 8.5 })}<line x1="70" y1="260" x2="158" y2="260" stroke="#E5E5EA"/>${svgT(76, 279, w.tabs, { fs: 8.5 })}` + ring(64, 199, 100, 28, 10)
-    + `<circle cx="27" cy="322" r="13" fill="#fff"/><rect x="45" y="309" width="92" height="26" rx="13" fill="#fff"/><circle cx="154" cy="322" r="13" fill="#fff"/>${svgT(154, 325, '⋯', { fs: 13, fw: 800, a: 'middle' })}`);
-  if (n === 2) return phone(statusBar() + pageBG(30, w.name) + `<rect x="8" y="8" width="164" height="344" fill="#000" fill-opacity=".25"/>
+  if (n === 0) return phone(statusBar() + `<rect x="8" y="26" width="164" height="32" fill="#F2F2F7"/>
+    <rect x="16" y="30" width="148" height="23" rx="11.5" fill="#fff" stroke="#D1D1D6"/><rect x="24" y="36" width="9" height="7" rx="1.5" fill="none" stroke="#3C3C43" stroke-width="1"/><path d="M24 46h9" stroke="#3C3C43" stroke-width="1"/>${svgT(90, 45, w.url, { fs: 7.5, fw: 700, a: 'middle', c: '#1C1C1E' })}<path d="M156 41.5a4 4 0 1 1-1.2-2.9M155 36.5v2.5h-2.5" fill="none" stroke="#3C3C43" stroke-width="1"/>` + pageBG(58, w.name) + `
+    <rect x="16" y="305" width="148" height="36" rx="18" fill="#fff" stroke="#D1D1D6"/>
+    ${svgT(36, 328, '‹', { fs: 17, fw: 500, a: 'middle', c: '#3C3C43' })}${svgT(63, 328, '›', { fs: 17, fw: 500, a: 'middle', c: '#3C3C43' })}
+    <path d="M90 313v11M86.3 316.7 90 313l3.7 3.7M86 319.5h-1.5v9h11v-9H94" fill="none" stroke="#007AFF" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M111 317.5c2.6-1.3 4.8-1.3 7 0c2.2-1.3 4.4-1.3 7 0v10.5c-2.6-1.3-4.8-1.3-7 0c-2.2-1.3-4.4-1.3-7 0zM118 317.5v10.5" fill="none" stroke="#3C3C43" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="140" y="318" width="9" height="9" rx="2" fill="none" stroke="#3C3C43" stroke-width="1.2"/><path d="M143 315.5h6.5a2 2 0 0 1 2 2v6.5" fill="none" stroke="#3C3C43" stroke-width="1.2"/>` + ring(76, 307, 28, 32, 12) + tapDot(90, 321));
+  if (n === 1) return phone(statusBar() + pageBG(30, w.name) + `<rect x="8" y="8" width="164" height="344" fill="#000" fill-opacity=".25"/>
     <rect x="8" y="112" width="164" height="260" rx="18" fill="#F2F2F7"/><rect x="74" y="118" width="32" height="4" rx="2" fill="#C7C7CC"/>
     <rect x="18" y="130" width="22" height="22" rx="6" fill="#2F6FED"/>${svgT(29, 145, '한日', { fs: 7, fw: 800, c: '#fff', a: 'middle' })}${svgT(46, 140, w.name, { fs: 8.5, fw: 700 })}${svgT(46, 151, w.url, { fs: 6.5, c: '#8E8E93' })}
     ${[0, 1, 2, 3].map(i => `<circle cx="${33 + i * 38}" cy="${178}" r="13" fill="#fff"/>`).join('')}
@@ -320,7 +316,7 @@ function iosFrame(n, w) {
     ${svgT(26, 220, w.copy, { fs: 8.5 })}<line x1="22" y1="229" x2="158" y2="229" stroke="#E5E5EA"/>${svgT(26, 248, w.read, { fs: 8.5 })}<line x1="22" y1="258" x2="158" y2="258" stroke="#E5E5EA"/>
     ${svgT(26, 280, w.add2home, { fs: 9, fw: 700 })}<rect x="144" y="271" width="11" height="11" rx="3" fill="none" stroke="#1C1C1E" stroke-width="1.2"/><path d="M149.5 274v5M147 276.5h5" stroke="#1C1C1E" stroke-width="1.2"/>` + ring(18, 263, 144, 28, 8)
     + `<path d="M160 214v12m-3-3 3 3 3-3" stroke="#8E8E93" stroke-width="1.2" fill="none"/>`);
-  if (n === 3) return phone(`<rect x="8" y="8" width="164" height="344" fill="#F2F2F7"/>` + statusBar() + `
+  if (n === 2) return phone(`<rect x="8" y="8" width="164" height="344" fill="#F2F2F7"/>` + statusBar() + `
     ${svgT(16, 48, w.cancel, { fs: 7, c: '#007AFF' })}${svgT(92, 48, w.add2home, { fs: 7.5, fw: 800, a: 'middle' })}${svgT(162, 48, w.add, { fs: 9.5, fw: 800, c: '#007AFF', a: 'end' })}` + ring(136, 34, 32, 20, 8) + `
     <rect x="16" y="66" width="148" height="66" rx="10" fill="#fff"/><rect x="26" y="78" width="40" height="40" rx="10" fill="#2F6FED"/>${svgT(46, 103, '한日', { fs: 11, fw: 800, c: '#fff', a: 'middle' })}
     ${svgT(74, 94, w.name, { fs: 9, fw: 700 })}<line x1="74" y1="101" x2="156" y2="101" stroke="#E5E5EA"/>${svgT(74, 115, w.url, { fs: 6.5, c: '#8E8E93' })}
