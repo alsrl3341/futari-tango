@@ -3,20 +3,20 @@ VERSION:2.0
 PRODID:-//futari-tango//remind//KO
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:한·일 단어장 · 韓日単語帳
+X-WR-CALNAME:하루하루 단어 · ハルハル単語
 BEGIN:VEVENT
 UID:futari-tango-remind-13@alsrl3341.github.io
 DTSTAMP:20261129T000000Z
 DTSTART:20261129T130000
 DTEND:20261129T131000
 RRULE:FREQ=DAILY
-SUMMARY:한·일 단어 공부 · 韓日単語の勉強
+SUMMARY:하루하루 단어 공부 · ハルハル単語の勉強
 DESCRIPTION:오늘의 단어를 공부할 시간이에요. · 今日の単
  語の時間です。\nhttps://alsrl3341.github.io/futari-tango/
 URL:https://alsrl3341.github.io/futari-tango/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:한·일 단어 공부 · 韓日単語の勉強
+DESCRIPTION:하루하루 단어 공부 · ハルハル単語の勉強
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
