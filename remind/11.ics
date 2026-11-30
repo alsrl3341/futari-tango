@@ -3,6 +3,7 @@ VERSION:2.0
 PRODID:-//futari-tango//remind//KO
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
+X-WR-CALNAME:한·일 단어장 · 韓日単語帳
 BEGIN:VEVENT
 UID:futari-tango-remind-11@alsrl3341.github.io
 DTSTAMP:20261129T000000Z
