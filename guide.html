@@ -65,6 +65,7 @@ h2 .ic{color:var(--pri);width:1.35rem;height:1.35rem}
 .num{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
 .step h3{display:flex;align-items:center;gap:.4rem;margin:.25rem 0 .2rem;font-size:1.05rem;font-weight:800}
 .step h3 .ic{color:var(--pri)}
+.step h3 .imp{margin-left:.2rem;padding:.05rem .55rem;border-radius:999px;background:#D7353D;color:#fff;font-size:.75rem;font-weight:800;line-height:1.6}
 .step p{margin:0;color:var(--ink2);font-size:.93rem}
 .rows{display:grid;gap:.4rem;margin-top:.6rem}
 .row{display:flex;align-items:flex-start;gap:.55rem;background:var(--surface2);border:1px solid var(--line);border-radius:.8rem;padding:.5rem .65rem;font-size:.9rem;line-height:1.55}
@@ -96,7 +97,7 @@ ul.ck li{display:flex;gap:.55rem;align-items:flex-start;font-size:.93rem;line-he
 .hs{list-style:none;margin:.35rem 0 0;padding:0;display:grid;gap:.3rem;counter-reset:hs}
 .hs li{position:relative;padding-left:1.75rem;color:var(--ink2);font-size:.9rem;line-height:1.5}
 ol.hs li{counter-increment:hs}
-ol.hs li::before{content:counter(hs);position:absolute;left:0;top:.08rem;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--pri);color:#fff;font-size:.72rem;font-weight:800;line-height:1.3rem;text-align:center}
+ol.hs li::before{content:counter(hs) ".";position:absolute;left:0;top:0;width:1.25rem;text-align:right;color:var(--pri);font-size:.92rem;font-weight:800;line-height:1.5}
 ul.hs li::before{content:"";position:absolute;left:.45rem;top:.6rem;width:.4rem;height:.4rem;border-radius:50%;background:var(--pri)}
 .safe{border-color:rgba(18,160,106,.35)}
 .safe h2 .ic{color:var(--good2)}
@@ -181,16 +182,16 @@ const T = {
     heroP: '한국어 ⇄ 日本語 단어를 매일 조금씩 공부하는 무료 단어장이에요. 한국인은 일본어를, 일본인은 한국어를 같은 단어장으로 공부해요.',
     stepsT: '시작하기',
     steps: [
-      { i: 'globe', t: '사파리·크롬으로 열기', d: '라인이나 인스타그램 앱 안에서 열면, 공부 기록이 그 앱 안에 따로 저장돼요.',
-        rows: [['LINE', 'LINE으로 받은 단어장 링크는 누르면 바로 사파리·크롬에서 열려요. LINE 안에서 열렸다면 화면 위 안내의 ‘사파리·크롬으로 열기’를 누르세요.'], ['Instagram', 'DM에서 링크를 연 뒤 오른쪽 위 ⋯ → ‘외부 브라우저에서 열기’를 누르세요.']] },
-      { i: 'home', t: '홈 화면에 추가', d: '앱처럼 아이콘을 눌러 바로 열 수 있어요.',
+      { i: 'globe', t: '사파리·크롬으로 열기', d: '인스타그램·라인·카카오톡 앱 안에서 열면, 공부 기록이 그 앱 안에 따로 저장돼요.',
+        rows: [['Instagram', 'DM에서 링크를 연 뒤 오른쪽 위 ⋯ → ‘외부 브라우저에서 열기’를 누르세요.'], ['LINE', 'LINE으로 받은 단어장 링크는 누르면 바로 사파리·크롬에서 열려요. LINE 안에서 열렸다면 화면 위 안내의 ‘사파리·크롬으로 열기’를 누르세요.'], ['카카오톡', '링크를 누르면 자동으로 사파리·크롬으로 넘어가요. 안 넘어가면 화면 위 안내의 ‘사파리·크롬으로 열기’를 누르세요.']] },
+      { i: 'home', t: '홈 화면에 추가', imp: '중요', d: '앱처럼 아이콘을 눌러 바로 열 수 있어요.',
         rows: [['iPhone', '사파리 아래쪽 공유 버튼 → ‘홈 화면에 추가’', 'ios'], ['Android', '크롬 오른쪽 위 ⋮ → ‘홈 화면에 추가’', 'and']],
         note: '아이폰은 홈 화면 아이콘과 사파리의 기록이 서로 따로예요. 홈 화면에 추가한 뒤에는 아이콘으로만 여세요.' },
       { i: 'swap', t: '공부할 언어 고르기', d: '일본어를 공부하면 「한→日」, 한국어를 공부하면 「日→한」을 누르세요. 단어장 맨 위 버튼으로 언제든 바꿀 수 있어요.' }
     ],
     saveT: '기록은 어디에 저장되나요?', where: ['내 폰', '지금 쓰는 브라우저', '공부 기록'],
     save: [['ok', '공부 기록은 지금 쓰는 폰의, 지금 쓰는 브라우저에만 저장돼요.'], ['ng', '다른 폰이나 다른 브라우저(사파리 ↔ 크롬)로 바꾸면 기록이 따라오지 않아요.'],
-      ['ng', '브라우저의 방문 기록·웹사이트 데이터를 지우면 기록도 함께 지워져요.'], ['ng', '라인·인스타그램 앱 안에서 연 기록은 따로 저장돼요.']],
+      ['ng', '브라우저의 방문 기록·웹사이트 데이터를 지우면 기록도 함께 지워져요.'], ['ng', '인스타그램·라인·카카오톡 앱 안에서 연 기록은 따로 저장돼요.'], ['ok', '폰을 바꿀 때는 설정 → 진도 저장의 ‘기록 내보내기’로 파일을 만들고, 새 폰에서 ‘기록 불러오기’를 누르면 기록이 옮겨져요.']],
     saveTip: '한 폰에서는 늘 같은 방법(같은 브라우저, 또는 홈 화면 아이콘)으로 열면 기록이 계속 이어져요.',
     howT: '공부하는 법',
     how: [['study', '오늘 학습', 1, ['새 단어의 뜻과 예문을 봐요.', '다시 나오면 뜻을 떠올려 봐요.', '‘정답 확인’을 눌러요.', '모름 · 애매함 · 알아요 중 하나를 골라요.', '잘 아는 단어일수록 늦게 다시 나와요.', '🔥 ‘N일째 공부 중’을 누르면 최근 7일 기록이 보여요.']],
@@ -200,10 +201,11 @@ const T = {
       ['list', '단어 목록', 0, ['Lv.1 · Lv.2 · Lv.3 버튼으로 레벨별로 봐요.', '분류 · 상태로 골라 볼 수 있어요.', '단어를 누르면 예문과 발음이 나와요.', '‘가리기’를 누르면 뜻을 가리고 외워 볼 수 있어요.']],
       ['prefs', '설정', 0, ['하루 새 단어 수를 바꿀 수 있어요.', '‘매일 학습 알림’에서 시간을 고르고 캘린더에 추가하면 매일 알림이 와요.', '글자 크기 · 다크 모드 · 발음 음성도 바꿀 수 있어요.']]],
     safeT: '안심하고 쓰세요', safe: ['회원가입·로그인이 없어요.', '이름·연락처 같은 개인정보를 받지 않아요.', '공부 기록은 서버로 보내지 않고 이 폰에만 저장돼요.'],
-    shareT: '친구에게 공유하기', share: [['LINE으로 보낼 때', SITE + '?openExternalBrowser=1'], ['인스타그램·문자 등으로 보낼 때', SITE], ['이 사용법 페이지', SITE + 'guide.html']],
+    shareT: '친구에게 공유하기', share: [['인스타그램·카카오톡·문자 등으로 보낼 때', SITE], ['LINE으로 보낼 때', SITE + '?openExternalBrowser=1'], ['이 사용법 페이지', SITE + 'guide.html']],
     copy: '복사', copied: '복사했어요', copyFail: '길게 눌러 복사하세요',
     cta: '단어장 열기',
     inLine: ['LINE 앱 안에서 보고 있어요', '여기서 공부하면 기록이 LINE 안에 따로 저장돼요.', '사파리·크롬으로 열기'],
+    inKakao: ['카카오톡 앱 안에서 보고 있어요', '여기서 공부하면 기록이 카카오톡 안에 따로 저장돼요.', '사파리·크롬으로 열기'],
     inIg: ['인스타그램 앱 안에서 보고 있어요', '오른쪽 위 ⋯ → ‘외부 브라우저에서 열기’를 눌러 주세요. 여기서 공부하면 기록이 인스타그램 안에 따로 저장돼요.'],
     foot: '한·일 단어장 · 韓日単語帳'
   },
@@ -213,16 +215,16 @@ const T = {
     heroP: '韓国語 ⇄ 日本語の単語を、毎日少しずつ勉強できる無料の単語帳です。日本人は韓国語を、韓国人は日本語を、同じ単語帳で勉強します。',
     stepsT: 'はじめかた',
     steps: [
-      { i: 'globe', t: 'SafariかChromeで開く', d: 'LINEやInstagramのアプリ内で開くと、勉強の記録がそのアプリの中に別々に保存されます。',
-        rows: [['LINE', 'LINEで届いた単語帳のリンクは、タップするとすぐSafari・Chromeで開きます。LINEの中で開いたときは、画面上の案内の「Safari・Chromeで開く」をタップしてください。'], ['Instagram', 'DMでリンクを開いたら、右上の ⋯ →「外部ブラウザで開く」をタップしてください。']] },
-      { i: 'home', t: 'ホーム画面に追加', d: 'アプリのように、アイコンからすぐに開けます。',
+      { i: 'globe', t: 'SafariかChromeで開く', d: 'Instagram・LINE・カカオトークのアプリ内で開くと、勉強の記録がそのアプリの中に別々に保存されます。',
+        rows: [['Instagram', 'DMでリンクを開いたら、右上の ⋯ →「外部ブラウザで開く」をタップしてください。'], ['LINE', 'LINEで届いた単語帳のリンクは、タップするとすぐSafari・Chromeで開きます。LINEの中で開いたときは、画面上の案内の「Safari・Chromeで開く」をタップしてください。'], ['カカオトーク', 'リンクをタップすると、自動でSafari・Chromeに切りかわります。切りかわらないときは、画面上の案内の「Safari・Chromeで開く」をタップしてください。']] },
+      { i: 'home', t: 'ホーム画面に追加', imp: '重要', d: 'アプリのように、アイコンからすぐに開けます。',
         rows: [['iPhone', 'Safari下の共有ボタン →「ホーム画面に追加」', 'ios'], ['Android', 'Chrome右上の ⋮ →「ホーム画面に追加」', 'and']],
         note: 'iPhoneでは、ホーム画面のアイコンとSafariの記録は別々です。追加したあとは、アイコンから開いてください。' },
       { i: 'swap', t: '勉強する言語を選ぶ', d: '韓国語を勉強するなら「日→한」、日本語を勉強するなら「한→日」をタップ。単語帳の上のボタンでいつでも切り替えられます。' }
     ],
     saveT: '記録はどこに保存される?', where: ['自分のスマホ', '今使っているブラウザ', '勉強の記録'],
     save: [['ok', '勉強の記録は、今使っているスマホの、今使っているブラウザだけに保存されます。'], ['ng', '別のスマホや別のブラウザ(Safari ↔ Chrome)に変えると、記録は引き継がれません。'],
-      ['ng', 'ブラウザの履歴・Webサイトデータを消すと、記録も一緒に消えます。'], ['ng', 'LINE・Instagramのアプリ内で開いたときの記録は、別に保存されます。']],
+      ['ng', 'ブラウザの履歴・Webサイトデータを消すと、記録も一緒に消えます。'], ['ng', 'Instagram・LINE・カカオトークのアプリ内で開いたときの記録は、別に保存されます。'], ['ok', 'スマホを変えるときは、設定 → 進み具合の保存の「記録を書き出す」でファイルを作り、新しいスマホで「記録を読み込む」をタップすると記録が移ります。']],
     saveTip: '同じスマホでは、いつも同じ方法(同じブラウザ、またはホーム画面のアイコン)で開けば、記録がずっと続きます。',
     howT: '勉強のしかた',
     how: [['study', '今日の学習', 1, ['新しい単語の意味と例文を見ます。', 'もう一度出たら、意味を思い出します。', '「答えを見る」をタップします。', '「わからない・あいまい・わかる」から選びます。', 'よく覚えた単語ほど、あとで出ます。', '🔥「N日連続」をタップすると、最近7日間の記録が見られます。']],
@@ -232,10 +234,11 @@ const T = {
       ['list', '単語リスト', 0, ['Lv.1・Lv.2・Lv.3 ボタンでレベル別に見られます。', '分類・状態でしぼり込めます。', '単語をタップすると、例文と発音が出ます。', '「隠す」をタップすると、意味を隠して覚えられます。']],
       ['prefs', '設定', 0, ['1日の新しい単語の数を変えられます。', '「毎日の学習リマインダー」で時間を選んでカレンダーに追加すると、毎日通知が届きます。', '文字の大きさ・ダークモード・読み上げの声も変えられます。']]],
     safeT: '安心して使えます', safe: ['会員登録・ログインはありません。', '名前や連絡先などの個人情報は受け取りません。', '勉強の記録はサーバーに送らず、このスマホだけに保存されます。'],
-    shareT: '友だちにシェアする', share: [['LINEで送るとき', SITE + '?openExternalBrowser=1'], ['Instagram・メッセージなどで送るとき', SITE], ['この使い方ページ', SITE + 'guide.html?lang=ja']],
+    shareT: '友だちにシェアする', share: [['Instagram・カカオトーク・メッセージなどで送るとき', SITE], ['LINEで送るとき', SITE + '?openExternalBrowser=1'], ['この使い方ページ', SITE + 'guide.html?lang=ja']],
     copy: 'コピー', copied: 'コピーしました', copyFail: '長押ししてコピーしてください',
     cta: '単語帳を開く',
     inLine: ['LINEアプリ内で開いています', 'ここで勉強すると、記録がLINEの中に別に保存されます。', 'Safari・Chromeで開く'],
+    inKakao: ['カカオトークのアプリ内で開いています', 'ここで勉強すると、記録がカカオトークの中に別に保存されます。', 'Safari・Chromeで開く'],
     inIg: ['Instagramアプリ内で開いています', '右上の ⋯ →「外部ブラウザで開く」をタップしてください。ここで勉強すると、記録がInstagramの中に別に保存されます。'],
     foot: '韓日単語帳 · 한·일 단어장'
   }
@@ -352,7 +355,7 @@ function demoHTML(kind, lg) {
 }
 
 const UA = navigator.userAgent || '';
-const INAPP = /\sLine\/\d/i.test(UA) ? 'line' : /Instagram/i.test(UA) ? 'ig' : '';
+const INAPP = /\sLine\/\d/i.test(UA) ? 'line' : /Instagram/i.test(UA) ? 'ig' : /KAKAOTALK/i.test(UA) ? 'kakao' : '';
 const qs = new URLSearchParams(location.search);
 if (qs.has('openExternalBrowser')) { qs.delete('openExternalBrowser'); try { history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '') + location.hash); } catch (e) {} }
 const ok = v => v === 'ko' || v === 'ja';
@@ -369,9 +372,10 @@ function render() {
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   let h = '';
   if (INAPP === 'line') h += `<div class="inapp">${ic('warn')}<div><b>${esc(t.inLine[0])}</b><p>${esc(t.inLine[1])}</p><a href="${esc(location.origin + location.pathname + '?' + (lang === 'ja' ? 'lang=ja&' : '') + 'openExternalBrowser=1')}">${ic('out')}${esc(t.inLine[2])}</a></div></div>`;
+  if (INAPP === 'kakao') h += `<div class="inapp">${ic('warn')}<div><b>${esc(t.inKakao[0])}</b><p>${esc(t.inKakao[1])}</p><a href="${esc('kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href))}">${ic('out')}${esc(t.inKakao[2])}</a></div></div>`;
   if (INAPP === 'ig') h += `<div class="inapp">${ic('warn')}<div><b>${esc(t.inIg[0])}</b><p>${esc(t.inIg[1])}</p></div></div>`;
   h += `<section class="card hero"><h1>${t.heroT.map(esc).join('<br>')}</h1><p>${esc(t.heroP)}</p></section>`;
-  h += `<section class="card"><h2>${ic('arrow')}${esc(t.stepsT)}</h2>` + t.steps.map((s, n) => `<div class="step"><span class="num">${n + 1}</span><div><h3>${ic(s.i)}${esc(s.t)}</h3><p>${esc(s.d)}</p>${s.rows ? `<div class="rows">${s.rows.map(([k, v, d]) => d ? `<button type="button" class="row" data-demo="${d}" aria-expanded="false" aria-controls="demo-${d}"><span class="tag">${esc(k)}</span><span>${esc(v)}</span><span class="see">${esc(DEMO[lang].see)}${ic('down')}</span></button>${demoHTML(d, lang)}` : `<div class="row"><span class="tag">${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}</div>` : ''}${s.note ? `<div class="note">${ic('tip')}<span>${esc(s.note)}</span></div>` : ''}</div></div>`).join('') + `</section>`;
+  h += `<section class="card"><h2>${ic('arrow')}${esc(t.stepsT)}</h2>` + t.steps.map((s, n) => `<div class="step"><span class="num">${n + 1}</span><div><h3>${ic(s.i)}${esc(s.t)}${s.imp ? `<span class="imp">${esc(s.imp)}</span>` : ''}</h3><p>${esc(s.d)}</p>${s.rows ? `<div class="rows">${s.rows.map(([k, v, d]) => d ? `<button type="button" class="row" data-demo="${d}" aria-expanded="false" aria-controls="demo-${d}"><span class="tag">${esc(k)}</span><span>${esc(v)}</span><span class="see">${esc(DEMO[lang].see)}${ic('down')}</span></button>${demoHTML(d, lang)}` : `<div class="row"><span class="tag">${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}</div>` : ''}${s.note ? `<div class="note">${ic('tip')}<span>${esc(s.note)}</span></div>` : ''}</div></div>`).join('') + `</section>`;
   h += `<section class="card"><h2>${ic('study')}${esc(t.howT)}</h2><div class="how">${t.how.map(([i, k, o, L]) => `<div class="hw"><b>${ic(i)}${esc(k)}</b><${o ? 'ol' : 'ul'} class="hs">${L.map(x => `<li>${esc(x)}</li>`).join('')}</${o ? 'ol' : 'ul'}></div>`).join('')}</div></section>`;
   h += `<section class="card"><h2>${ic('save')}${esc(t.saveT)}</h2><div class="where"><div class="w1"><span>${ic('phone')}${esc(t.where[0])}</span><i>+</i><span>${ic('globe')}${esc(t.where[1])}</span></div><i class="dn">${ic('down')}</i><span class="eq">${ic('save')}${esc(t.where[2])}</span></div><ul class="ck">${t.save.map(([k, v]) => `<li><span class="mk ${k}">${ic(k)}</span><span>${esc(v)}</span></li>`).join('')}</ul><p class="tip">${esc(t.saveTip)}</p></section>`;
   h += `<section class="card safe"><h2>${ic('shield')}${esc(t.safeT)}</h2><ul class="ck">${t.safe.map(v => `<li><span class="mk ok">${ic('ok')}</span><span>${esc(v)}</span></li>`).join('')}</ul></section>`;

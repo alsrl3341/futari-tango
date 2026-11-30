@@ -358,6 +358,13 @@ mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;f
 .pref.inl{display:flex;align-items:center;justify-content:space-between;gap:.5rem .8rem;flex-wrap:wrap}
 .pref.inl h3{margin:0}
 .pref.inl .seg{flex:1 1 10rem}
+.shr{padding:.55rem 0;border-top:1px solid var(--line)}
+.shr:first-child{border-top:0;padding-top:0}
+.shr b{display:block;font-size:.88rem;font-weight:800}
+.shr>div{display:flex;gap:.5rem;align-items:center;margin-top:.35rem}
+.shr code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;font-size:.78rem;background:var(--surface2);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .6rem;color:var(--ink2);user-select:all;-webkit-user-select:all}
+.cpb{flex:none}
+.okm{margin:.6rem 0 0;color:var(--good2);font-weight:700}
 .pref details{margin-top:.5rem;font-size:.86rem;color:var(--sub)}
 .pref summary{cursor:pointer;font-weight:700;color:var(--ink2);padding:.2rem 0}
 .pref details p{margin:.3rem 0 0}
@@ -518,7 +525,7 @@ const T = {
   kr: { tabs: ['오늘 학습', '퀴즈', '단어 목록', '설정'], lang: { ko: '한국어', ja: '일본어' },
     today: '오늘의 학습', date: (m, d, w) => `${m}/${d} (${w})`, wd: ['일', '월', '화', '수', '목', '금', '토'],
     newW: '새 단어', rev: '복습', stk: [n => `${n}일째`, ' 공부 중'], stk0: '오늘부터 시작', stkA: '최근 7일 기록 보기', week7: '최근 7일', weekN: n => `7일 중 ${n}일 공부`,
-    ia: { line: ['LINE 앱 안에서 보고 있어요', '여기서 공부하면 기록이 LINE 안에 따로 저장돼요. 사파리·크롬으로 열어 주세요.', '사파리·크롬으로 열기'], ig: ['인스타그램 앱 안에서 보고 있어요', '오른쪽 위 ⋯ → ‘외부 브라우저에서 열기’를 눌러 주세요. 여기서 공부하면 기록이 인스타그램 안에 따로 저장돼요.'], guide: '사용법 보기', close: '닫기' },
+    ia: { kakao: ['카카오톡 앱 안에서 보고 있어요', '여기서 공부하면 기록이 카카오톡 안에 따로 저장돼요. 사파리·크롬으로 열어 주세요.', '사파리·크롬으로 열기'], line: ['LINE 앱 안에서 보고 있어요', '여기서 공부하면 기록이 LINE 안에 따로 저장돼요. 사파리·크롬으로 열어 주세요.', '사파리·크롬으로 열기'], ig: ['인스타그램 앱 안에서 보고 있어요', '오른쪽 위 ⋯ → ‘외부 브라우저에서 열기’를 눌러 주세요. 여기서 공부하면 기록이 인스타그램 안에 따로 저장돼요.'], guide: '사용법 보기', close: '닫기' },
     lvN: ['기초', '초급', '중급'], lvAll: '전체', grpLv: '레벨', grpCat: '분류', lvGuide: '레벨은 대략적인 기준이에요. Lv.1 ≈ JLPT N5·TOPIK 1급, Lv.2 ≈ N4·2급, Lv.3 ≈ N3·3급',
     left: n => `${n}장 남음`,
     scope: '새 단어 범위', all: '전체 분류', scopeAll: '전체 (Lv.1부터 차례로)',
@@ -547,13 +554,16 @@ const T = {
       voice: '발음 듣기', vC: 'Claude 음성으로 들려줘요.', vW: '이 기기의 음성으로 들려줘요. 일본어·한국어 음성이 없으면 소리가 안 날 수 있어요.', vN: '이 기기에서는 발음 듣기를 쓸 수 없어요.',
       save: '진도 저장', sA: 'Claude 계정에 저장돼요. 다른 기기에서도 이어서 할 수 있어요.', sL: '이 브라우저에 저장돼요. 방문 기록을 지우면 진도도 지워져요.',
       keys: '키보드: Space 정답 확인 · 1 2 3 평가 · S 별표 · 퀴즈는 1~4로 선택', reset: '일본어 공부 진도 초기화', resetQ: '일본어 공부 진도를 모두 지울까요? 되돌릴 수 없어요.', yes: '지우기', no: '취소',
-      rem: '매일 학습 알림', remNote: '고른 시간에 매일 캘린더 알림이 와요. 알림 속 링크를 누르면 단어장이 열려요.', remTime: '알림 시간', remIos: '아이폰 캘린더에 추가', remIcs: '캘린더에 추가 (.ics)', remGoogle: '구글 캘린더에 추가', remTip: '한 번만 추가하면 매일 반복돼요. 그만 받으려면 캘린더에서 이 일정을 지우세요.', remGTip: '구글 캘린더는 캘린더의 기본 알림 시간을 따라요. 딱 그 시간에 받으려면 일정의 알림 시간을 바꿔 주세요.',
+      exp: '기록 내보내기', imp: '기록 불러오기', expNote: '폰을 바꾸거나 사파리 ↔ 홈 화면 앱으로 옮길 때 써요. 내보낸 파일을 새 폰에서 불러오면 기록이 그대로 옮겨져요.', impQ: (d, a, b) => `${d}에 내보낸 기록이에요 (일본어 공부 ${a}개 · 한국어 공부 ${b}개). 지금 기록 대신 이걸로 바꿀까요? 지금 기록은 지워져요.`, impYes: '바꾸기', impDone: '기록을 불러왔어요.', impBad: '단어장 기록 파일이 아니에요.',
+      shareT: '친구에게 공유하기', share: [['인스타그램·카카오톡·문자 등으로 보낼 때', ''], ['LINE으로 보낼 때', '?openExternalBrowser=1'], ['사용법 페이지', 'guide.html']], copy: '복사', copied: '복사했어요',
+      remSub: '캘린더 앱에서 ‘구독’을 누르면 끝이에요. 알림이 안 오면 아이폰 설정 → 캘린더 → 계정 → 구독 캘린더 → ‘한·일 단어장’에서 ‘알림 제거’를 꺼 주세요.', remAlt: '안 되면 파일로 추가하기',
+      rem: '매일 학습 알림', remNote: '고른 시간에 매일 캘린더 알림이 와요. 알림 속 링크를 누르면 단어장이 열려요.', remTime: '알림 시간', remIos: '아이폰 캘린더에 추가', remIcs: '캘린더에 추가 (.ics)', remGoogle: '구글 캘린더에 추가', remTip: '한 번만 추가하면 매일 반복돼요. 그만 받으려면 캘린더에서 이 일정(또는 ‘한·일 단어장’ 캘린더)을 지우세요.', remGTip: '구글 캘린더는 캘린더의 기본 알림 시간을 따라요. 딱 그 시간에 받으려면 일정의 알림 시간을 바꿔 주세요.',
       guide: '사용법', guideBtn: '사용법 보기', guideNote: '기록이 저장되는 방식, 홈 화면에 추가하는 법, 친구에게 공유할 링크를 정리했어요.' },
     foot: (n, v) => `단어 ${n}개 · 데이터 ${v} · 뜻과 발음 표기는 학습용으로 정리한 것이라 교재와 조금 다를 수 있어요.` },
   jp: { tabs: ['今日の学習', 'クイズ', '単語リスト', '設定'], lang: { ko: '韓国語', ja: '日本語' },
     today: '今日の学習', date: (m, d, w) => `${m}/${d}(${w})`, wd: ['日', '月', '火', '水', '木', '金', '土'],
     newW: '新しい単語', rev: '復習', stk: [n => `${n}日連続`, 'で勉強中'], stk0: '今日からスタート', stkA: '最近7日間の記録を見る', week7: '最近7日間', weekN: n => `7日中${n}日勉強`,
-    ia: { line: ['LINEアプリ内で開いています', 'ここで勉強すると、記録がLINEの中に別に保存されます。SafariかChromeで開いてください。', 'Safari・Chromeで開く'], ig: ['Instagramアプリ内で開いています', '右上の ⋯ →「外部ブラウザで開く」をタップしてください。ここで勉強すると、記録がInstagramの中に別に保存されます。'], guide: '使い方を見る', close: '閉じる' },
+    ia: { kakao: ['カカオトークのアプリ内で開いています', 'ここで勉強すると、記録がカカオトークの中に別に保存されます。SafariかChromeで開いてください。', 'Safari・Chromeで開く'], line: ['LINEアプリ内で開いています', 'ここで勉強すると、記録がLINEの中に別に保存されます。SafariかChromeで開いてください。', 'Safari・Chromeで開く'], ig: ['Instagramアプリ内で開いています', '右上の ⋯ →「外部ブラウザで開く」をタップしてください。ここで勉強すると、記録がInstagramの中に別に保存されます。'], guide: '使い方を見る', close: '閉じる' },
     lvN: ['基礎', '初級', '中級'], lvAll: 'すべて', grpLv: 'レベル', grpCat: '分類', lvGuide: 'レベルはだいたいの目安です。Lv.1 ≈ JLPT N5・TOPIK 1級、Lv.2 ≈ N4・2級、Lv.3 ≈ N3・3級',
     left: n => `残り${n}枚`,
     scope: '新しい単語の範囲', all: 'すべて', scopeAll: 'すべて(Lv.1から順に)',
@@ -582,7 +592,10 @@ const T = {
       voice: '発音を聞く', vC: 'Claudeの音声で読み上げます。', vW: 'この端末の音声で読み上げます。韓国語・日本語の音声がないと鳴らないことがあります。', vN: 'この端末では発音を聞けません。',
       save: '進み具合の保存', sA: 'Claudeのアカウントに保存されます。別の端末でも続きから使えます。', sL: 'このブラウザに保存されます。閲覧履歴を消すと進み具合も消えます。',
       keys: 'キーボード:Space 答えを見る・1 2 3 評価・S 星マーク・クイズは1〜4で選択', reset: '韓国語の勉強の進み具合をリセット', resetQ: '韓国語の勉強の進み具合をすべて消しますか?元に戻せません。', yes: '消す', no: 'キャンセル',
-      rem: '毎日の学習リマインダー', remNote: '選んだ時間に、毎日カレンダーの通知が届きます。通知のリンクから単語帳を開けます。', remTime: '通知の時間', remIos: 'iPhoneのカレンダーに追加', remIcs: 'カレンダーに追加(.ics)', remGoogle: 'Googleカレンダーに追加', remTip: '一度追加すれば毎日くり返します。やめるときは、カレンダーからこの予定を削除してください。', remGTip: 'Googleカレンダーは、カレンダーの標準の通知時間に従います。ちょうどの時間に受け取るには、予定の通知時間を変えてください。',
+      exp: '記録を書き出す', imp: '記録を読み込む', expNote: 'スマホを変えるときや、Safari ↔ ホーム画面アプリで記録を移すときに使います。書き出したファイルを新しいスマホで読み込むと、記録がそのまま移ります。', impQ: (d, a, b) => `${d}に書き出した記録です(日本語の勉強 ${a}語・韓国語の勉強 ${b}語)。今の記録の代わりにこれにしますか?今の記録は消えます。`, impYes: '置きかえる', impDone: '記録を読み込みました。', impBad: '単語帳の記録ファイルではありません。',
+      shareT: '友だちにシェアする', share: [['Instagram・カカオトーク・メッセージなどで送るとき', ''], ['LINEで送るとき', '?openExternalBrowser=1'], ['使い方ページ', 'guide.html?lang=ja']], copy: 'コピー', copied: 'コピーしました',
+      remSub: 'カレンダーアプリで「照会」をタップすれば完了です。通知が来ないときは、iPhoneの設定 → カレンダー → アカウント → 照会するカレンダー →「韓日単語帳」で「通知を削除」をオフにしてください。', remAlt: 'うまくいかないときはファイルで追加',
+      rem: '毎日の学習リマインダー', remNote: '選んだ時間に、毎日カレンダーの通知が届きます。通知のリンクから単語帳を開けます。', remTime: '通知の時間', remIos: 'iPhoneのカレンダーに追加', remIcs: 'カレンダーに追加(.ics)', remGoogle: 'Googleカレンダーに追加', remTip: '一度追加すれば毎日くり返します。やめるときは、カレンダーからこの予定(または「韓日単語帳」カレンダー)を削除してください。', remGTip: 'Googleカレンダーは、カレンダーの標準の通知時間に従います。ちょうどの時間に受け取るには、予定の通知時間を変えてください。',
       guide: '使い方', guideBtn: '使い方を見る', guideNote: '記録の保存のしくみ、ホーム画面への追加、友だちにシェアするリンクをまとめました。' },
     foot: (n, v) => `単語${n}個 · データ ${v} · 意味と読み方は学習用にまとめたもので、教科書と少し違うことがあります。` }
 };
@@ -592,6 +605,7 @@ const ICON = {
   study: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/>',
   quiz: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.6"/>',
   list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+  down: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', up: '<path d="M12 20V9M7 14l5-5 5 5M5 4h14"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
   cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>',
   prefs: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
   spk: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
@@ -667,7 +681,9 @@ const streak = () => streakOf(P());
 
 /* ---------- LINE / Instagram 앱 안 브라우저 안내 ---------- */
 const UA = navigator.userAgent || '';
-const INAPP = /\sLine\/\d/i.test(UA) ? 'line' : /Instagram/i.test(UA) ? 'ig' : '';
+const INAPP = /\sLine\/\d/i.test(UA) ? 'line' : /Instagram/i.test(UA) ? 'ig' : /KAKAOTALK/i.test(UA) ? 'kakao' : '';
+const KAKAO_OUT = () => 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+try { if (INAPP === 'kakao' && sessionStorage.getItem('ft-kakao-go') !== '1') { sessionStorage.setItem('ft-kakao-go', '1'); location.href = KAKAO_OUT(); } } catch (e) {}
 let inappX = false; try { inappX = sessionStorage.getItem('ft-inapp-x') === '1'; } catch (e) {}
 try { const u = new URL(location.href); if (u.searchParams.has('openExternalBrowser')) { u.searchParams.delete('openExternalBrowser'); history.replaceState(null, '', u.pathname + u.search + u.hash); } } catch (e) {}
 const uiL = () => S.mode ? T[S.mode] : (/^ja/i.test(navigator.language || '') ? T.jp : T.kr);
@@ -675,8 +691,8 @@ const guideUrl = () => 'guide.html' + (S.mode === 'jp' ? '?lang=ja' : S.mode ===
 function renderInapp() {
   const box = $('#inapp'), t = uiL().ia; let h = '';
   if (INAPP && !inappX) {
-    const m = INAPP === 'line' ? t.line : t.ig;
-    const go = INAPP === 'line' ? `<a class="btn sm pri" href="${esc(location.origin + location.pathname + '?openExternalBrowser=1')}">${esc(m[2])}</a>` : `<a class="btn sm" href="${guideUrl()}">${esc(t.guide)}</a>`;
+    const m = INAPP === 'line' ? t.line : INAPP === 'kakao' ? t.kakao : t.ig;
+    const go = INAPP === 'kakao' ? `<a class="btn sm pri" href="${esc(KAKAO_OUT())}">${esc(m[2])}</a>` : INAPP === 'line' ? `<a class="btn sm pri" href="${esc(location.origin + location.pathname + '?openExternalBrowser=1')}">${esc(m[2])}</a>` : `<a class="btn sm" href="${guideUrl()}">${esc(t.guide)}</a>`;
     h = `<div class="inapp" role="note">${ic('warn')}<div><b>${esc(m[0])}</b><p>${esc(m[1])}</p><div class="ia-b">${go}<button type="button" class="btn sm" data-act="inapp-x">${esc(t.close)}</button></div></div></div>`;
   }
   box.innerHTML = h; box.hidden = !h;
@@ -1010,10 +1026,11 @@ function gcalUrl(h) {
 function remHTML(tp) {
   const ios = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), andr = /Android/i.test(UA);
   const opts = Array.from({ length: 18 }, (_, i) => i + 6).map(h => `<option value="${h}"${S.rh === h ? ' selected' : ''}>${esc(hourName(h))}</option>`).join('');
-  const a = `<a class="btn sm wide${andr ? '' : ' pri'}" href="${SITE_URL}remind/${String(S.rh).padStart(2, '0')}.ics" target="_blank" rel="noopener">${ic('cal')}${esc(ios || !andr ? (ios ? tp.remIos : tp.remIcs) : tp.remIcs)}</a>`;
+  const file = `${SITE_URL}remind/${String(S.rh).padStart(2, '0')}.ics`;
+  const a = ios ? `<a class="btn sm wide pri" href="${file.replace(/^https:/, 'webcal:')}">${ic('cal')}${esc(tp.remIos)}</a>` : `<a class="btn sm wide${andr ? '' : ' pri'}" href="${file}">${ic('cal')}${esc(tp.remIcs)}</a>`;
   const g = `<a class="btn sm wide${andr ? ' pri' : ''}" href="${esc(gcalUrl(S.rh))}" target="_blank" rel="noopener">${ic('cal')}${esc(tp.remGoogle)}</a>`;
   return `<div class="pref"><p style="margin:0 0 .6rem">${esc(tp.remNote)}</p><label class="scope" style="margin:0;padding:0;border:0"><span>${esc(tp.remTime)}</span><select class="sel" data-act="rh">${opts}</select></label>
-    <div class="act" style="margin:.75rem 0 0">${andr ? g + a : a + g}</div><p>${esc(tp.remTip)}</p><p class="muted">${esc(tp.remGTip)}</p></div>`;
+    <div class="act" style="margin:.75rem 0 0">${andr ? g + a : a + g}</div>${ios ? `<p>${esc(tp.remSub)}</p><p><a href="${file}">${esc(tp.remAlt)}</a></p>` : ''}<p>${esc(tp.remTip)}</p><p class="muted">${esc(tp.remGTip)}</p></div>`;
 }
 function prefsHTML() {
   const t = L(), tp = t.p;
@@ -1030,8 +1047,29 @@ function prefsHTML() {
       <div class="pref"><h3>${esc(tp.theme)}</h3>${seg('theme', S.theme, [['auto', tp.themes[0]], ['light', tp.themes[1]], ['dark', tp.themes[2]]], 's3')}<p>${esc(tp.themeNote)}</p></div>`)
     + box(tp.vg, voicePrefHTML(tp))
     + box(tp.save, `<div class="pref"><p>${esc(store === 'account' ? tp.sA : tp.sL)}</p><p class="kb">${esc(tp.keys)}</p></div>
+      <div class="pref"><p style="margin:0 0 .6rem">${esc(tp.expNote)}</p>${impData ? `<p style="margin:0 0 .6rem;color:var(--ink)">${esc(tp.impQ(impData.d, impData.a, impData.b))}</p><div class="act two" style="margin:0"><button type="button" class="btn pri" data-act="imp-yes">${esc(tp.impYes)}</button><button type="button" class="btn" data-act="imp-no">${esc(tp.no)}</button></div>`
+      : `<div class="act two" style="margin:0"><button type="button" class="btn sm" data-act="exp">${ic('down')}${esc(tp.exp)}</button><button type="button" class="btn sm" data-act="imp">${ic('up')}${esc(tp.imp)}</button></div>`}${impMsg ? `<p class="${impMsg === 'ok' ? 'okm' : 'vfb'}">${esc(impMsg === 'ok' ? tp.impDone : tp.impBad)}</p>` : ''}<input type="file" id="impf" data-act="impf" accept=".json,application/json,text/plain" hidden></div>
       <div class="pref">${resetAsk ? `<p style="margin:0 0 .6rem;color:var(--ink)">${esc(tp.resetQ)}</p><div class="act two" style="margin:0"><button type="button" class="btn danger" data-act="reset-yes">${esc(tp.yes)}</button><button type="button" class="btn" data-act="reset-no">${esc(tp.no)}</button></div>`
-      : `<button type="button" class="btn danger wide sm" data-act="reset">${esc(tp.reset)}</button>`}</div>`);
+      : `<button type="button" class="btn danger wide sm" data-act="reset">${esc(tp.reset)}</button>`}</div>`)
+    + box(tp.shareT, `<div class="pref">${tp.share.map(([k, u]) => `<div class="shr"><b>${esc(k)}</b><div><code>${esc(SITE_URL + u)}</code><button type="button" class="btn sm cpb" data-act="copy" data-v="${esc(SITE_URL + u)}">${ic('copy')}<span>${esc(tp.copy)}</span></button></div></div>`).join('')}</div>`);
+}
+let impData = null, impMsg = '';
+function exportData() {
+  const d = new Date(), pad = n => String(n).padStart(2, '0'), name = `hanil-tango-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}.json`;
+  const file = new File([JSON.stringify({ app: 'futari-tango', v: 1, at: d.toISOString(), s: S })], name, { type: 'application/json' });
+  try { if (/iPhone|iPad|iPod|Android/i.test(UA) && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: name }).catch(() => {}); return; } } catch (e) {}
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function readImport(txt) {
+  impMsg = ''; impData = null;
+  try {
+    const o = JSON.parse(txt);
+    if (!o || o.app !== 'futari-tango' || !o.s || !o.s.p) throw 0;
+    const n = m => (o.s.p[m] && o.s.p[m].c) ? Object.keys(o.s.p[m].c).length : 0;
+    const at = new Date(o.at || Date.now());
+    impData = { s: o.s, a: n('kr'), b: n('jp'), d: isNaN(at) ? '' : `${at.getFullYear()}.${at.getMonth() + 1}.${at.getDate()}` };
+  } catch (e) { impMsg = 'bad'; }
+  renderView();
 }
 
 /* ---------- render ---------- */
@@ -1115,6 +1153,11 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el || el.tagName === 'SELECT') return;
   const a = el.dataset.act, v = el.dataset.v;
   if (a === 'say') { say(el.dataset.t, el.dataset.l); return; }
+  if (a === 'exp') { exportData(); return; }
+  if (a === 'imp') { const f = $('#impf'); if (f) f.click(); return; }
+  if (a === 'imp-no') { impData = null; impMsg = ''; renderView(); return; }
+  if (a === 'imp-yes') { if (impData) { S = fix(impData.s); impData = null; impMsg = 'ok'; Q = null; quiz = null; stale = true; save(); applyTheme(); render(); } return; }
+  if (a === 'copy') { const u = el.dataset.v, sp = el.querySelector('span'), done = () => { if (sp) { sp.textContent = L().p.copied; setTimeout(() => { sp.textContent = L().p.copy; }, 1600); } }; try { navigator.clipboard.writeText(u).then(done, () => { const c = el.previousElementSibling; if (c) { const r = document.createRange(); r.selectNodeContents(c); const se = getSelection(); se.removeAllRanges(); se.addRange(r); } }); } catch (e) {} return; }
   if (a === 'inapp-x') { inappX = true; try { sessionStorage.setItem('ft-inapp-x', '1'); } catch (e) {} renderInapp(); return; }
   if (a === 'home') { e.preventDefault(); if (el.blur) el.blur(); home = true; resetAsk = false; render(); window.scrollTo(0, 0); return; }
   if (a === 'mode') { if (el.blur) el.blur(); home = false; if (S.mode !== el.dataset.mode) { S.mode = el.dataset.mode; Q = null; quiz = null; resetAsk = false; LV.open.clear(); LV.shown.clear(); save(); } view = 'study'; render(); window.scrollTo(0, 0); return; }
@@ -1156,6 +1199,7 @@ document.addEventListener('change', e => {
   const el = e.target;
   if (el.dataset.act === 'scope') { S.scope = el.value; save(); stale = true; renderView(); }
   else if (el.dataset.act === 'qcat') { S.qcat = el.value; save(); renderView(); }
+  else if (el.dataset.act === 'impf') { const f = el.files && el.files[0]; if (f) { const r = new FileReader(); r.onload = () => readImport(String(r.result || '')); r.onerror = () => { impMsg = 'bad'; renderView(); }; r.readAsText(f); } }
   else if (el.dataset.act === 'rh') { S.rh = +el.value; save(); renderView(); }
   else if (el.dataset.act === 'lcat') { LV.cat = el.value; renderView(); }
   else if (el.dataset.act === 'lst') { LV.st = el.value; el.classList.toggle('on', LV.st !== 'all'); rowsRender(); }
