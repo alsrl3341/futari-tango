@@ -12,7 +12,7 @@
 window.WORDS_VERSION = "2026-11-29";
 
 window.CATS = [
-  { key: "greet",  ko: "기본 문장",      ja: "基本フレーズ" },
+  { key: "greet",  ko: "기초 한마디",    ja: "基礎のひとこと" },
   { key: "people", ko: "사람·가족",      ja: "人・家族" },
   { key: "num",    ko: "숫자",           ja: "数字" },
   { key: "time",   ko: "때·날씨",        ja: "時間・天気" },

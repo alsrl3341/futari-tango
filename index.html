@@ -138,6 +138,13 @@ ruby rt{font-size:.5em;font-weight:500;color:var(--sub)}
 .scope span{white-space:nowrap}
 .scope{flex-wrap:wrap}
 .scope .sel{min-height:2.4rem;flex:1 0 auto;max-width:100%}
+.scg{display:flex;gap:.4rem;flex:1 1 14rem;min-width:0}
+.scg.w{width:100%}
+.scg .sel,.scope .scg .sel{flex:1 1 auto;min-width:0;width:auto}
+.scg .sel.off{opacity:.5}
+.phb{flex:none;min-height:2.4rem;padding:.2rem .65rem;border-radius:.75rem;border:1.5px solid var(--line2);background:var(--surface);color:var(--ink2);font:inherit;font-weight:800;font-size:.8rem;box-shadow:0 2px 0 var(--line2);white-space:nowrap}
+.phb:hover{border-color:var(--pri)}
+.phb[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:none}
 .sel{appearance:none;-webkit-appearance:none;min-height:2.6rem;border:1.5px solid var(--line2);border-radius:.7rem;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2366707D' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right .65rem center/1rem;padding:.3rem 2.1rem .3rem .8rem;font-weight:700;font-size:.92rem;box-shadow:0 2px 0 var(--line2);cursor:pointer;max-width:100%}
 
 /* word card */
@@ -205,7 +212,8 @@ mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;f
 .act.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card .act.qd{position:sticky;bottom:0;z-index:5;margin:.8rem -1.05rem -1.15rem;padding:.75rem 1.05rem calc(.85rem + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);border-radius:0 0 1.15rem 1.15rem}
 .act.g3.dock .gb{min-height:4.1rem;padding-top:.4rem;padding-bottom:.4rem;gap:.05rem}
-.act.dock{position:sticky;bottom:0;z-index:6;margin:.5rem -1rem .5rem;padding:.6rem 1rem calc(.75rem + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) .9rem)}
+.act.dock{position:sticky;bottom:0;z-index:6;margin:.5rem -1rem .5rem;padding:.6rem 1rem calc(.45rem + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) .9rem)}
+.act.dock+.panel{margin-top:.55rem}
 .gb{flex-direction:column;gap:.1rem;min-height:4.7rem;padding:.5rem .3rem}
 .gb .ic{width:1.4rem;height:1.4rem;stroke-width:2.6}
 .gb small{font-size:.72rem;font-weight:700;opacity:.85}
@@ -535,7 +543,7 @@ const T = {
     ia: { kakao: ['카카오톡 앱 안에서 보고 있어요', '여기서 공부하면 기록이 카카오톡 안에 따로 저장돼요. 사파리·크롬으로 열어 주세요.', '사파리·크롬으로 열기'], line: ['LINE 앱 안에서 보고 있어요', '여기서 공부하면 기록이 LINE 안에 따로 저장돼요. 사파리·크롬으로 열어 주세요.', '사파리·크롬으로 열기'], ig: ['인스타그램 앱 안에서 보고 있어요', '오른쪽 위 ⋯ → ‘외부 브라우저에서 열기’를 눌러 주세요. 여기서 공부하면 기록이 인스타그램 안에 따로 저장돼요.'], guide: '사용법 보기', close: '닫기' },
     lvN: ['기초', '초급', '중급'], lvAll: '전체', grpLv: '레벨', grpCat: '분류', lvGuide: '레벨은 대략적인 기준이에요. Lv.1 ≈ JLPT N5·TOPIK 1급, Lv.2 ≈ N4·2급, Lv.3 ≈ N3·3급',
     left: n => `${n}장 남음`,
-    scope: '새 단어 범위', all: '전체 분류', scopeAll: '전체 (Lv.1부터 차례로)',
+    scope: '새 단어 범위', phName: '기초 한마디', all: '전체 분류', scopeAll: '전체 (Lv.1부터 차례로)',
     fav: '별표', favA: '별표 (외우기 어려운 단어)', favB: ['별표하기', '별표됨'],
     start: { h: '어디서부터 시작할까요?', sub: '고른 수준의 새 단어부터 나와요. 나중에 "오늘 학습"의 새 단어 범위에서 언제든 바꿀 수 있어요.',
       lv: [['처음 배워요', '인사·숫자 같은 기본 단어부터', 'JLPT N5'], ['기본은 알아요', '일상에서 자주 쓰는 단어', 'JLPT N4'], ['N3를 준비해요', '시험과 생활에 필요한 단어', 'JLPT N3']], n: n => `${n}개` },
@@ -573,7 +581,7 @@ const T = {
     ia: { kakao: ['カカオトークのアプリ内で開いています', 'ここで勉強すると、記録がカカオトークの中に別に保存されます。SafariかChromeで開いてください。', 'Safari・Chromeで開く'], line: ['LINEアプリ内で開いています', 'ここで勉強すると、記録がLINEの中に別に保存されます。SafariかChromeで開いてください。', 'Safari・Chromeで開く'], ig: ['Instagramアプリ内で開いています', '右上の ⋯ →「外部ブラウザで開く」をタップしてください。ここで勉強すると、記録がInstagramの中に別に保存されます。'], guide: '使い方を見る', close: '閉じる' },
     lvN: ['基礎', '初級', '中級'], lvAll: 'すべて', grpLv: 'レベル', grpCat: '分類', lvGuide: 'レベルはだいたいの目安です。Lv.1 ≈ JLPT N5・TOPIK 1級、Lv.2 ≈ N4・2級、Lv.3 ≈ N3・3級',
     left: n => `残り${n}枚`,
-    scope: '新しい単語の範囲', all: 'すべて', scopeAll: 'すべて(Lv.1から順に)',
+    scope: '新しい単語の範囲', phName: '基礎のひとこと', all: 'すべて', scopeAll: 'すべて(Lv.1から順に)',
     fav: '星マーク', favA: '星マーク(覚えにくい単語)', favB: ['星をつける', '星つき'],
     start: { h: 'どこから始めますか?', sub: '選んだレベルの新しい単語から出てきます。あとで「今日の学習」の「新しい単語の範囲」でいつでも変えられます。',
       lv: [['はじめて学ぶ', 'あいさつや数字など基本の単語から', 'TOPIK 1級'], ['基本はわかる', '毎日よく使う単語', 'TOPIK 2級'], ['もっと上をめざす', '試験と生活に必要な単語', 'TOPIK 3級']], n: n => `${n}個` },
@@ -631,8 +639,8 @@ const ic = (k, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hid
 const LS = 'futari-tango-v1';
 const INT = [0, 1, 3, 7, 14, 30, 60];
 const newP = () => ({ c: {}, nd: 0, nn: 0, ex: 0, log: {}, fav: {} });
-const DEF = () => ({ v: 1, mode: null, theme: 'auto', vg: 'f', rh: 21, perDay: 10, furi: true, pron: true, dir: 'fwd', scope: 'all', fs: 0, wk: false, qp: 'learned', qt: 'mix', qcat: (CATS[0] || {}).key || '', at: 0, p: { kr: newP(), jp: newP() } });
-const fix = s => { s = Object.assign(DEF(), s || {}); s.p = Object.assign(DEF().p, s.p || {}); for (const k of ['kr', 'jp']) s.p[k] = Object.assign(newP(), s.p[k] || {}); if (s.scope !== 'all' && !/^lv[1-3]$/.test(s.scope) && !CATS.some(c => c.key === s.scope)) s.scope = 'all'; if (!/^lv[1-3]$/.test(s.qcat) && !CATS.some(c => c.key === s.qcat)) s.qcat = (CATS[0] || {}).key || ''; if (!['learned', 'wrong', 'fav', 'cat'].includes(s.qp)) s.qp = 'learned'; for (const k of ['kr', 'jp']) if (!s.p[k].fav || typeof s.p[k].fav !== 'object') s.p[k].fav = {}; if (!['auto', 'light', 'dark'].includes(s.theme)) s.theme = 'auto'; if (s.vg !== 'f' && s.vg !== 'm') s.vg = 'f'; if (!(Number.isInteger(s.rh) && s.rh >= 6 && s.rh <= 23)) s.rh = 21; if (![5, 10, 20, 30, 50].includes(s.perDay)) s.perDay = s.perDay > 10 ? 20 : 10; return s; };
+const DEF = () => ({ v: 1, mode: null, theme: 'auto', vg: 'f', rh: 21, sp: 'all', perDay: 10, furi: true, pron: true, dir: 'fwd', scope: 'all', fs: 0, wk: false, qp: 'learned', qt: 'mix', qcat: (CATS[0] || {}).key || '', at: 0, p: { kr: newP(), jp: newP() } });
+const fix = s => { s = Object.assign(DEF(), s || {}); s.p = Object.assign(DEF().p, s.p || {}); for (const k of ['kr', 'jp']) s.p[k] = Object.assign(newP(), s.p[k] || {}); if (s.scope !== 'all' && !/^lv[1-3]$/.test(s.scope) && !CATS.some(c => c.key === s.scope)) s.scope = 'all'; if (!/^lv[1-3]$/.test(s.qcat) && !CATS.some(c => c.key === s.qcat)) s.qcat = (CATS[0] || {}).key || ''; if (!['learned', 'wrong', 'fav', 'cat'].includes(s.qp)) s.qp = 'learned'; for (const k of ['kr', 'jp']) if (!s.p[k].fav || typeof s.p[k].fav !== 'object') s.p[k].fav = {}; if (!['auto', 'light', 'dark'].includes(s.theme)) s.theme = 'auto'; if (s.vg !== 'f' && s.vg !== 'm') s.vg = 'f'; if (s.sp === 'greet' || (s.sp !== 'all' && !/^lv[1-3]$/.test(s.sp) && !CATS.some(c => c.key === s.sp))) s.sp = 'all'; if (!(Number.isInteger(s.rh) && s.rh >= 6 && s.rh <= 23)) s.rh = 21; if (![5, 10, 20, 30, 50].includes(s.perDay)) s.perDay = s.perDay > 10 ? 20 : 10; return s; };
 let S = DEF();
 try { const j = JSON.parse(localStorage.getItem(LS) || 'null'); if (j && j.v === 1) S = fix(j); } catch (e) {}
 const P = () => S.p[S.mode];
@@ -771,10 +779,12 @@ const lt = l => `<span class="lt ${l}">${esc(L().lang[l])}</span>`;
 const catName = k => S.mode === 'jp' ? catOf(k).ja : catOf(k).ko;
 const lvName = n => `Lv.${n} ${L().lvN[n - 1]}`;
 const inSel = (w, k) => k === 'all' || (/^lv[1-3]$/.test(k) ? w.lv === +k[2] : w.cat === k);
-const selOpts = (cur, all) => {
+const selOpts = (cur, all, noPh) => {
   const t = L(), o = (k, n) => `<option value="${esc(k)}"${cur === k ? ' selected' : ''}>${esc(n)}</option>`;
-  return (all ? o('all', t.scopeAll) : '') + `<optgroup label="${esc(t.grpLv)}">${[1, 2, 3].map(n => o('lv' + n, lvName(n))).join('')}</optgroup><optgroup label="${esc(t.grpCat)}">${CATS.map(c => o(c.key, S.mode === 'jp' ? c.ja : c.ko)).join('')}</optgroup>`;
+  return (all ? o('all', t.scopeAll) : '') + `<optgroup label="${esc(t.grpLv)}">${[1, 2, 3].map(n => o('lv' + n, lvName(n))).join('')}</optgroup><optgroup label="${esc(t.grpCat)}">${CATS.filter(c => !noPh || c.key !== 'greet').map(c => o(c.key, S.mode === 'jp' ? c.ja : c.ko)).join('')}</optgroup>`;
 };
+const inScope = w => S.scope === 'greet' ? w.cat === 'greet' : w.cat !== 'greet' && inSel(w, S.scope);
+const scopeHTML = wide => { const t = L(), ph = S.scope === 'greet'; return `<div class="scg${wide ? ' w' : ''}"><select class="sel${ph ? ' off' : ''}" data-act="scope" aria-label="${esc(t.scope)}">${selOpts(ph ? S.sp : S.scope, true, true)}</select><button type="button" class="phb" data-act="scope-ph" aria-pressed="${ph}">${esc(t.phName)}</button></div>`; };
 const head = (w, furi) => S.mode === 'kr' ? `<div class="head jaf" lang="ja">${ruby(w.ja, furi)}</div>` : `<div class="head kof" lang="ko">${esc(w.ko)}</div>`;
 const readRow = w => {
   const t = L(); let h = '';
@@ -802,7 +812,7 @@ const fullWord = w => `${lt(tgtL())}${head(w, S.mode === 'kr' && S.furi)}${readR
 function build(keep) {
   const t = today(), p = P(); roll(p);
   const rev = WORDS.filter(w => p.c[w.id] && p.c[w.id].d <= t).sort((a, b) => p.c[a.id].d - p.c[b.id].d);
-  const nw = WORDS.filter(w => !p.c[w.id] && inSel(w, S.scope)).sort((a, b) => a.lv - b.lv).slice(0, Math.max(0, S.perDay + p.ex - p.nn));
+  const nw = WORDS.filter(w => !p.c[w.id] && inScope(w)).sort((a, b) => a.lv - b.lv).slice(0, Math.max(0, S.perDay + p.ex - p.nn));
   Q = []; let i = 0, j = 0;
   while (i < rev.length || j < nw.length) {
     if (i < rev.length) Q.push({ id: rev[i++].id });
@@ -851,7 +861,7 @@ function panelHTML(s) {
     <div class="tmr"><div class="tph"><h2>${esc(t.today)}</h2><button type="button" class="stk${s.st ? '' : ' z'}" data-act="wk" aria-expanded="${!!S.wk}" aria-controls="pmore" title="${esc(t.stkA)}">${ic('fire')}${stk}${ic('chev', 'cv')}</button></div>
     <p class="sts"><span><em>${esc(t.newW)}</em><b class="n1">${s.nd}</b><small>/${s.nd + s.nl}</small></span><span><em>${esc(t.rev)}</em><b class="n2">${s.rd}</b><small>/${s.rd + s.rl}</small></span></p></div></div>
     <div class="pmore" id="pmore"${S.wk ? '' : ' hidden'}><p class="wcap"><span>${esc(t.week7)}</span><span>${esc(t.weekN(vals.filter(v => v > 0).length))}</span></p><div class="week" aria-hidden="true">${week}</div></div>
-    <label class="scope"><span>${esc(t.scope)}</span><select class="sel" data-act="scope">${selOpts(S.scope, true)}</select></label></section>`;
+    <div class="scope"><span>${esc(t.scope)}</span>${scopeHTML()}</div></section>`;
 }
 function cardHTML() {
   const t = L(), q = Q[0], w = BY[q.id], c = P().c[q.id], isNew = q.intro || (c && c.f === today());
@@ -870,10 +880,10 @@ function cardHTML() {
   return `<article class="card fade" id="card">${top}${fullWord(w)}</article><div class="act g3 dock">${gb(0, 'x', t.grades[0], t.gsub[0])}${gb(1, 'tri', t.grades[1], t.gsub[1])}${gb(2, 'circ', t.grades[2], t.gsub[2](INT[nx]))}</div>`;
 }
 function doneHTML(s) {
-  const t = L(), p = P(), inScope = WORDS.some(w => !p.c[w.id] && inSel(w, S.scope)), any = WORDS.some(w => !p.c[w.id]);
+  const t = L(), p = P(), inSc = WORDS.some(w => !p.c[w.id] && inScope(w)), any = WORDS.some(w => !p.c[w.id]);
   const m = /^lv([12])$/.exec(S.scope), nx = m ? +m[1] + 1 : 0;
-  const extra = inScope ? `<div class="act"><button type="button" class="btn pri wide" data-act="more">${ic('plus')}${esc(t.more)}</button></div>`
-    : nx && WORDS.some(w => !p.c[w.id] && w.lv === nx) ? `<p>${esc(t.lvDone(nx - 1))}</p><div class="act"><button type="button" class="btn pri wide" data-act="lvnext" data-v="${nx}">${esc(t.lvNext(nx, t.lvN[nx - 1]))}${ic('chev')}</button></div>`
+  const extra = inSc ? `<div class="act"><button type="button" class="btn pri wide" data-act="more">${ic('plus')}${esc(t.more)}</button></div>`
+    : nx && WORDS.some(w => !p.c[w.id] && w.lv === nx && w.cat !== 'greet') ? `<p>${esc(t.lvDone(nx - 1))}</p><div class="act"><button type="button" class="btn pri wide" data-act="lvnext" data-v="${nx}">${esc(t.lvNext(nx, t.lvN[nx - 1]))}${ic('chev')}</button></div>`
     : `<p>${esc(any ? t.scopeEmpty : t.allSeen)}</p>`;
   return `<div class="card empty fade"><div class="big">${ic('check')}</div><h2>${esc(s.nd + s.rd ? t.doneT : t.noneT)}</h2><p>${esc(t.doneS(s.nd, s.rd))}</p>${extra}
     <div class="act two"><button type="button" class="btn sm" data-act="tab" data-v="quiz">${ic('quiz')}${esc(t.goQuiz)}</button><button type="button" class="btn sm" data-act="tab" data-v="list">${ic('list')}${esc(t.goList)}</button></div></div>`;
@@ -1044,7 +1054,7 @@ function prefsHTML() {
   const seg = (act, cur, list, cls) => `<div class="seg ${cls}">${list.map(([v, lab]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${String(cur) === String(v)}">${esc(lab)}</button>`).join('')}</div>`;
   const box = (h, body) => `<section class="panel fade"><div class="panel-h"><h2>${esc(h)}</h2></div>${body}</section>`;
   return `<a class="pbtn gd gs fade" href="${guideUrl()}"><span class="pm">${ic('study')}</span><span><b>${esc(tp.guideBtn)}</b><span class="s">${esc(tp.guideNote)}</span></span>${ic('chev')}</a>`
-    + box(tp.grp[0], `<div class="pref"><h3>${esc(t.scope)}</h3><select class="sel wide" data-act="scope">${selOpts(S.scope, true)}</select></div>
+    + box(tp.grp[0], `<div class="pref"><h3>${esc(t.scope)}</h3>${scopeHTML(true)}</div>
       <div class="pref"><h3>${esc(tp.perDay)}</h3>${seg('pd', S.perDay, [5, 10, 20, 30, 50].map(n => [n, String(n)]), 's5')}</div>
       <div class="pref"><h3>${esc(tp.dir)}</h3>${seg('dirp', S.dir, [['fwd', tp.dirs[0]], ['rev', tp.dirs[1]], ['mix', tp.dirs[2]]], 's3')}<p>${esc(tp.dirNote)}</p></div>`)
     + box(tp.rem, remHTML(tp))
@@ -1181,6 +1191,7 @@ document.addEventListener('click', e => {
   if (a === 'mode') { if (el.blur) el.blur(); home = false; if (S.mode !== el.dataset.mode) { S.mode = el.dataset.mode; Q = null; quiz = null; resetAsk = false; LV.open.clear(); LV.shown.clear(); save(); } view = 'study'; render(); window.scrollTo(0, 0); requestAnimationFrame(() => toStudy()); return; }
   if (a === 'tab') { view = v; resetAsk = false; render(); window.scrollTo(0, 0); return; }
   if (a === 'wk') { if (e.detail && el.blur) el.blur(); S.wk = !S.wk; save(); const m = $('#pmore'); if (m) m.hidden = !S.wk; el.setAttribute('aria-expanded', String(S.wk)); return; }
+  if (a === 'scope-ph') { if (S.scope === 'greet') S.scope = S.sp || 'all'; else { S.sp = S.scope; S.scope = 'greet'; } save(); stale = true; renderView(); return; }
   if (a === 'fav') { toggleFav(el.dataset.id); return; }
   if (a === 'lvpick') { S.scope = 'lv' + v; P().ob = 1; Q = null; save(); renderView(); window.scrollTo(0, 0); requestAnimationFrame(() => toStudy()); return; }
   if (a === 'row') { const id = el.dataset.id; if (LV.hide && !LV.shown.has(id)) LV.shown.add(id); else LV.open.has(id) ? LV.open.delete(id) : LV.open.add(id); rowsRender(); return; }
@@ -1215,7 +1226,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const el = e.target;
-  if (el.dataset.act === 'scope') { S.scope = el.value; save(); stale = true; renderView(); }
+  if (el.dataset.act === 'scope') { S.scope = S.sp = el.value; save(); stale = true; renderView(); }
   else if (el.dataset.act === 'qcat') { S.qcat = el.value; save(); renderView(); }
   else if (el.dataset.act === 'impf') { const f = el.files && el.files[0]; if (f) { const r = new FileReader(); r.onload = () => readImport(String(r.result || '')); r.onerror = () => { impMsg = 'bad'; renderView(); }; r.readAsText(f); } }
   else if (el.dataset.act === 'rh') { S.rh = +el.value; save(); renderView(); }
