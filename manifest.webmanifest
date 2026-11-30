@@ -1,6 +1,6 @@
 {
-  "name": "한·일 단어장 · 韓日単語帳",
-  "short_name": "한·일 단어장",
+  "name": "하루하루 단어 · ハルハル単語",
+  "short_name": "하루하루 단어",
   "description": "한국어 ⇄ 日本語 기초 단어장",
   "start_url": "./",
   "scope": "./",
