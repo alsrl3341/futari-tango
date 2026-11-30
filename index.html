@@ -203,7 +203,9 @@ mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;f
 .act{display:grid;gap:.6rem;margin:.9rem 0 1rem}
 .act.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .act.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.act.dock{position:sticky;bottom:0;z-index:6;margin:.5rem -1rem .5rem;padding:.9rem 1rem calc(.75rem + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) .9rem)}
+.card .act.qd{position:sticky;bottom:0;z-index:5;margin:.8rem -1.05rem -1.15rem;padding:.75rem 1.05rem calc(.85rem + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);border-radius:0 0 1.15rem 1.15rem}
+.act.g3.dock .gb{min-height:4.1rem;padding-top:.4rem;padding-bottom:.4rem;gap:.05rem}
+.act.dock{position:sticky;bottom:0;z-index:6;margin:.5rem -1rem .5rem;padding:.6rem 1rem calc(.75rem + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) .9rem)}
 .gb{flex-direction:column;gap:.1rem;min-height:4.7rem;padding:.5rem .3rem}
 .gb .ic{width:1.4rem;height:1.4rem;stroke-width:2.6}
 .gb small{font-size:.72rem;font-weight:700;opacity:.85}
@@ -308,6 +310,11 @@ mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;f
 .search .ic{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--sub)}
 .fsel{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.5rem}
 .fsel .sel{width:100%;min-height:2.75rem}
+.hide3{margin-top:.5rem}
+.hide3 button{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-height:2.6rem;font-weight:800}
+.hide3 .ic{width:1.05rem;height:1.05rem;flex:none}
+.hide3 button[aria-pressed=true]:not([data-v="0"]){background:var(--pri);color:#fff;border-color:var(--pri)}
+@media(max-width:430px){.hide3 button{font-size:.86rem;gap:.2rem;padding-left:.2rem;padding-right:.2rem}.hide3 .ic{display:none}}
 .fsel .sel.on{border-color:var(--pri);color:var(--pri);box-shadow:0 2px 0 var(--pri)}
 .lh{display:grid;grid-template-columns:.6rem minmax(0,1fr) minmax(0,1fr) 2rem 1.1rem;gap:.6rem;padding:.15rem .95rem .35rem;align-items:center}
 .hcol{justify-self:start;display:inline-flex;align-items:center;gap:.3rem;min-height:2.2rem;padding:.1rem .55rem .1rem .2rem;margin-left:-.25rem;border:1.5px solid transparent;border-radius:999px;background:transparent;color:var(--sub);font-size:.74rem;font-weight:800;white-space:nowrap}
@@ -548,7 +555,7 @@ const T = {
       again: '같은 범위로 다시', retryWrong: '틀린 문제만 다시', setup: '범위 바꾸기', wrongList: '다시 볼 단어', perfect: '모두 맞혔어요!' },
     l: { search: '검색 (한국어 · 日本語 · 읽기)', st: ['전체 상태', '새 단어', '학습 중', '외움', '틀린 적 있음', '★ 별표'], catAll: '전체 분류', fCat: '분류', fSt: '상태', hide: ['모두 보기', '한국어 가리기', '일본어 가리기'], hs: ['가리기', '보이기'], show: ['', '한국어 보이기', '일본어 보이기'],
       cover: '눌러서 보기', none: '찾는 단어가 없어요.', count: n => `${n}개`, due: d => d <= 0 ? '오늘 복습할 단어예요' : `${d}일 뒤 복습`, unseen: '아직 학습 전이에요',
-      stName: ['새 단어', '학습 중', '외움'], wrongMark: '틀린 적 있음', favMark: '별표', tapHint: '단어를 누르면 예문과 발음을 볼 수 있어요. 위의 "한국어"·"일본어" 옆 가리기를 누르면 그 줄을 가리고 스스로 떠올려 볼 수 있어요.' },
+      stName: ['새 단어', '학습 중', '외움'], wrongMark: '틀린 적 있음', favMark: '별표', tapHint: '단어를 누르면 예문과 발음을 볼 수 있어요. ‘한국어 가리기’·‘일본어 가리기’를 누르면 뜻을 가리고 스스로 떠올려 볼 수 있어요.' },
     p: { grp: ['학습', '화면'], perDay: '하루 새 단어 수', dir: '학습 카드 문제 방향', dirs: ['단어 → 뜻', '뜻 → 단어', '섞어서'], dirNote: '"뜻 → 단어"는 한국어 뜻을 보고 일본어를 떠올리는 연습이에요. 말하기에 도움이 돼요.',
       vg: '발음 음성', vgs: ['여성', '남성'], vgTry: ['일본어 들어보기', '한국어 들어보기'], vgLang: ['일본어', '한국어'], vgNone: '기기 기본 음성', vgFb: { f: '이 휴대폰에는 자연스러운 여성 음성이 없어서 다른 음성으로 들려줘요.', m: '이 휴대폰에는 자연스러운 남성 음성이 없어서 다른 음성으로 들려줘요.' }, vgTipH: '더 자연스러운 목소리로 들으려면', vgTip: '아이폰: 설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성 → 일본어·한국어에서 목소리를 내려받아요. 안드로이드: 설정 → 텍스트 음성 변환(TTS) → Google 음성 엔진에서 음성 데이터를 설치해요. 내려받은 뒤 이 페이지를 새로 고침하세요. 휴대폰에 따라 적용되지 않을 수도 있어요.', vgClaude: 'Claude 안에서는 Claude 음성 한 가지로 들려줘요.', theme: '화면 모드', themes: ['자동', '라이트', '다크'], themeNote: '자동은 휴대폰의 라이트·다크 설정을 따라가요.', fs: '글자 크기', fss: ['보통', '크게', '아주 크게'], furi: '한자 위 읽기 (후리가나)', pron: '일본어 한글 발음 표시', on: '보이기', off: '숨기기',
       voice: '발음 듣기', vC: 'Claude 음성으로 들려줘요.', vW: '이 기기의 음성으로 들려줘요. 일본어·한국어 음성이 없으면 소리가 안 날 수 있어요.', vN: '이 기기에서는 발음 듣기를 쓸 수 없어요.',
@@ -586,7 +593,7 @@ const T = {
       again: '同じ範囲でもう一度', retryWrong: '間違えた問題だけもう一度', setup: '範囲を変える', wrongList: 'もう一度見る単語', perfect: '全問正解です!' },
     l: { search: '検索(日本語・한국어・読み)', st: ['すべての状態', '未学習', '学習中', '覚えた', '間違えたことがある', '★ 星マーク'], catAll: 'すべての分類', fCat: '分類', fSt: '状態', hide: ['全部見る', '韓国語を隠す', '日本語を隠す'], hs: ['隠す', '表示'], show: ['', '韓国語を表示', '日本語を表示'],
       cover: 'タップで表示', none: '単語が見つかりません。', count: n => `${n}個`, due: d => d <= 0 ? '今日復習する単語です' : `${d}日後に復習`, unseen: 'まだ学習していません',
-      stName: ['未学習', '学習中', '覚えた'], wrongMark: '間違えたことがある', favMark: '星マーク', tapHint: '単語をタップすると、例文と発音を見られます。上の「韓国語」「日本語」の横の「隠す」をタップすると、その列を隠して自分で思い出せます。' },
+      stName: ['未学習', '学習中', '覚えた'], wrongMark: '間違えたことがある', favMark: '星マーク', tapHint: '単語をタップすると、例文と発音を見られます。「韓国語を隠す」「日本語を隠す」をタップすると、意味を隠して自分で思い出せます。' },
     p: { grp: ['学習', '表示'], perDay: '1日の新しい単語の数', dir: '学習カードの出題方向', dirs: ['単語 → 意味', '意味 → 単語', 'ミックス'], dirNote: '「意味 → 単語」は、日本語の意味を見て韓国語を思い出す練習です。話す力がつきます。',
       vg: '読み上げの声', vgs: ['女性', '男性'], vgTry: ['日本語を聞く', '韓国語を聞く'], vgLang: ['日本語', '韓国語'], vgNone: '端末の標準の声', vgFb: { f: 'このスマホには自然な女性の声がないため、別の声で読み上げます。', m: 'このスマホには自然な男性の声がないため、別の声で読み上げます。' }, vgTipH: 'もっと自然な声で聞くには', vgTip: 'iPhone:設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 日本語・韓国語で声をダウンロード。Android:設定 → テキスト読み上げ(TTS)→ Google 音声サービスで音声データをインストール。ダウンロード後、このページを再読み込みしてください。端末によっては反映されないこともあります。', vgClaude: 'Claudeの中では、Claudeの声1種類で読み上げます。', theme: '画面モード', themes: ['自動', 'ライト', 'ダーク'], themeNote: '自動はスマホのライト・ダーク設定に合わせます。', fs: '文字の大きさ', fss: ['ふつう', '大きめ', 'とても大きく'], furi: 'ふりがな', pron: '韓国語のカタカナ読みを表示', on: '表示', off: '非表示',
       voice: '発音を聞く', vC: 'Claudeの音声で読み上げます。', vW: 'この端末の音声で読み上げます。韓国語・日本語の音声がないと鳴らないことがあります。', vN: 'この端末では発音を聞けません。',
@@ -954,7 +961,7 @@ function quizHTML() {
     after = `<p class="fb ${ok ? 'r' : 'w'}">${ic(ok ? 'circ' : 'x')}${esc(ok ? tq.right : tq.wrong)}</p>
       <div class="ans"><div class="w2"><span class="jaf" lang="ja">${ruby(w.ja, true)}</span>${S.mode === 'kr' && S.pron ? `<small>[${esc(w.hg)}]</small>` : ''}<span>=</span><span class="kof" lang="ko">${esc(w.ko)}</span>${S.mode === 'jp' && S.pron ? `<small class="jaf" lang="ja">[${esc(w.kp)}]</small>` : ''}</div>
       <div class="rd">${spk(w.jp, 'ja', t.lang.ja + ' ' + t.say)}${spk(w.ko, 'ko', t.lang.ko + ' ' + t.say)}${favTxt(w.id)}</div></div>
-      <div class="act"><button type="button" class="btn pri wide" data-act="quiz-next">${esc(quiz.i + 1 < n ? tq.next : tq.end)}<span class="k">Enter</span></button></div>`;
+      <div class="act qd"><button type="button" class="btn pri wide" data-act="quiz-next">${esc(quiz.i + 1 < n ? tq.next : tq.end)}<span class="k">Enter</span></button></div>`;
   }
   return `<article class="card fade" id="card"><div class="ct"><span class="pill new">${quiz.i + 1} / ${n}</span><span class="cm">${esc(catName(w.cat))}</span><span class="ct-r">${ic('check')}${quiz.score}</span></div>
     <div class="qbar"><i style="width:${Math.round(quiz.i / n * 100)}%"></i></div>
@@ -975,10 +982,10 @@ function listHTML() {
   const o = (k, n, cur) => `<option value="${esc(k)}"${cur === k ? ' selected' : ''}>${esc(n)}</option>`;
   const catSel = `<select class="sel${LV.cat !== 'all' ? ' on' : ''}" data-act="lcat" aria-label="${esc(tl.fCat)}">${o('all', tl.catAll, LV.cat)}${CATS.map(c => o(c.key, S.mode === 'jp' ? c.ja : c.ko, LV.cat)).join('')}</select>`;
   const stSel = `<select class="sel${LV.st !== 'all' ? ' on' : ''}" data-act="lst" aria-label="${esc(tl.fSt)}">${['all', 'new', 'learning', 'known', 'wrong', 'fav'].map((k, i) => o(k, k === 'all' ? tl.st[0] : `${tl.st[i]} (${cnt[k]})`, LV.st)).join('')}</select>`;
-  const hb = (v, l) => { const on = LV.hide === v; return `<button type="button" class="hcol" data-act="hide" data-v="${v}" aria-pressed="${on}" aria-label="${esc(on ? tl.show[v] : tl.hide[v])}">${lt(l)}${ic(on ? 'eye' : 'eyeoff')}<span>${esc(tl.hs[on ? 1 : 0])}</span></button>`; };
+  const hide3 = [0, 1, 2].map(v => `<button type="button" data-act="hide" data-v="${v}" aria-pressed="${LV.hide === v}">${ic(v ? 'eyeoff' : 'eye')}<span>${esc(tl.hide[v])}</span></button>`).join('');
   return `<div class="tools"><label class="search">${ic('search')}<input id="q" type="search" placeholder="${esc(tl.search)}" value="${esc(LV.q)}" autocomplete="off" aria-label="${esc(tl.search)}"></label>
-      <div class="seg lv4">${lvs}</div><div class="fsel">${catSel}${stSel}</div></div>
-    <div class="lh"><span></span>${hb(1, 'ko')}${hb(2, 'ja')}<span class="lvh">Lv</span><span></span></div>
+      <div class="seg lv4">${lvs}</div><div class="fsel">${catSel}${stSel}</div><div class="seg s3 hide3">${hide3}</div></div>
+    <div class="lh"><span></span>${lt('ko')}${lt('ja')}<span class="lvh">Lv</span><span></span></div>
     <div class="rows" id="rows"></div>
     <div class="legend"><span><i class="sd"></i>${esc(tl.stName[0])}</span><span><i class="sd s1"></i>${esc(tl.stName[1])}</span><span><i class="sd s2"></i>${esc(tl.stName[2])}</span><span><i class="sd x"></i>${esc(tl.wrongMark)}</span><span><span class="fk" aria-hidden="true">&#9733;</span>${esc(tl.favMark)}</span></div>
     <p class="muted"><span id="count"></span> · ${esc(tl.tapHint)}</p><p class="muted">${esc(t.lvGuide)}</p>`;
@@ -1142,10 +1149,21 @@ function render() {
   $('#foot').innerHTML = `${esc(L().foot(WORDS.length, window.WORDS_VERSION || ''))} · <a href="${guideUrl()}">${esc(L().p.guide)}</a>`;
   renderInapp();
 }
-const toCard = () => {
+const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+const toStudy = () => {
   const c = $('#card'); if (!c) return;
+  const tabs = $('#tabs'), off = (tabs && !tabs.hidden ? tabs.offsetHeight : 0) + 6, p = $('.panel.tp'), dock = $('.act.dock');
+  const cr = c.getBoundingClientRect(), dh = dock ? dock.offsetHeight : 0;
+  let target = p ? p.getBoundingClientRect().top : cr.top;
+  if (cr.bottom - target > innerHeight - off - dh) target = cr.top;
+  const y = Math.max(0, scrollY + target - off);
+  if (Math.abs(y - scrollY) > 4) window.scrollTo({ top: y, behavior: smooth() });
+};
+const toCard = force => {
+  const c = $('#card'); if (!c) return;
+  if (view === 'study') return toStudy();
   const top = c.getBoundingClientRect().top, off = ($('#tabs') && !$('#tabs').hidden ? $('#tabs').offsetHeight : 0) + 8;
-  if (top < off || top > innerHeight * .55) window.scrollTo({ top: Math.max(0, scrollY + top - off), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  if (force ? Math.abs(top - off) > 4 : (top < off || top > innerHeight * .55)) window.scrollTo({ top: Math.max(0, scrollY + top - off), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 };
 
 /* ---------- events ---------- */
@@ -1160,27 +1178,27 @@ document.addEventListener('click', e => {
   if (a === 'copy') { const u = el.dataset.v, sp = el.querySelector('span'), done = () => { if (sp) { sp.textContent = L().p.copied; setTimeout(() => { sp.textContent = L().p.copy; }, 1600); } }; try { navigator.clipboard.writeText(u).then(done, () => { const c = el.previousElementSibling; if (c) { const r = document.createRange(); r.selectNodeContents(c); const se = getSelection(); se.removeAllRanges(); se.addRange(r); } }); } catch (e) {} return; }
   if (a === 'inapp-x') { inappX = true; try { sessionStorage.setItem('ft-inapp-x', '1'); } catch (e) {} renderInapp(); return; }
   if (a === 'home') { e.preventDefault(); if (el.blur) el.blur(); home = true; resetAsk = false; render(); window.scrollTo(0, 0); return; }
-  if (a === 'mode') { if (el.blur) el.blur(); home = false; if (S.mode !== el.dataset.mode) { S.mode = el.dataset.mode; Q = null; quiz = null; resetAsk = false; LV.open.clear(); LV.shown.clear(); save(); } view = 'study'; render(); window.scrollTo(0, 0); return; }
+  if (a === 'mode') { if (el.blur) el.blur(); home = false; if (S.mode !== el.dataset.mode) { S.mode = el.dataset.mode; Q = null; quiz = null; resetAsk = false; LV.open.clear(); LV.shown.clear(); save(); } view = 'study'; render(); window.scrollTo(0, 0); requestAnimationFrame(() => toStudy()); return; }
   if (a === 'tab') { view = v; resetAsk = false; render(); window.scrollTo(0, 0); return; }
   if (a === 'wk') { if (e.detail && el.blur) el.blur(); S.wk = !S.wk; save(); const m = $('#pmore'); if (m) m.hidden = !S.wk; el.setAttribute('aria-expanded', String(S.wk)); return; }
   if (a === 'fav') { toggleFav(el.dataset.id); return; }
-  if (a === 'lvpick') { S.scope = 'lv' + v; P().ob = 1; Q = null; save(); renderView(); window.scrollTo(0, 0); return; }
+  if (a === 'lvpick') { S.scope = 'lv' + v; P().ob = 1; Q = null; save(); renderView(); window.scrollTo(0, 0); requestAnimationFrame(() => toStudy()); return; }
   if (a === 'row') { const id = el.dataset.id; if (LV.hide && !LV.shown.has(id)) LV.shown.add(id); else LV.open.has(id) ? LV.open.delete(id) : LV.open.add(id); rowsRender(); return; }
   let jump = false;
   if (a === 'intro-next') { introNext(); jump = true; }
-  else if (a === 'reveal') revealed = true;
+  else if (a === 'reveal') { revealed = true; jump = true; }
   else if (a === 'grade') { grade(+el.dataset.g); jump = true; }
   else if (a === 'more') { P().ex += 5; save(); build(true); jump = true; }
-  else if (a === 'lvnext') { S.scope = 'lv' + v; save(); build(true); }
+  else if (a === 'lvnext') { S.scope = 'lv' + v; save(); build(true); jump = true; }
   else if (a === 'qp') { S.qp = v; save(); }
   else if (a === 'qt') { S.qt = v; save(); }
   else if (a === 'quiz-start') { newQuiz(); jump = true; }
   else if (a === 'quiz-wrong') { newQuiz(quiz.wrong.slice()); jump = true; }
   else if (a === 'quiz-setup') quiz = null;
-  else if (a === 'quiz-pick') quizPick(+el.dataset.i);
+  else if (a === 'quiz-pick') { quizPick(+el.dataset.i); jump = 'f'; }
   else if (a === 'quiz-next') { quiz.i++; jump = true; }
   else if (a === 'lvf') LV.lv = v;
-  else if (a === 'hide') { LV.hide = LV.hide === +v ? 0 : +v; LV.shown.clear(); }
+  else if (a === 'hide') { LV.hide = +v; LV.shown.clear(); }
   else if (a === 'pd') { S.perDay = +v; save(); stale = true; }
   else if (a === 'dirp') { S.dir = v; save(); if (Q) Q.forEach(q => { delete q.rv; }); }
   else if (a === 'fs') { S.fs = +v; save(); render(); return; }
@@ -1193,7 +1211,7 @@ document.addEventListener('click', e => {
   else if (a === 'reset-yes') { S.p[S.mode] = newP(); resetAsk = false; Q = null; quiz = null; save(); }
   else return;
   renderView();
-  if (jump) toCard();
+  if (jump) toCard(jump === 'f');
 });
 document.addEventListener('change', e => {
   const el = e.target;
@@ -1213,11 +1231,11 @@ document.addEventListener('keydown', e => {
   if (view === 'study' && Q && Q.length && !needStart()) {
     const q = Q[0];
     if (k === 's' || k === 'S') { toggleFav(q.id); return; }
-    if (k === ' ' || k === 'Enter') { e.preventDefault(); if (q.intro) { introNext(); renderView(); toCard(); } else if (!revealed) { revealed = true; renderView(); } }
+    if (k === ' ' || k === 'Enter') { e.preventDefault(); if (q.intro) { introNext(); renderView(); toCard(); } else if (!revealed) { revealed = true; renderView(); toCard(); } }
     else if (revealed && !q.intro && ['1', '2', '3'].includes(k)) { grade(+k - 1); renderView(); toCard(); }
   } else if (view === 'quiz' && quiz && quiz.i < quiz.items.length) {
     const it = quiz.items[quiz.i];
-    if (it.pick === null && ['1', '2', '3', '4'].includes(k) && +k <= it.opts.length) { quizPick(+k - 1); renderView(); }
+    if (it.pick === null && ['1', '2', '3', '4'].includes(k) && +k <= it.opts.length) { quizPick(+k - 1); renderView(); toCard(true); }
     else if (it.pick !== null && (k === 'Enter' || k === ' ')) { e.preventDefault(); quiz.i++; renderView(); toCard(); }
   }
 });
